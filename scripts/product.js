@@ -560,3 +560,61 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof original === 'function') original(open);
   };
 })();
+
+// Generate printable Fiche Technique
+window.openFicheTechnique = function () {
+  const p = window.__currentProduct;
+  if (!p) {
+    alert('Produit non chargé.');
+    return;
+  }
+
+  const name = p.name || 'Produit';
+  const sku = p.variants?.[0]?.sku || p.sku || '—';
+  const price = p.variants?.[0]?.price ?? p.price ?? 0;
+  const brand = p.brand?.name || '';
+  const category = p.category?.name || '';
+  const desc = (p.description || '').replace(/\n/g, '<br>');
+
+  const attrs = p.attribute_values || p.attributeValues || [];
+  const rows = attrs.map(av => {
+    const label = av.definition?.label || av.definition?.code || 'Caractéristique';
+    const val = av.value_text ?? av.value_integer ?? av.value_decimal ?? (av.value_boolean != null ? (av.value_boolean ? 'Oui' : 'Non') : '') ?? av.value_date ?? '';
+    return `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;width:40%">${label}</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${val}</td></tr>`;
+  }).join('');
+
+  const html = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Fiche Technique – ${name}</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; color: #1a1a1a; }
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    .meta { color: #666; font-size: 14px; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .desc { line-height: 1.6; margin-top: 24px; }
+    .footer { margin-top: 40px; font-size: 12px; color: #999; border-top: 1px solid #eee; padding-top: 12px; }
+    @media print { body { margin: 0; } }
+  </style>
+</head>
+<body>
+  <h1>${name}</h1>
+  <div class="meta">
+    ${brand ? 'Marque : ' + brand + ' · ' : ''}
+    ${category ? 'Catégorie : ' + category + ' · ' : ''}
+    Réf. : ${sku} · Prix : ${Number(price).toLocaleString('fr-FR', {style:'currency', currency:'EUR'})}
+  </div>
+  ${rows ? '<h2 style="font-size:16px;margin-bottom:8px">Caractéristiques techniques</h2><table>' + rows + '</table>' : ''}
+  ${desc ? '<h2 style="font-size:16px;margin-bottom:8px">Description</h2><div class="desc">' + desc + '</div>' : ''}
+  <div class="footer">JS Europe · jseurope.shop · Fiche technique générée le ${new Date().toLocaleDateString('fr-FR')}</div>
+  <script>window.onload = () => window.print();</script>
+</body>
+</html>`;
+
+  const win = window.open('', '_blank');
+  if (win) {
+    win.document.write(html);
+    win.document.close();
+  }
+};
