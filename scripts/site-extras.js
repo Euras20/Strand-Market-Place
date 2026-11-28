@@ -71,7 +71,7 @@
               <span class="material-symbols-outlined text-[20px] text-secondary accordion-icon">expand_more</span>
             </button>
             <div class="hidden pl-10 pb-2 space-y-1 accordion-content">
-              <a class="block py-2 px-3 rounded hover:bg-surface-container-low text-on-surface font-semibold font-body-sm" href="category.html?category=${encodeURIComponent(parent.slug)}">Tous</a>
+              <a class="block py-2 px-3 rounded hover:bg-surface-container-low text-on-surface font-semibold font-body-sm" href="category.html?category=${encodeURIComponent(parent.slug)}"></a>
               ${kidsHtml}
             </div>
           </div>`;
