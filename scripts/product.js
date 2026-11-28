@@ -589,11 +589,9 @@ window.openFicheTechnique = function () {
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Segoe UI', system-ui, sans-serif; color: #1a1a1a; background: #fff; }
     .page { max-width: 800px; margin: 0 auto; padding: 32px; }
-    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #9d3e00; padding-bottom: 16px; margin-bottom: 24px; }
-    .logo-title { font-size: 22px; font-weight: 800; color: #9d3e00; letter-spacing: -0.5px; }
+    .header { border-bottom: 3px solid #9d3e00; padding-bottom: 16px; margin-bottom: 24px; }
+    .logo-title { font-size: 22px; font-weight: 800; color: #9d3e00; }
     .logo-sub { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-    .stamp { text-align: center; font-size: 9px; color: #1e3a5f; line-height: 1.3; border: 2px solid #1e3a5f; border-radius: 50%; width: 130px; height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; }
-    .stamp strong { font-size: 10px; }
     h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
     .meta { font-size: 13px; color: #555; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
     .meta span { background: #f5f5f5; padding: 4px 10px; border-radius: 4px; }
@@ -604,26 +602,17 @@ window.openFicheTechnique = function () {
     .label { padding: 10px 12px; font-weight: 600; width: 40%; border-bottom: 1px solid #eee; }
     .value { padding: 10px 12px; border-bottom: 1px solid #eee; }
     .desc { font-size: 13px; line-height: 1.7; }
-    .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 10px; color: #888; display: flex; justify-content: space-between; }
+    .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd; display: flex; justify-content: space-between; align-items: flex-end; }
+    .footer-text { font-size: 10px; color: #888; }
+    .stamp-img { width: 110px; height: auto; }
     @media print { .page { padding: 16px; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   </style>
 </head>
 <body>
   <div class="page">
     <div class="header">
-      <div>
-        <div class="logo-title">JS EUROPE</div>
-        <div class="logo-sub">Matériel Professionnel</div>
-      </div>
-      <div class="stamp">
-        <strong>JS EUROPE</strong>
-        <span>SIREN : 803 558 410</span>
-        <span>SIRET : 803 558 410 00061</span>
-        <span>TVA : FR08803558410</span>
-        <span>34 Chemin de Gerocourt</span>
-        <span>95650 Boissy-l'Aillerie</span>
-        <strong>FRANCE</strong>
-      </div>
+      <div class="logo-title">JS EUROPE</div>
+      <div class="logo-sub">Matériel Professionnel</div>
     </div>
     <h1>${name}</h1>
     <div class="meta">
@@ -636,8 +625,11 @@ window.openFicheTechnique = function () {
     ${rows ? '<h2>Caractéristiques techniques</h2><table>' + rows + '</table>' : ''}
     ${desc ? '<h2>Description</h2><div class="desc">' + desc + '</div>' : ''}
     <div class="footer">
-      <span>JS EUROPE · jseurope.shop</span>
-      <span>Fiche technique générée le ${new Date().toLocaleDateString('fr-FR')}</span>
+      <div class="footer-text">
+        <div>JS EUROPE · jseurope.shop</div>
+        <div>Fiche technique générée le ${new Date().toLocaleDateString('fr-FR')}</div>
+      </div>
+      <img class="stamp-img" src="/stamp.png" alt="JS Europe" />
     </div>
   </div>
   <script>window.onload = () => setTimeout(() => window.print(), 300);</script>
