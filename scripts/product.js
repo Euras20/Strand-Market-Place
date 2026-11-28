@@ -565,7 +565,6 @@ window.openFicheTechnique = function () {
   const p = window.__currentProduct;
   if (!p) { alert('Produit non chargé.'); return; }
 
-  // Load html2pdf if needed
   if (!window.html2pdf) {
     const s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
@@ -580,48 +579,48 @@ window.openFicheTechnique = function () {
   const brand = p.brand?.name || '';
   const category = p.category?.name || '';
   const desc = (p.description || '').replace(/\n/g, '<br>');
-  const img = (p.media && p.media[0]) ? (window.StorefrontAPI?.mediaUrl?.(p.media[0]) || '') : '';
 
   const attrs = p.attribute_values || p.attributeValues || [];
   const rows = attrs.map(av => {
     const label = av.definition?.label || av.definition?.code || 'Caractéristique';
     const val = av.value_text ?? av.value_integer ?? av.value_decimal ?? (av.value_boolean != null ? (av.value_boolean ? 'Oui' : 'Non') : '') ?? av.value_date ?? '';
-    return `<tr><td style="padding:8px 10px;font-weight:600;width:40%;border-bottom:1px solid #eee;">${label}</td><td style="padding:8px 10px;border-bottom:1px solid #eee;">${val}</td></tr>`;
+    return '<tr><td style="padding:8px 10px;font-weight:600;width:40%;border-bottom:1px solid #eee;">' + label + '</td><td style="padding:8px 10px;border-bottom:1px solid #eee;">' + val + '</td></tr>';
   }).join('');
 
-  const html = `
-    <div style="font-family:Segoe UI,system-ui,sans-serif;color:#1a1a1a;padding:24px;max-width:700px;">
-      <div style="border-bottom:3px solid #9d3e00;padding-bottom:12px;margin-bottom:20px;">
-        <div style="font-size:20px;font-weight:800;color:#9d3e00;">JS EUROPE</div>
-        <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;">Matériel Professionnel</div>
-      </div>
-      <h1 style="font-size:18px;margin:0 0 8px;">${name}</h1>
-      <div style="font-size:12px;color:#555;margin-bottom:16px;">
-        ${brand ? 'Marque : ' + brand + ' · ' : ''}
-        ${category ? 'Catégorie : ' + category + ' · ' : ''}
-        Réf. : ${sku} · Prix HT : ${Number(price).toLocaleString('fr-FR', {style:'currency', currency:'EUR'})}
-      </div>
-      ${img ? '<img src="' + img + '" style="max-width:160px;max-height:120px;object-fit:contain;margin-bottom:12px;" />' : ''}
-      ${rows ? '<h2 style="font-size:13px;color:#9d3e00;border-bottom:1px solid #eee;padding-bottom:4px;margin:16px 0 8px;">Caractéristiques techniques</h2><table style="width:100%;border-collapse:collapse;">' + rows + '</table>' : ''}
-      ${desc ? '<h2 style="font-size:13px;color:#9d3e00;border-bottom:1px solid #eee;padding-bottom:4px;margin:16px 0 8px;">Description</h2><div style="font-size:12px;line-height:1.6;">' + desc + '</div>' : ''}
-      <div style="margin-top:24px;padding-top:12px;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:flex-end;">
-        <div style="font-size:9px;color:#888;">
-          <div>JS EUROPE · jseurope.shop</div>
-          <div>Fiche technique générée le ${new Date().toLocaleDateString('fr-FR')}</div>
-        </div>
-        <img src="/stamp.png" style="width:100px;height:auto;" alt="" />
-      </div>
-    </div>`;
+  const html = '<div style="font-family:Arial,sans-serif;color:#1a1a1a;padding:20px;width:700px;background:#fff;">' +
+    '<div style="border-bottom:3px solid #9d3e00;padding-bottom:12px;margin-bottom:20px;">' +
+      '<div style="font-size:20px;font-weight:800;color:#9d3e00;">JS EUROPE</div>' +
+      '<div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;">Matériel Professionnel</div>' +
+    '</div>' +
+    '<h1 style="font-size:18px;margin:0 0 8px;">' + name + '</h1>' +
+    '<div style="font-size:12px;color:#555;margin-bottom:16px;">' +
+      (brand ? 'Marque : ' + brand + ' · ' : '') +
+      (category ? 'Catégorie : ' + category + ' · ' : '') +
+      'Réf. : ' + sku + ' · Prix HT : ' + Number(price).toLocaleString('fr-FR', {style:'currency', currency:'EUR'}) +
+    '</div>' +
+    (rows ? '<h2 style="font-size:13px;color:#9d3e00;border-bottom:1px solid #eee;padding-bottom:4px;margin:16px 0 8px;">Caractéristiques techniques</h2><table style="width:100%;border-collapse:collapse;">' + rows + '</table>' : '') +
+    (desc ? '<h2 style="font-size:13px;color:#9d3e00;border-bottom:1px solid #eee;padding-bottom:4px;margin:16px 0 8px;">Description</h2><div style="font-size:12px;line-height:1.6;">' + desc + '</div>' : '') +
+    '<div style="margin-top:24px;padding-top:12px;border-top:1px solid #ddd;display:flex;justify-content:space-between;align-items:flex-end;">' +
+      '<div style="font-size:9px;color:#888;">' +
+        '<div>JS EUROPE · jseurope.shop</div>' +
+        '<div>Fiche technique générée le ' + new Date().toLocaleDateString('fr-FR') + '</div>' +
+      '</div>' +
+      '<img src="/stamp.png" style="width:90px;height:auto;" alt="" />' +
+    '</div>' +
+  '</div>';
 
   const el = document.createElement('div');
+  el.style.cssText = 'position:absolute;left:-9999px;top:0;';
   el.innerHTML = html;
   document.body.appendChild(el);
 
-  html2pdf().set({
-    margin: 10,
-    filename: 'Fiche-Technique-' + sku + '.pdf',
-    image: { type: 'jpeg', quality: 0.95 },
-    html2canvas: { scale: 2 },
-    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-  }).from(el).save().then(() => el.remove());
+  setTimeout(() => {
+    html2pdf().set({
+      margin: [10, 10, 10, 10],
+      filename: 'Fiche-Technique-' + sku + '.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, logging: false },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    }).from(el.firstElementChild).save().then(() => el.remove());
+  }, 200);
 };
