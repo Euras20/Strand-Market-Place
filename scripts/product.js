@@ -561,13 +561,9 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 })();
 
-// Generate printable Fiche Technique
 window.openFicheTechnique = function () {
   const p = window.__currentProduct;
-  if (!p) {
-    alert('Produit non chargé.');
-    return;
-  }
+  if (!p) { alert('Produit non chargé.'); return; }
 
   const name = p.name || 'Produit';
   const sku = p.variants?.[0]?.sku || p.sku || '—';
@@ -575,12 +571,13 @@ window.openFicheTechnique = function () {
   const brand = p.brand?.name || '';
   const category = p.category?.name || '';
   const desc = (p.description || '').replace(/\n/g, '<br>');
+  const img = (p.media && p.media[0]) ? (window.StorefrontAPI?.mediaUrl?.(p.media[0]) || '') : '';
 
   const attrs = p.attribute_values || p.attributeValues || [];
   const rows = attrs.map(av => {
     const label = av.definition?.label || av.definition?.code || 'Caractéristique';
     const val = av.value_text ?? av.value_integer ?? av.value_decimal ?? (av.value_boolean != null ? (av.value_boolean ? 'Oui' : 'Non') : '') ?? av.value_date ?? '';
-    return `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;width:40%">${label}</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${val}</td></tr>`;
+    return `<tr><td class="label">${label}</td><td class="value">${val}</td></tr>`;
   }).join('');
 
   const html = `<!DOCTYPE html>
@@ -589,32 +586,64 @@ window.openFicheTechnique = function () {
   <meta charset="UTF-8">
   <title>Fiche Technique – ${name}</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; color: #1a1a1a; }
-    h1 { font-size: 22px; margin-bottom: 4px; }
-    .meta { color: #666; font-size: 14px; margin-bottom: 24px; }
-    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-    .desc { line-height: 1.6; margin-top: 24px; }
-    .footer { margin-top: 40px; font-size: 12px; color: #999; border-top: 1px solid #eee; padding-top: 12px; }
-    @media print { body { margin: 0; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+    .page { max-width: 800px; margin: 0 auto; padding: 32px; }
+    .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #9d3e00; padding-bottom: 16px; margin-bottom: 24px; }
+    .logo-title { font-size: 22px; font-weight: 800; color: #9d3e00; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 11px; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+    .stamp { text-align: center; font-size: 9px; color: #1e3a5f; line-height: 1.3; border: 2px solid #1e3a5f; border-radius: 50%; width: 130px; height: 130px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; }
+    .stamp strong { font-size: 10px; }
+    h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .meta { font-size: 13px; color: #555; margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .meta span { background: #f5f5f5; padding: 4px 10px; border-radius: 4px; }
+    .product-img { max-width: 180px; max-height: 140px; object-fit: contain; margin-bottom: 16px; border-radius: 8px; }
+    h2 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #9d3e00; margin: 24px 0 10px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; }
+    table tr:nth-child(even) { background: #fafafa; }
+    .label { padding: 10px 12px; font-weight: 600; width: 40%; border-bottom: 1px solid #eee; }
+    .value { padding: 10px 12px; border-bottom: 1px solid #eee; }
+    .desc { font-size: 13px; line-height: 1.7; }
+    .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 10px; color: #888; display: flex; justify-content: space-between; }
+    @media print { .page { padding: 16px; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   </style>
 </head>
 <body>
-  <h1>${name}</h1>
-  <div class="meta">
-    ${brand ? 'Marque : ' + brand + ' · ' : ''}
-    ${category ? 'Catégorie : ' + category + ' · ' : ''}
-    Réf. : ${sku} · Prix : ${Number(price).toLocaleString('fr-FR', {style:'currency', currency:'EUR'})}
+  <div class="page">
+    <div class="header">
+      <div>
+        <div class="logo-title">JS EUROPE</div>
+        <div class="logo-sub">Matériel Professionnel</div>
+      </div>
+      <div class="stamp">
+        <strong>JS EUROPE</strong>
+        <span>SIREN : 803 558 410</span>
+        <span>SIRET : 803 558 410 00061</span>
+        <span>TVA : FR08803558410</span>
+        <span>34 Chemin de Gerocourt</span>
+        <span>95650 Boissy-l'Aillerie</span>
+        <strong>FRANCE</strong>
+      </div>
+    </div>
+    <h1>${name}</h1>
+    <div class="meta">
+      ${brand ? '<span>Marque : ' + brand + '</span>' : ''}
+      ${category ? '<span>Catégorie : ' + category + '</span>' : ''}
+      <span>Réf. : ${sku}</span>
+      <span>Prix HT : ${Number(price).toLocaleString('fr-FR', {style:'currency', currency:'EUR'})}</span>
+    </div>
+    ${img ? '<img class="product-img" src="' + img + '" alt="" />' : ''}
+    ${rows ? '<h2>Caractéristiques techniques</h2><table>' + rows + '</table>' : ''}
+    ${desc ? '<h2>Description</h2><div class="desc">' + desc + '</div>' : ''}
+    <div class="footer">
+      <span>JS EUROPE · jseurope.shop</span>
+      <span>Fiche technique générée le ${new Date().toLocaleDateString('fr-FR')}</span>
+    </div>
   </div>
-  ${rows ? '<h2 style="font-size:16px;margin-bottom:8px">Caractéristiques techniques</h2><table>' + rows + '</table>' : ''}
-  ${desc ? '<h2 style="font-size:16px;margin-bottom:8px">Description</h2><div class="desc">' + desc + '</div>' : ''}
-  <div class="footer">JS Europe · jseurope.shop · Fiche technique générée le ${new Date().toLocaleDateString('fr-FR')}</div>
-  <script>window.onload = () => window.print();</script>
+  <script>window.onload = () => setTimeout(() => window.print(), 300);</script>
 </body>
 </html>`;
 
   const win = window.open('', '_blank');
-  if (win) {
-    win.document.write(html);
-    win.document.close();
-  }
+  if (win) { win.document.write(html); win.document.close(); }
 };
