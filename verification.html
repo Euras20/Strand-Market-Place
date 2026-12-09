@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification · JS EUROPE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { theme: { extend: { colors: { primary: '#9d3e00', surface: '#faf9f6', 'on-surface': '#1a1c1a' } } } }</script>
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-sans flex items-center justify-center px-4">
+  <div class="w-full max-w-md bg-white border border-black/5 rounded-xl p-8">
+    <div class="text-xs uppercase tracking-wider text-primary font-bold">JS EUROPE</div>
+    <h1 class="text-2xl font-semibold mt-2">Vérifiez votre email</h1>
+    <p class="text-sm text-on-surface/60 mt-1 mb-5">Entrez le code à 6 chiffres envoyé à <span id="who" class="font-medium"></span>.</p>
+    <form id="form" class="space-y-4">
+      <input id="code" inputmode="numeric" maxlength="6" class="w-full h-12 text-center tracking-[0.4em] text-xl border rounded-lg" placeholder="000000" required>
+      <p id="error" class="text-sm text-red-700 hidden"></p>
+      <button class="w-full h-11 bg-primary text-white rounded-lg font-semibold">Valider</button>
+    </form>
+    <button id="resend" class="mt-4 text-sm text-primary font-semibold" type="button">Renvoyer le code</button>
+  </div>
+  <script src="auth.js"></script>
+  <script>
+    const email = new URLSearchParams(location.search).get('email') || getCustomer()?.email || '';
+    document.getElementById('who').textContent = email;
+    document.getElementById('form').onsubmit = async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('error');
+      err.classList.add('hidden');
+      try {
+        const data = await authRequest('/storefront/auth/verify', { email, code: document.getElementById('code').value.trim() });
+        setCustomer({ ...(getCustomer() || {}), ...data.customer });
+        location.href = 'index.html';
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.classList.remove('hidden');
+      }
+    };
+    document.getElementById('resend').onclick = async () => {
+      try {
+        await authRequest('/storefront/auth/resend', { email });
+        alert('Nouveau code envoyé.');
+      } catch (ex) { alert(ex.message); }
+    };
+  </script>
+</body>
+</html>
