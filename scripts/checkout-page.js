@@ -196,7 +196,8 @@ let currentStep = 1;
                                 address_line_2: address2 || null,
                                 postal_code: postal,
                                 city,
-                                country_code: 'FR'
+                                country_code: 'FR',
+                                promo_code: document.getElementById('promoInput')?.value?.trim() || null
                             })
                         });
                         const body = await res.text();
