@@ -200,7 +200,7 @@ let currentStep = 1;
                                 postal_code: postal,
                                 city,
                                 country_code: 'FR',
-                                promo_code: document.getElementById('promoInput')?.value?.trim() || null
+                                promo_code: (document.getElementById('promoInput')?.value || document.getElementById('promoInputMobile')?.value || '').trim() || null
                             })
                         });
                         clearTimeout(timer);
@@ -209,6 +209,8 @@ let currentStep = 1;
 
                         const json = JSON.parse(body);
                         const orderId = json.order?.public_id || json.order?.id;
+                        btn.innerHTML = '<span>Commande enregistrée</span>';
+                        btn.disabled = true;
 
                         // No proof: send invoice. With proof: pending mail is sent by the API.
                         if (orderId && !file) {
