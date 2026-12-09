@@ -295,42 +295,50 @@
         </div>
       </div>
     </div>
-    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 shrink-0"><a class="flex items-center gap-2" data-path="accueil" href="index.html">
-          
-          <div class="flex flex-col"><span
-              class="font-black text-xl tracking-tighter text-on-surface leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span><span
-              class="font-label-caps text-[10px] text-on-surface-variant tracking-wider uppercase">Marketplace
-              Pro</span></div>
-        </a></div>
-      <div class="relative flex-1 search-container mx-2 max-w-xl">
-        <div
-          class="flex items-center w-full bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_rgba(37,42,45,0.06)] bg-surface-container-low/70 border border-surface-container-highest/60 focus-within:border-primary transition-colors">
-         <input
-            class="w-full bg-transparent px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none"
-            placeholder="Rechercher un matériel, une marque, une référence pro "
-            type="search" id="site-search" /><button aria-label="Lancer la recherche"
-            class="m-1 px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg transition-colors flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
-            type="button"><span class="material-symbols-outlined text-[20px]">search</span><span
-              class="hidden lg:inline ml-1 font-label-md text-label-md"></span></button>
+    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
+      <a class="flex items-center gap-2 shrink-0" href="index.html">
+        <div class="flex flex-col">
+          <span class="font-black text-xl tracking-tighter text-on-surface leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+          <span class="font-label-caps text-[10px] text-on-surface-variant tracking-wider uppercase">Marketplace Pro</span>
+        </div>
+      </a>
+      <a class="hidden lg:flex items-center gap-1.5 shrink-0 text-on-surface hover:text-primary" href="checkout.html">
+        <span class="material-symbols-outlined text-[20px] text-primary">location_on</span>
+        <span class="leading-tight">
+          <span class="block text-[11px] text-secondary">Livraison</span>
+          <span class="block text-sm font-semibold">France</span>
+        </span>
+      </a>
+      <div class="relative flex-1 search-container min-w-0">
+        <div class="flex items-center w-full bg-surface-container-low/70 border border-surface-container-highest/60 rounded-xl focus-within:border-primary">
+          <input class="w-full bg-transparent px-4 py-2.5 text-on-surface placeholder:text-secondary focus:outline-none" placeholder="Rechercher un matériel, une marque, une référence..." type="search" id="site-search" />
+          <button aria-label="Lancer la recherche" class="m-1 px-4 py-2 bg-primary text-on-primary rounded-lg" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button>
         </div>
       </div>
-      <div class="flex items-center gap-3 shrink-0"><a
-          class="relative hidden sm:flex flex-col items-center px-2 py-1 rounded-lg text-on-surface-variant hover:text-on-surface transition-colors"
-          data-path="espace-client" href="espace-client.html"><span class="material-symbols-outlined text-[22px]">favorite</span><span
-            class="font-label-md text-[11px] mt-0.5">Favoris</span></a><a class="flex items-center px-2 py-1 text-on-surface-variant hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[22px]">account_circle</span></a><a
-          class="flex items-center gap-space-sm pl-space-sm pr-space-md py-2 rounded-xl bg-primary/10 hover:bg-primary/20 transition-colors"
-          data-path="panier" href="checkout.html" onclick="toggleCartDrawer(true); return false;">
-          <div class="relative"><span
-              class="material-symbols-outlined text-primary text-[24px]">shopping_bag</span><span id="cart-count"
-              class="absolute -top-1.5 -right-2 bg-primary text-on-primary font-label-caps text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
-          </div>
-          <div class="flex flex-col text-left leading-tight"><span
-              class="font-numeric-data text-numeric-data text-primary font-bold">0,00 €</span></div>
-        </a></div>
+      <div class="hidden xl:flex items-center gap-1 shrink-0 text-on-surface">
+        <span class="text-lg">🇫🇷</span>
+        <span class="text-sm font-semibold">FR</span>
+      </div>
+      <a id="navAccount" class="hidden md:flex items-center gap-1.5 shrink-0 text-on-surface hover:text-primary" href="connexion.html">
+        <span class="material-symbols-outlined text-[26px]">account_circle</span>
+        <span class="leading-tight">
+          <span id="navHello" class="block text-[11px] text-secondary">Bonjour</span>
+          <span id="navName" class="block text-sm font-semibold">Identifiez-vous</span>
+        </span>
+      </a>
+      <a id="navOrders" class="hidden lg:flex flex-col leading-tight shrink-0 text-on-surface hover:text-primary" href="connexion.html">
+        <span class="text-[11px] text-secondary">Vos</span>
+        <span class="text-sm font-semibold">Commandes</span>
+      </a>
+      <a class="flex items-center gap-2 pl-2 pr-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 shrink-0" href="checkout.html" onclick="toggleCartDrawer(true); return false;">
+        <span class="relative">
+          <span class="material-symbols-outlined text-primary text-[24px]">shopping_bag</span>
+          <span data-cart-count class="absolute -top-1.5 -right-2 bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+        </span>
+        <span data-cart-total class="text-sm font-bold text-primary">0,00 €</span>
+      </a>
     </div>
 
-    
     <!-- Secondary categories / quick links row -->
     <div class="bg-surface-container-lowest border-t border-surface-container-highest/40">
       <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-2 py-2 overflow-x-auto scrollbar-none">
