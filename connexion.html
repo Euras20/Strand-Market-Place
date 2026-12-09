@@ -1,48 +1,123 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Connexion · Strand</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { primary: '#9d3e00', 'on-primary': '#fff', surface: '#faf9f6', 'on-surface': '#1a1c1a', outline: '#8c7166' }, fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }</script>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Connexion · JS EUROPE</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#9d3e00",
+        "primary-container": "#c55000",
+        "on-primary": "#ffffff",
+        secondary: "#5a5f62",
+        surface: "#faf9f6",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f4f3f1",
+        "on-surface": "#1a1c1a",
+        "on-surface-variant": "#594238",
+        background: "#faf9f6",
+        "outline-variant": "#e0c0b2",
+        error: "#ba1a1a"
+      },
+      fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] }
+    }
+  }
+};
+</script>
 </head>
-<body class="bg-surface text-on-surface min-h-screen font-sans">
-  <header class="border-b border-black/5 bg-white">
-    <div class="max-w-md mx-auto h-16 px-5 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 text-sm text-on-surface/70 hover:text-primary"><span class="material-symbols-outlined text-[20px]">arrow_back</span> Accueil</a>
-      <span class="font-bold tracking-tight">STRAND</span>
+<body class="min-h-screen flex flex-col bg-background text-on-surface font-sans antialiased">
+<main class="flex-1 flex flex-col items-center justify-center px-4 py-10 md:py-16">
+  <a class="inline-flex items-center gap-2.5 group mb-6" href="index.html">
+    <span class="text-[22px] font-bold text-on-surface tracking-tight">JS EUROPE</span>
+  </a>
+
+  <div class="w-full max-w-[460px]">
+    <div class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+      <div class="grid grid-cols-2 border-b border-outline-variant bg-surface-container-low">
+        <button class="py-3.5 px-4 text-center font-semibold text-primary border-b-2 border-primary bg-white" type="button">Se connecter</button>
+        <a class="py-3.5 px-4 text-center font-semibold text-on-surface-variant hover:text-on-surface" href="inscription.html">Créer un compte</a>
+      </div>
+
+      <div class="p-6 md:p-8">
+        <div class="mb-6">
+          <h1 class="text-[28px] leading-9 font-semibold text-on-surface">Accédez à votre espace JS EUROPE</h1>
+        </div>
+
+        <form class="space-y-4" id="login-form">
+          <div>
+            <label class="block font-semibold text-on-surface mb-1.5" for="email">Email <span class="text-primary">*</span></label>
+            <input autocomplete="email" class="w-full h-[42px] px-3.5 rounded-lg bg-white border border-outline-variant text-on-surface placeholder-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="email" name="email" placeholder="nom@entreprise.fr" required type="email">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block font-semibold text-on-surface" for="password">Mot de passe <span class="text-primary">*</span></label>
+              <a class="text-sm text-primary hover:underline" href="#">Mot de passe oublié ?</a>
+            </div>
+            <div class="relative">
+              <input autocomplete="current-password" class="w-full h-[42px] pl-3.5 pr-11 rounded-lg bg-white border border-outline-variant text-on-surface placeholder-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="password" name="password" placeholder="••••••••••••" required type="password">
+              <button aria-label="Afficher ou masquer le mot de passe" class="absolute inset-y-0 right-0 px-3 flex items-center text-secondary hover:text-on-surface" id="toggle-password" type="button">
+                <span class="material-symbols-outlined text-[20px]" id="eye-icon">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center pt-1">
+            <input class="h-[18px] w-[18px] rounded border-outline-variant text-primary focus:ring-primary/20" id="remember-me" type="checkbox">
+            <label class="ml-2.5 block text-sm text-on-surface-variant cursor-pointer" for="remember-me">Rester connecté sur cet appareil</label>
+          </div>
+
+          <p id="error" class="text-sm text-error hidden"></p>
+
+          <div class="pt-2">
+            <button class="w-full h-[44px] px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-semibold shadow-sm" type="submit">Se connecter</button>
+          </div>
+        </form>
+      </div>
     </div>
-  </header>
-  <main class="max-w-md mx-auto px-5 py-10">
-    <h1 class="text-2xl font-semibold">Connexion</h1>
-    <p class="text-sm text-on-surface/60 mt-1 mb-6">Accédez à votre espace client.</p>
-    <form id="form" class="space-y-4">
-      <div><label class="text-sm font-medium">Email</label><input name="email" type="email" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
-      <div><label class="text-sm font-medium">Mot de passe</label><input name="password" type="password" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
-      <p id="error" class="text-sm text-red-700 hidden"></p>
-      <button class="w-full bg-primary text-on-primary rounded-lg py-3 font-semibold">Se connecter</button>
-    </form>
-    <p class="text-sm text-center mt-6">Pas encore de compte ? <a href="inscription.html" class="text-primary font-semibold">Créer un compte</a></p>
-  </main>
-  <script src="auth.js"></script>
-  <script>
-    document.getElementById('form').onsubmit = async (e) => {
-      e.preventDefault();
-      const err = document.getElementById('error');
-      err.classList.add('hidden');
-      const fd = new FormData(e.target);
-      try {
-        const data = await authRequest('/storefront/auth/login', { email: fd.get('email'), password: fd.get('password') });
-        setCustomer(data.customer);
-        location.href = 'compte.html';
-      } catch (ex) {
-        err.textContent = ex.message;
-        err.classList.remove('hidden');
-      }
-    };
-  </script>
+
+    <p class="mt-6 text-center text-sm text-on-surface-variant">
+      Nouveau sur JS EUROPE ?
+      <a class="font-semibold text-primary hover:underline ml-1" href="inscription.html">Créer un compte</a>
+    </p>
+  </div>
+</main>
+
+<script src="auth.js"></script>
+<script>
+  const togglePasswordBtn = document.getElementById('toggle-password');
+  const passwordInput = document.getElementById('password');
+  const eyeIcon = document.getElementById('eye-icon');
+  togglePasswordBtn.addEventListener('click', () => {
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+  });
+
+  document.getElementById('login-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('error');
+    err.classList.add('hidden');
+    try {
+      const data = await authRequest('/storefront/auth/login', {
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value,
+      });
+      setCustomer(data.customer);
+      location.href = 'compte.html';
+    } catch (ex) {
+      err.textContent = ex.message || 'Email ou mot de passe incorrect.';
+      err.classList.remove('hidden');
+    }
+  };
+</script>
 </body>
 </html>
