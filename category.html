@@ -132,32 +132,49 @@
   <!-- ===================== DESKTOP HEADER ===================== -->
   <header class="hidden md:block fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
     <div class="bg-surface-container-low text-on-surface-variant text-label-md font-label-md py-space-xs">
-      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px] text-tertiary">local_shipping</span><span>Livraison spécialisée sur chantier ou atelier en France et en Europe</span></div>
-        <div class="flex items-center gap-space-md">
-          <div class="flex items-center gap-space-xs cursor-pointer hover:text-on-surface"><span class="material-symbols-outlined text-[16px]">language</span><span>France / FR (€)</span></div><span class="text-outline-variant">|</span>
-          <a class="flex items-center gap-space-xs hover:text-on-surface" href="tel:0189402210"><span class="material-symbols-outlined text-[16px] text-secondary">support_agent</span><span>Support: <strong>+33644686108</strong></span></a>
-        </div>
-      </div>
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
+  <a class="flex items-center gap-2 shrink-0" href="index.html">
+    <div class="flex flex-col">
+      <span class="font-black text-xl tracking-tighter text-on-surface leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+      <span class="font-label-caps text-[10px] text-on-surface-variant uppercase">JS Europe</span>
     </div>
-    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 shrink-0"><a class="flex items-center gap-2" href="index.html">
-           <div class="flex flex-col"><span class="font-black text-xl tracking-tighter text-on-surface leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span><span class="font-label-caps text-[10px] text-on-surface-variant uppercase">JS Europe</span></div>
-        </a></div>
-      <div class="relative flex-1 mx-2 max-w-xl">
-        <div class="flex items-center w-full bg-surface-container-low/70 border border-surface-container-highest/60 rounded-xl focus-within:border-primary transition-colors">
-          <input class="w-full bg-transparent px-4 py-2.5 font-body-md placeholder:text-secondary focus:outline-none" placeholder="Rechercher un matériel..." type="search" id="site-search" />
-          <button class="m-1 px-4 py-2 bg-primary hover:bg-primary-container text-on-primary rounded-lg shadow-sm" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <a class="hidden sm:flex flex-col items-center px-2 py-1 rounded-lg text-on-surface-variant hover:text-on-surface" href="#"><span class="material-symbols-outlined text-[22px]">favorite</span><span class="font-label-md text-[11px] mt-0.5">Favoris</span></a>
-        <a class="flex items-center px-2 py-1 text-on-surface-variant hover:text-on-surface" href="#"><span class="material-symbols-outlined text-[22px]">account_circle</span></a>
-        <a class="flex items-center gap-space-sm pl-space-sm pr-space-md py-2 rounded-xl bg-primary/10 hover:bg-primary/20 transition-colors" href="#" onclick="toggleCartDrawer(true); return false;">
-          <div class="relative"><span class="material-symbols-outlined text-primary text-[24px]">shopping_bag</span><span data-cart-count class="absolute -top-1.5 -right-2 bg-primary text-on-primary font-label-caps text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span></div>
-          <div class="text-left leading-tight"><span data-cart-total class="font-numeric-data text-primary font-bold">0,00 €</span></div>
-        </a>
-      </div>
+  </a>
+  <a class="hidden lg:flex items-center gap-1.5 shrink-0 text-on-surface hover:text-primary" href="checkout.html">
+    <span class="material-symbols-outlined text-[20px] text-primary">location_on</span>
+    <span class="leading-tight">
+      <span class="block text-[11px] text-secondary">Livraison</span>
+      <span class="block text-sm font-semibold">France</span>
+    </span>
+  </a>
+  <div class="relative flex-1 min-w-0">
+    <div class="flex items-center w-full bg-surface-container-low/70 border border-surface-container-highest/60 rounded-xl focus-within:border-primary">
+      <input class="w-full bg-transparent px-4 py-2.5 placeholder:text-secondary focus:outline-none" placeholder="Rechercher un matériel..." type="search" id="site-search" />
+      <button class="m-1 px-4 py-2 bg-primary text-on-primary rounded-lg" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button>
+    </div>
+  </div>
+  <div class="hidden xl:flex items-center gap-1.5 shrink-0 text-on-surface">
+    <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#0055A4"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#EF4135"/></svg>
+    <span class="text-sm font-semibold">FR</span>
+  </div>
+  <a id="navAccount" class="hidden md:flex items-center gap-1.5 shrink-0 text-on-surface hover:text-primary" href="connexion.html">
+    <span class="material-symbols-outlined text-[26px]">account_circle</span>
+    <span class="leading-tight">
+      <span id="navHello" class="block text-[11px] text-secondary">Bonjour</span>
+      <span id="navName" class="block text-sm font-semibold">Identifiez-vous</span>
+    </span>
+  </a>
+  <a id="navOrders" class="hidden lg:flex flex-col leading-tight shrink-0 text-on-surface hover:text-primary" href="connexion.html">
+    <span class="text-[11px] text-secondary">Vos</span>
+    <span class="text-sm font-semibold">Commandes</span>
+  </a>
+  <a class="flex items-center gap-2 pl-2 pr-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 shrink-0" href="#" onclick="toggleCartDrawer(true); return false;">
+    <span class="relative">
+      <span class="material-symbols-outlined text-primary text-[24px]">shopping_bag</span>
+      <span data-cart-count class="absolute -top-1.5 -right-2 bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+    </span>
+    <span data-cart-total class="text-sm font-bold text-primary">0,00 €</span>
+  </a>
+</div>
     </div>
      <div class="bg-surface-container-lowest border-t border-surface-container-highest/40">
       <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-2 py-2 overflow-x-auto scrollbar-none">
