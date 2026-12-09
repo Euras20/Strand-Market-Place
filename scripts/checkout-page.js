@@ -188,7 +188,7 @@ let currentStep = 1;
                         if (token) headers['X-Guest-Cart-Token'] = token;
 
                         const ctrl = new AbortController();
-                        const timer = setTimeout(() => ctrl.abort(), 20000);
+                        const timer = setTimeout(() => ctrl.abort(), 60000);
                         const res = await fetch('https://marketplace-app-production-6dae1174.up.railway.app/api/storefront/orders', {
                             method: 'POST',
                             headers,
