@@ -187,9 +187,12 @@ let currentStep = 1;
                         };
                         if (token) headers['X-Guest-Cart-Token'] = token;
 
+                        const ctrl = new AbortController();
+                        const timer = setTimeout(() => ctrl.abort(), 20000);
                         const res = await fetch('https://marketplace-app-production-6dae1174.up.railway.app/api/storefront/orders', {
                             method: 'POST',
                             headers,
+                            signal: ctrl.signal,
                             body: JSON.stringify({
                                 email, phone, name,
                                 address_line_1: address,
@@ -200,6 +203,7 @@ let currentStep = 1;
                                 promo_code: document.getElementById('promoInput')?.value?.trim() || null
                             })
                         });
+                        clearTimeout(timer);
                         const body = await res.text();
                         if (!res.ok) throw new Error(res.status + ' ' + body);
 
@@ -242,8 +246,8 @@ let currentStep = 1;
                     } catch (err) {
                         console.error(err);
                         btn.disabled = false;
-                        btn.textContent = 'Réessayer';
-                        alert('Erreur: ' + err.message);
+                        btn.textContent = 'Confirmer la commande';
+                        alert(err.name === 'AbortError' ? 'Le serveur ne répond pas. Réessayez.' : ('Erreur: ' + err.message));
                     }
                 }
 
