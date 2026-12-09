@@ -38,7 +38,18 @@ function paintAccount() {
     }
   });
 }
-document.addEventListener('DOMContentLoaded', paintAccount);
+function paintNav() {
+  const c = getCustomer();
+  const hello = document.getElementById('navHello');
+  const name = document.getElementById('navName');
+  const account = document.getElementById('navAccount');
+  const orders = document.getElementById('navOrders');
+  if (hello) hello.textContent = 'Bonjour';
+  if (name) name.textContent = c ? (c.first_name || 'Mon compte') : 'Identifiez-vous';
+  if (account) account.href = c ? 'compte.html' : 'connexion.html';
+  if (orders) orders.href = c ? 'compte.html' : 'connexion.html';
+}
+document.addEventListener('DOMContentLoaded', () => { paintAccount(); paintNav(); });
 
 function showSignupPopup() {
   if (getCustomer()) return;
