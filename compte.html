@@ -75,6 +75,10 @@
     document.getElementById('last_name').value = c.last_name || '';
     document.getElementById('email').value = c.email || '';
     document.getElementById('phone').value = c.phone || '';
+    if (c.promo_code) {
+      const box = document.getElementById('promoBox');
+      if (box) box.innerHTML = 'Votre code : <strong>' + c.promo_code + '</strong> · −10 % au paiement';
+    }
 
     document.querySelectorAll('.tab').forEach(btn => {
       btn.onclick = () => {
