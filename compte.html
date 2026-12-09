@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mon compte · Strand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#9d3e00', 'on-primary': '#fff', surface: '#faf9f6', 'on-surface': '#1a1c1a', outline: '#8c7166' }, fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }</script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen font-sans">
+  <header class="border-b border-black/5 bg-white">
+    <div class="max-w-4xl mx-auto h-16 px-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 text-sm text-on-surface/70 hover:text-primary"><span class="material-symbols-outlined text-[20px]">arrow_back</span> Accueil</a>
+      <span class="font-bold tracking-tight">STRAND</span>
+      <button id="logout" class="text-sm text-primary font-semibold">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-5 py-8 grid md:grid-cols-[220px_1fr] gap-6">
+    <aside class="bg-white border border-black/5 rounded-xl p-3 h-fit">
+      <div class="px-3 py-2 text-xs uppercase tracking-wider text-on-surface/40">Compte</div>
+      <button data-tab="profile" class="tab w-full text-left px-3 py-2 rounded-lg font-medium bg-primary/10 text-primary">Profil</button>
+      <button data-tab="security" class="tab w-full text-left px-3 py-2 rounded-lg text-on-surface/70 hover:bg-black/5">Mot de passe</button>
+      <button data-tab="orders" class="tab w-full text-left px-3 py-2 rounded-lg text-on-surface/70 hover:bg-black/5">Commandes</button>
+      <button data-tab="promo" class="tab w-full text-left px-3 py-2 rounded-lg text-on-surface/70 hover:bg-black/5">Code promo</button>
+    </aside>
+
+    <section>
+      <div id="panel-profile" class="panel bg-white border border-black/5 rounded-xl p-6">
+        <h1 class="text-xl font-semibold">Mon profil</h1>
+        <p class="text-sm text-on-surface/60 mt-1 mb-5">Modifiez vos informations. L’email ne peut pas être changé ici.</p>
+        <form id="profileForm" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div><label class="text-sm font-medium">Prénom</label><input id="first_name" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" /></div>
+            <div><label class="text-sm font-medium">Nom</label><input id="last_name" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" /></div>
+          </div>
+          <div><label class="text-sm font-medium">Email</label><input id="email" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-surface" disabled /></div>
+          <div><label class="text-sm font-medium">Téléphone</label><input id="phone" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" /></div>
+          <p id="profileMsg" class="text-sm hidden"></p>
+          <button class="bg-primary text-on-primary rounded-lg px-5 py-2.5 font-semibold">Enregistrer</button>
+        </form>
+      </div>
+
+      <div id="panel-security" class="panel hidden bg-white border border-black/5 rounded-xl p-6">
+        <h1 class="text-xl font-semibold">Mot de passe</h1>
+        <p class="text-sm text-on-surface/60 mt-1 mb-5">Choisissez un mot de passe d’au moins 8 caractères.</p>
+        <form id="passwordForm" class="space-y-4 max-w-md">
+          <div><label class="text-sm font-medium">Mot de passe actuel</label><input name="current" type="password" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" required /></div>
+          <div><label class="text-sm font-medium">Nouveau mot de passe</label><input name="next" type="password" minlength="8" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" required /></div>
+          <p id="passwordMsg" class="text-sm hidden"></p>
+          <button class="bg-primary text-on-primary rounded-lg px-5 py-2.5 font-semibold">Mettre à jour</button>
+        </form>
+      </div>
+
+      <div id="panel-orders" class="panel hidden bg-white border border-black/5 rounded-xl p-6">
+        <h1 class="text-xl font-semibold">Mes commandes</h1>
+        <p class="text-sm text-on-surface/60 mt-2">Aucune commande pour le moment. Vos achats apparaîtront ici.</p>
+      </div>
+
+      <div id="panel-promo" class="panel hidden bg-white border border-black/5 rounded-xl p-6">
+        <h1 class="text-xl font-semibold">Code promo</h1>
+        <p class="text-sm text-on-surface/60 mt-2">Votre code de bienvenue sera disponible ici après vérification de l’email.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    const c = getCustomer();
+    if (!c) location.href = 'connexion.html';
+
+    document.getElementById('first_name').value = c.first_name || '';
+    document.getElementById('last_name').value = c.last_name || '';
+    document.getElementById('email').value = c.email || '';
+    document.getElementById('phone').value = c.phone || '';
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab').forEach(b => b.className = 'tab w-full text-left px-3 py-2 rounded-lg text-on-surface/70 hover:bg-black/5');
+        btn.className = 'tab w-full text-left px-3 py-2 rounded-lg font-medium bg-primary/10 text-primary';
+        document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('panel-' + btn.dataset.tab).classList.remove('hidden');
+      };
+    });
+
+    document.getElementById('profileForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('profileMsg');
+      try {
+        const data = await authRequest('/storefront/auth/profile', {
+          public_id: c.public_id,
+          first_name: document.getElementById('first_name').value,
+          last_name: document.getElementById('last_name').value,
+          phone: document.getElementById('phone').value,
+        });
+        // authRequest is POST only — call put
+      } catch (ex) {}
+    };
+
+    async function put(path, body) {
+      const base = window.API_BASE || 'https://marketplace-app-production-6dae1174.up.railway.app/api';
+      const res = await fetch(base + path, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Store-Code': 'agri' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || 'Erreur');
+      return data;
+    }
+
+    document.getElementById('profileForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('profileMsg');
+      msg.classList.remove('hidden');
+      try {
+        const data = await put('/storefront/auth/profile', {
+          public_id: c.public_id,
+          first_name: document.getElementById('first_name').value,
+          last_name: document.getElementById('last_name').value,
+          phone: document.getElementById('phone').value,
+        });
+        setCustomer({ ...c, ...data.customer });
+        msg.textContent = 'Profil enregistré.';
+        msg.className = 'text-sm text-green-700';
+      } catch (ex) {
+        msg.textContent = ex.message;
+        msg.className = 'text-sm text-red-700';
+      }
+    };
+
+    document.getElementById('passwordForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('passwordMsg');
+      msg.classList.remove('hidden');
+      const fd = new FormData(e.target);
+      try {
+        await put('/storefront/auth/password', {
+          public_id: c.public_id,
+          current_password: fd.get('current'),
+          password: fd.get('next'),
+        });
+        e.target.reset();
+        msg.textContent = 'Mot de passe mis à jour.';
+        msg.className = 'text-sm text-green-700';
+      } catch (ex) {
+        msg.textContent = ex.message;
+        msg.className = 'text-sm text-red-700';
+      }
+    };
+
+    document.getElementById('logout').onclick = () => { clearCustomer(); location.href = 'connexion.html'; };
+  </script>
+</body>
+</html>
