@@ -1,55 +1,200 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Inscription · Strand</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { primary: '#9d3e00', 'on-primary': '#fff', surface: '#faf9f6', 'on-surface': '#1a1c1a', outline: '#8c7166' }, fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }</script>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Créer votre compte · JS EUROPE</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: "#9d3e00",
+        "primary-container": "#c55000",
+        "on-primary": "#ffffff",
+        secondary: "#5a5f62",
+        tertiary: "#35664a",
+        surface: "#faf9f6",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f4f3f1",
+        "surface-container-high": "#e9e8e5",
+        "on-surface": "#1a1c1a",
+        "on-surface-variant": "#594238",
+        background: "#faf9f6",
+        outline: "#8c7166",
+        error: "#ba1a1a"
+      },
+      fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] }
+    }
+  }
+};
+</script>
 </head>
-<body class="bg-surface text-on-surface min-h-screen font-sans">
-  <header class="border-b border-black/5 bg-white">
-    <div class="max-w-md mx-auto h-16 px-5 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 text-sm text-on-surface/70 hover:text-primary"><span class="material-symbols-outlined text-[20px]">arrow_back</span> Accueil</a>
-      <span class="font-bold tracking-tight">STRAND</span>
+<body class="min-h-screen flex flex-col bg-background text-on-surface font-sans antialiased">
+<main class="flex-1 flex flex-col items-center justify-center px-4 py-8 md:py-12">
+  <a class="inline-flex items-center gap-2.5 group mb-6" href="index.html">
+    <span class="text-[22px] font-bold text-on-surface tracking-tight">JS EUROPE</span>
+  </a>
+
+  <div class="w-full max-w-[520px] bg-white rounded-xl border border-surface-container-high shadow-[0_1px_3px_rgba(26,28,26,0.05),0_4px_12px_rgba(26,28,26,0.03)] overflow-hidden">
+    <div class="grid grid-cols-2 border-b border-surface-container-high bg-surface-container-low/50">
+      <a class="py-3.5 text-center font-semibold text-secondary hover:text-on-surface transition-colors" href="connexion.html">Se connecter</a>
+      <button class="py-3.5 text-center font-semibold text-primary border-b-2 border-primary bg-white" type="button">Créer un compte</button>
     </div>
-  </header>
-  <main class="max-w-md mx-auto px-5 py-10">
-    <h1 class="text-2xl font-semibold">Créer un compte</h1>
-    <p class="text-sm text-on-surface/60 mt-1 mb-6">Inscrivez-vous pour suivre vos commandes et profiter des offres.</p>
-    <form id="form" class="space-y-4">
-      <div class="grid grid-cols-2 gap-3">
-        <div><label class="text-sm font-medium">Prénom</label><input name="first_name" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
-        <div><label class="text-sm font-medium">Nom</label><input name="last_name" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
+
+    <div class="p-6 md:p-8">
+      <div class="mb-6">
+        <h1 class="text-[28px] leading-9 font-semibold text-on-surface">Créer votre compte</h1>
       </div>
-      <div><label class="text-sm font-medium">Email</label><input name="email" type="email" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
-      <div><label class="text-sm font-medium">Mot de passe</label><input name="password" type="password" minlength="8" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
-      <p id="error" class="text-sm text-red-700 hidden"></p>
-      <button class="w-full bg-primary text-on-primary rounded-lg py-3 font-semibold">Créer mon compte</button>
-    </form>
-    <p class="text-sm text-center mt-6">Déjà un compte ? <a href="connexion.html" class="text-primary font-semibold">Se connecter</a></p>
-  </main>
-  <script src="auth.js"></script>
-  <script>
-    document.getElementById('form').onsubmit = async (e) => {
-      e.preventDefault();
-      const err = document.getElementById('error');
-      err.classList.add('hidden');
-      const fd = new FormData(e.target);
-      try {
-        const data = await authRequest('/storefront/auth/register', {
-          email: fd.get('email'), password: fd.get('password'),
-          first_name: fd.get('first_name'), last_name: fd.get('last_name'),
-        });
-        setCustomer(data.customer);
-        location.href = 'compte.html';
-      } catch (ex) {
-        err.textContent = ex.message;
-        err.classList.remove('hidden');
-      }
-    };
-  </script>
+
+      <form class="space-y-5" id="signup-form" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-on-surface mb-1.5" for="first_name">Prénom <span class="text-primary">*</span></label>
+            <input class="w-full h-[42px] px-3.5 rounded-lg border border-black/10 bg-white text-on-surface placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="first_name" name="first_name" placeholder="Jean" required type="text">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-on-surface mb-1.5" for="last_name">Nom <span class="text-primary">*</span></label>
+            <input class="w-full h-[42px] px-3.5 rounded-lg border border-black/10 bg-white text-on-surface placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="last_name" name="last_name" placeholder="Dupont" required type="text">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-on-surface mb-1.5" for="email">Email <span class="text-primary">*</span></label>
+          <input class="w-full h-[42px] px-3.5 rounded-lg border border-black/10 bg-white text-on-surface placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="email" name="email" placeholder="vous@email.fr" required type="email">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-on-surface mb-1.5" for="password">Mot de passe <span class="text-primary">*</span></label>
+          <div class="relative">
+            <input class="w-full h-[42px] pl-3.5 pr-10 rounded-lg border border-black/10 bg-white text-on-surface placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="password" name="password" placeholder="8 caractères minimum" required type="password" minlength="8">
+            <button aria-label="Afficher le mot de passe" class="absolute right-3 top-1/2 -translate-y-1/2 text-secondary hover:text-on-surface" id="toggle-password" type="button">
+              <span class="material-symbols-outlined text-[20px]" id="eye-icon">visibility</span>
+            </button>
+          </div>
+          <div class="mt-2 flex items-center gap-2">
+            <div class="flex-1 grid grid-cols-3 gap-1.5 h-1">
+              <div class="rounded-full bg-surface-container-high transition-colors" id="strength-1"></div>
+              <div class="rounded-full bg-surface-container-high transition-colors" id="strength-2"></div>
+              <div class="rounded-full bg-surface-container-high transition-colors" id="strength-3"></div>
+            </div>
+            <span class="text-sm text-secondary" id="strength-text">Robustesse</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-on-surface mb-1.5" for="password_confirm">Confirmer le mot de passe <span class="text-primary">*</span></label>
+          <div class="relative">
+            <input class="w-full h-[42px] pl-3.5 pr-10 rounded-lg border border-black/10 bg-white text-on-surface placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15" id="password_confirm" name="password_confirm" placeholder="Confirmer le mot de passe" required type="password">
+            <button aria-label="Afficher le mot de passe" class="absolute right-3 top-1/2 -translate-y-1/2 text-secondary hover:text-on-surface" id="toggle-confirm" type="button">
+              <span class="material-symbols-outlined text-[20px]" id="eye-icon-confirm">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-start gap-2.5 cursor-pointer">
+          <input class="mt-0.5 w-[18px] h-[18px] rounded border-black/20 text-primary focus:ring-primary/20" id="terms" name="terms" required type="checkbox">
+          <span class="text-sm text-on-surface-variant leading-snug">
+            J’accepte les <a class="text-on-surface font-medium underline underline-offset-2 hover:text-primary" href="conditions-generales-vente.html">Conditions Générales de Vente</a> et la <a class="text-on-surface font-medium underline underline-offset-2 hover:text-primary" href="politique-confidentialite.html">politique de confidentialité</a>.
+          </span>
+        </label>
+
+        <p id="error" class="text-sm text-error hidden"></p>
+
+        <button class="w-full h-12 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-semibold shadow-sm transition-all flex items-center justify-center gap-2" type="submit">
+          <span>Créer mon compte</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
+      </form>
+
+      <div class="mt-5 text-center">
+        <p class="text-sm text-secondary">
+          Déjà client ?
+          <a class="font-semibold text-primary hover:underline ml-1" href="connexion.html">Se connecter</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="auth.js"></script>
+<script>
+  function bindToggle(inputId, btnId, iconId) {
+    const input = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    const icon = document.getElementById(iconId);
+    btn.addEventListener('click', () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      icon.textContent = show ? 'visibility_off' : 'visibility';
+    });
+  }
+  bindToggle('password', 'toggle-password', 'eye-icon');
+  bindToggle('password_confirm', 'toggle-confirm', 'eye-icon-confirm');
+
+  const passwordInput = document.getElementById('password');
+  const s1 = document.getElementById('strength-1');
+  const s2 = document.getElementById('strength-2');
+  const s3 = document.getElementById('strength-3');
+  const strengthText = document.getElementById('strength-text');
+
+  passwordInput.addEventListener('input', (e) => {
+    const val = e.target.value;
+    [s1, s2, s3].forEach(el => el.className = 'rounded-full bg-surface-container-high transition-colors');
+    if (!val) {
+      strengthText.textContent = 'Robustesse';
+      strengthText.className = 'text-sm text-secondary';
+      return;
+    }
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val) && val.length >= 10) score++;
+    if (score <= 1) {
+      s1.className = 'rounded-full bg-error transition-colors';
+      strengthText.textContent = 'Faible';
+      strengthText.className = 'text-sm text-error';
+    } else if (score === 2) {
+      s1.className = s2.className = 'rounded-full bg-primary transition-colors';
+      strengthText.textContent = 'Moyen';
+      strengthText.className = 'text-sm text-primary';
+    } else {
+      s1.className = s2.className = s3.className = 'rounded-full bg-tertiary transition-colors';
+      strengthText.textContent = 'Robuste';
+      strengthText.className = 'text-sm text-tertiary';
+    }
+  });
+
+  document.getElementById('signup-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('error');
+    err.classList.add('hidden');
+    const password = document.getElementById('password').value;
+    const confirm = document.getElementById('password_confirm').value;
+    if (password !== confirm) {
+      err.textContent = 'Les mots de passe ne correspondent pas.';
+      err.classList.remove('hidden');
+      return;
+    }
+    try {
+      const data = await authRequest('/storefront/auth/register', {
+        email: document.getElementById('email').value,
+        password,
+        first_name: document.getElementById('first_name').value,
+        last_name: document.getElementById('last_name').value,
+      });
+      setCustomer(data.customer);
+      location.href = 'compte.html';
+    } catch (ex) {
+      err.textContent = ex.message || 'Impossible de créer le compte.';
+      err.classList.remove('hidden');
+    }
+  };
+</script>
 </body>
 </html>
