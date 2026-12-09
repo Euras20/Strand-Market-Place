@@ -189,7 +189,7 @@ tailwind.config = {
         last_name: document.getElementById('last_name').value,
       });
       setCustomer(data.customer);
-      location.href = 'index.html';
+      location.href = 'verification.html?email=' + encodeURIComponent(document.getElementById('email').value);
     } catch (ex) {
       err.textContent = ex.message || 'Impossible de créer le compte.';
       err.classList.remove('hidden');
