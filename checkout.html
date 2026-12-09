@@ -686,6 +686,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const subtotal = totals.subtotal || totals.total || 0;
     const tax = subtotal * 0.2;
     const ttc = subtotal + tax;
+    window.checkoutSubtotal = subtotal;
 
     function itemHtml(it, size = 'w-16 h-16') {
       const variant = it.variant || {};
@@ -749,6 +750,50 @@ document.addEventListener('DOMContentLoaded', async () => {
 </script>
 
 <script src="scripts/checkout.js"></script>
+<script>
+function bindPromo() {
+  const input = document.getElementById('promoInput');
+  const totalEl = document.getElementById('summaryTotal');
+  if (!input || input.dataset.bound) return;
+  input.dataset.bound = '1';
+  const note = document.createElement('p');
+  note.id = 'promoFeedbackLive';
+  note.className = 'text-xs mt-1';
+  input.insertAdjacentElement('afterend', note);
+  input.addEventListener('change', async () => {
+    const code = input.value.trim();
+    const email = document.getElementById('contactEmail')?.value?.trim();
+    if (!code) { note.textContent = ''; return; }
+    if (!email) { note.textContent = 'Entrez votre email à l’étape 1.'; note.style.color = '#ba1a1a'; return; }
+    const subtotal = window.checkoutSubtotal || 0;
+    note.textContent = 'Vérification...';
+    note.style.color = '#5a5f62';
+    try {
+      const res = await fetch('https://marketplace-app-production-6dae1174.up.railway.app/api/storefront/promo/preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Store-Code': 'agri' },
+        body: JSON.stringify({ code, email, subtotal })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.valid) {
+        note.textContent = data.message || 'Code invalide.';
+        note.style.color = '#ba1a1a';
+        return;
+      }
+      const discount = data.discount || 0;
+      const tax = (subtotal - discount) * 0.2;
+      const ttc = subtotal - discount + tax;
+      note.textContent = 'Code accepté · −' + discount.toFixed(2) + ' €';
+      note.style.color = '#35664a';
+      if (totalEl) totalEl.textContent = ttc.toFixed(2).replace('.', ',') + ' €';
+    } catch (e) {
+      note.textContent = 'Impossible de vérifier le code.';
+      note.style.color = '#ba1a1a';
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', () => setTimeout(bindPromo, 800));
+</script>
 <script src="scripts/checkout-page.js"></script>
 
 </body>
