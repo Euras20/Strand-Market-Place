@@ -18,12 +18,20 @@ async function authRequest(path, body) {
 
 function paintAccount() {
   const c = getCustomer();
-  document.querySelectorAll('a[aria-label="Compte pro"], a[aria-label="Compte"]').forEach(a => {
+  const links = new Set();
+  document.querySelectorAll('a[aria-label="Compte pro"], a[aria-label="Compte"], a[aria-label="Mon compte"], a[aria-label="Connexion"]').forEach(a => links.add(a));
+  document.querySelectorAll('.material-symbols-outlined').forEach(icon => {
+    if ((icon.textContent || '').trim() === 'account_circle') {
+      const a = icon.closest('a');
+      if (a) links.add(a);
+    }
+  });
+  links.forEach(a => {
     a.href = c ? 'compte.html' : 'connexion.html';
     a.setAttribute('aria-label', c ? 'Mon compte' : 'Connexion');
     if (c && c.first_name && !a.dataset.named) {
       const label = document.createElement('span');
-      label.className = 'hidden md:inline text-xs font-semibold ml-1';
+      label.className = 'hidden lg:inline text-xs font-semibold ml-1';
       label.textContent = c.first_name;
       a.appendChild(label);
       a.dataset.named = '1';
