@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inscription · Strand</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#9d3e00', 'on-primary': '#fff', surface: '#faf9f6', 'on-surface': '#1a1c1a', outline: '#8c7166' }, fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }</script>
+</head>
+<body class="bg-surface text-on-surface min-h-screen font-sans">
+  <header class="border-b border-black/5 bg-white">
+    <div class="max-w-md mx-auto h-16 px-5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 text-sm text-on-surface/70 hover:text-primary"><span class="material-symbols-outlined text-[20px]">arrow_back</span> Accueil</a>
+      <span class="font-bold tracking-tight">STRAND</span>
+    </div>
+  </header>
+  <main class="max-w-md mx-auto px-5 py-10">
+    <h1 class="text-2xl font-semibold">Créer un compte</h1>
+    <p class="text-sm text-on-surface/60 mt-1 mb-6">Inscrivez-vous pour suivre vos commandes et profiter des offres.</p>
+    <form id="form" class="space-y-4">
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="text-sm font-medium">Prénom</label><input name="first_name" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
+        <div><label class="text-sm font-medium">Nom</label><input name="last_name" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
+      </div>
+      <div><label class="text-sm font-medium">Email</label><input name="email" type="email" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
+      <div><label class="text-sm font-medium">Mot de passe</label><input name="password" type="password" minlength="8" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-white" required /></div>
+      <p id="error" class="text-sm text-red-700 hidden"></p>
+      <button class="w-full bg-primary text-on-primary rounded-lg py-3 font-semibold">Créer mon compte</button>
+    </form>
+    <p class="text-sm text-center mt-6">Déjà un compte ? <a href="connexion.html" class="text-primary font-semibold">Se connecter</a></p>
+  </main>
+  <script src="auth.js"></script>
+  <script>
+    document.getElementById('form').onsubmit = async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('error');
+      err.classList.add('hidden');
+      const fd = new FormData(e.target);
+      try {
+        const data = await authRequest('/storefront/auth/register', {
+          email: fd.get('email'), password: fd.get('password'),
+          first_name: fd.get('first_name'), last_name: fd.get('last_name'),
+        });
+        setCustomer(data.customer);
+        location.href = 'compte.html';
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.classList.remove('hidden');
+      }
+    };
+  </script>
+</body>
+</html>
