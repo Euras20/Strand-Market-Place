@@ -675,7 +675,6 @@
         </div>
     </footer>
   <script src="scripts/api.js"></script>
-<script src="scripts/api.js"></script>
 <script src="scripts/cart.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async () => {
@@ -715,6 +714,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="flex justify-between"><span class="text-secondary">Sous-total HT</span><span>${StorefrontAPI.formatPrice(subtotal)}</span></div>
           <div class="flex justify-between"><span class="text-secondary">TVA 20%</span><span>${StorefrontAPI.formatPrice(tax)}</span></div>
           <div class="pt-2 flex justify-between font-bold"><span>Total TTC</span><span class="text-primary">${StorefrontAPI.formatPrice(ttc)}</span></div>
+          <div class="pt-3">
+            <label class="block text-sm font-semibold mb-1">Code promo</label>
+            <input id="promoInputMobile" class="w-full h-10 px-3 border rounded-lg uppercase" placeholder="JS-XXXXXX" oninput="document.getElementById('promoInput').value=this.value" />
+          </div>
         </div>`;
     }
     const mobileTotal = document.querySelector('#mobileSummaryToggle .font-headline-sm');
@@ -728,7 +731,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="space-y-2 text-on-surface font-body-sm">
           <div class="flex justify-between"><span class="text-secondary">Sous-total HT</span><span>${StorefrontAPI.formatPrice(subtotal)}</span></div>
           <div class="flex justify-between"><span class="text-secondary">TVA 20%</span><span>${StorefrontAPI.formatPrice(tax)}</span></div>
-          <div class="pt-2 flex justify-between font-bold text-lg"><span>Total TTC</span><span class="text-primary">${StorefrontAPI.formatPrice(ttc)}</span></div>
+          <div class="pt-2 flex justify-between font-bold text-lg"><span>Total TTC</span><span class="text-primary" id="summaryTotal">${StorefrontAPI.formatPrice(ttc)}</span></div>
+          <div class="pt-3">
+            <label class="block text-sm font-semibold mb-1" for="promoInput">Code promo</label>
+            <input id="promoInput" class="w-full h-10 px-3 border border-outline rounded-lg uppercase bg-white" placeholder="JS-XXXXXX" />
+            <p class="text-xs text-secondary mt-1">−10 % avec votre code, sur le même email.</p>
+          </div>
         </div>`;
       // Replace the product items area (keep the title)
       const titleRow = summaryCard.querySelector('.flex.items-center.justify-between');
