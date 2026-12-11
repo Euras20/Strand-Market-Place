@@ -91,7 +91,7 @@ async function syncCartDrawer() {
                   <span class="w-8 text-center font-numeric-data text-[13px] font-bold">${qty}</span>
                   <button class="w-7 h-7 flex items-center justify-center hover:bg-surface-container rounded-r-lg" onclick="StorefrontAPI.updateCartItem(${it.id}, ${qty + 1})" type="button">+</button>
                 </div>
-                <div class="text-right"><div class="font-title-md font-bold">${StorefrontAPI.formatPrice(price * qty)}</div></div>
+                <div class="text-right"><div class="font-title-md font-bold">${StorefrontAPI.formatPrice(StorefrontAPI.ttc(price) * qty)}</div></div>
               </div>
             </div>
             <button class="text-secondary hover:text-error self-start" onclick="StorefrontAPI.removeCartItem(${it.id})" type="button">

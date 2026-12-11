@@ -189,8 +189,8 @@ function renderProductCard(product) {
       </div>
       <div class="mt-space-md">
         <div class="flex items-baseline gap-2 mb-space-sm">
-          <span class="font-headline-sm text-headline-sm text-on-surface font-bold">${StorefrontAPI.formatPrice(price)} HT</span>
-          ${compare ? `<span class="text-on-surface-variant line-through text-body-sm">${StorefrontAPI.formatPrice(compare)} HT</span>` : ''}
+          <span class="font-headline-sm text-headline-sm text-on-surface font-bold">${StorefrontAPI.formatPrice(StorefrontAPI.ttc(price))} TTC</span>
+          ${compare ? `<span class="text-on-surface-variant line-through text-body-sm">${StorefrontAPI.formatPrice(StorefrontAPI.ttc(compare))} TTC</span>` : ''}
         </div>
         <div class="flex gap-2">
           <button class="flex-1 bg-primary text-on-primary rounded-lg py-2.5 font-semibold hover:bg-primary-container transition-colors" onclick="event.stopPropagation(); window.quickBuy && window.quickBuy('${variant.id || ''}', '${slug}')" type="button">Acheter</button>

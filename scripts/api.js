@@ -44,6 +44,8 @@ function mediaUrl(media) {
   return null;
 }
 
+const TVA = 1.2;
+function ttc(n) { return Number(n || 0); }
 function formatPrice(n) {
   return Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 }
@@ -66,6 +68,7 @@ window.StorefrontAPI = {
   api,
   mediaUrl,
   formatPrice,
+  ttc,
   PLACEHOLDER,
   getGuestToken,
   setGuestToken,

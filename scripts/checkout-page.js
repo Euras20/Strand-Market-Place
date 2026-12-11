@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (cart.length === 0) return;
 
   const totalHT = getCartTotal();
-  const totalTTC = totalHT * 1.20;
+  const totalTTC = totalHT;
 
   // Update total displays
   document.querySelectorAll('.font-headline-sm, .font-headline-lg, .font-title-md').forEach(el => {
@@ -304,8 +304,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const data = await res.json();
     const items = data.cart?.items || [];
     const subtotal = Number(data.totals?.subtotal || 0);
-    const tva = subtotal * 0.20;
-    const total = subtotal + tva;
+    const tva = subtotal - subtotal / 1.2;
+    const total = subtotal;
     const fmt = StorefrontAPI.formatPrice;
 
     const itemHtml = items.length
@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', async () => {
               <h3 class="font-title-md text-title-md text-on-surface leading-tight truncate">${name}</h3>
               <div class="flex items-center justify-between mt-2">
                 <span class="font-body-sm text-[11px] text-secondary">Réf. ${sku} · Qté ${qty}</span>
-                <span class="font-title-md text-title-md text-on-surface font-bold">${fmt(price)} HT</span>
+                <span class="font-title-md text-title-md text-on-surface font-bold">${fmt(price)} TTC</span>
               </div>
             </div>
           </div>`;
@@ -334,13 +334,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       </div>
       ${itemHtml}
       <div class="space-y-2 pt-2 font-body-md text-body-md text-on-surface border-t border-surface-container-highest/60">
-        <div class="flex justify-between"><span class="text-secondary">Sous-total HT</span><span class="font-medium">${fmt(subtotal)}</span></div>
-        <div class="flex justify-between"><span class="text-secondary">TVA (20%)</span><span class="font-medium">${fmt(tva)}</span></div>
+        <div class="flex justify-between"><span class="text-secondary">Sous-total TTC</span><span class="font-medium">${fmt(subtotal)}</span></div>
+        <div class="flex justify-between"><span class="text-secondary">dont TVA 20 %</span><span class="font-medium">${fmt(tva)}</span></div>
         <div class="flex justify-between items-center pt-2 border-t">
           <span class="font-bold">Total à régler</span>
           <span class="font-headline-sm text-primary font-bold">${fmt(total)}</span>
         </div>
-        <p class="text-secondary text-sm">Soit ${fmt(subtotal)} HT</p>
+        <p class="text-secondary text-sm">Prix TTC, TVA incluse</p>
+        <div class="pt-3">
+          <label class="block text-sm font-semibold mb-1">Code promo</label>
+          <div class="flex gap-2">
+            <input id="promoInput" class="flex-1 h-10 px-3 border border-outline rounded-lg uppercase bg-white" placeholder="JS-XXXXXX" />
+            <button type="button" class="h-10 px-3 bg-primary text-white rounded-lg text-sm font-semibold" onclick="applyPromoNow(document.getElementById('promoInput'), document.getElementById('promoFeedback'))">Appliquer</button>
+          </div>
+          <p id="promoFeedback" class="text-xs mt-1"></p>
+        </div>
       </div>
     `;
     const payAmt = document.getElementById('payment-amount');

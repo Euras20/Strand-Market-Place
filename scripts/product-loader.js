@@ -27,23 +27,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Prices
     const priceHt = document.getElementById('price-ht');
-    if (priceHt) priceHt.textContent = StorefrontAPI.formatPrice(price);
+    if (priceHt) priceHt.textContent = StorefrontAPI.formatPrice(StorefrontAPI.ttc(price));
     const priceHtMobile = document.getElementById('price-ht-mobile');
-    if (priceHtMobile) priceHtMobile.textContent = StorefrontAPI.formatPrice(price) + ' HT';
+    if (priceHtMobile) priceHtMobile.textContent = StorefrontAPI.formatPrice(StorefrontAPI.ttc(price)) + ' TTC';
     const stickyHt = document.getElementById('sticky-price-ht-mobile');
-    if (stickyHt) stickyHt.textContent = StorefrontAPI.formatPrice(price);
+    if (stickyHt) stickyHt.textContent = StorefrontAPI.formatPrice(StorefrontAPI.ttc(price));
 
     const priceTtc = document.getElementById('price-ttc');
-    if (priceTtc) priceTtc.textContent = StorefrontAPI.formatPrice(price * 1.2);
+    if (priceTtc) priceTtc.textContent = StorefrontAPI.formatPrice(price);
     const priceTtcMobile = document.getElementById('price-ttc-mobile');
-    if (priceTtcMobile) priceTtcMobile.textContent = 'Soit ' + StorefrontAPI.formatPrice(price * 1.2) + ' TTC';
+    if (priceTtcMobile) priceTtcMobile.textContent = StorefrontAPI.formatPrice(price) + ' TTC';
     const stickyTtc = document.getElementById('sticky-price-ttc-mobile');
-    if (stickyTtc) stickyTtc.textContent = 'TTC : ' + StorefrontAPI.formatPrice(price * 1.2);
+    if (stickyTtc) stickyTtc.textContent = StorefrontAPI.formatPrice(price) + ' TTC';
 
     const crossed = document.getElementById('crossed-price');
     if (crossed) {
       if (compare && compare > price) {
-        crossed.textContent = StorefrontAPI.formatPrice(compare) + ' HT';
+        crossed.textContent = StorefrontAPI.formatPrice(StorefrontAPI.ttc(compare)) + ' TTC';
         crossed.classList.remove('hidden');
       } else {
         crossed.classList.add('hidden');
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           return `<a href="product.html?slug=${encodeURIComponent(p.slug)}" class="w-48 flex-shrink-0 p-3 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
             <div class="aspect-[4/3] rounded-lg overflow-hidden bg-surface-container"><img class="w-full h-full object-cover" src="${pImg}" alt=""/></div>
             <span class="font-label-md text-[12px] text-on-surface font-semibold line-clamp-2">${p.name}</span>
-            <span class="font-headline-sm text-[14px] text-on-surface font-bold">${StorefrontAPI.formatPrice(pPrice)} HT</span>
+            <span class="font-headline-sm text-[14px] text-on-surface font-bold">${StorefrontAPI.formatPrice(StorefrontAPI.ttc(pPrice))} TTC</span>
           </a>`;
         }).join('');
       } catch (e) { /* ignore related load failure */ }
