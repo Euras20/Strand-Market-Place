@@ -137,27 +137,21 @@
 <body class="bg-background font-body-md text-body-md text-on-surface antialiased">
 
   <!-- ===================== MOBILE HEADER ===================== -->
-  <header class="md:hidden fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-    <div class="bg-surface-container-low text-on-surface-variant text-label-md font-label-md py-space-xs">
-      <div class="w-full max-w-[1600px] mx-auto px-3 flex items-center justify-between text-[11px] gap-2">
-        <div class="flex items-center gap-1 truncate"><span class="material-symbols-outlined text-[14px] text-tertiary shrink-0">local_shipping</span><span class="truncate">Livraison spécialisée France & Europe</span></div>
-        <a class="flex items-center gap-1 shrink-0 font-semibold text-primary" href="tel:0189402210"><span class="material-symbols-outlined text-[14px]">support_agent</span><span>+33644686108</span></a>
-      </div>
-    </div>
-    <div class="w-full mx-auto px-3 py-2.5 flex flex-col gap-2.5 bg-surface-container-lowest border-b border-surface-container-highest/60">
+  <header class="md:hidden fixed top-0 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
+    <div class="w-full mx-auto px-3 py-2.5 flex flex-col gap-2.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <button aria-label="Ouvrir les catégories" class="p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center justify-center cursor-pointer" onclick="toggleCategoryDrawer(true)" type="button"><span class="material-symbols-outlined text-[22px] text-primary">menu</span></button>
           <a class="flex items-center gap-1.5" data-path="accueil" href="index.html">
             <div class="w-7 h-7 rounded-lg bg-primary text-on-primary font-headline-md font-bold flex items-center justify-center text-[15px] shadow-sm">S</div>
-            <div class="flex flex-col leading-none"><span class="font-headline-sm text-[16px] text-on-surface font-bold tracking-tight">JS EUROPE</span><span class="font-label-caps text-[9px] text-on-surface-variant uppercase tracking-wider">Marketplace Pro</span></div>
+            <div class="flex flex-col leading-none"><span class="font-headline-sm text-[16px] text-white font-bold tracking-tight">JS EUROPE</span><span class="font-label-caps text-[9px] text-white/70 uppercase tracking-wider">Marketplace Pro</span></div>
           </a>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <a aria-label="Favoris" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" data-path="espace-client" href="espace-client.html"><span class="material-symbols-outlined text-[20px]">favorite</span></a>
-          <a aria-label="Compte pro" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">account_circle</span></a>
+          <a aria-label="Favoris" class="p-1.5 rounded-lg text-white hover:text-white transition-colors" data-path="espace-client" href="espace-client.html"><span class="material-symbols-outlined text-[20px]">favorite</span></a>
+          <a aria-label="Compte pro" class="p-1.5 rounded-lg text-white hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">account_circle</span></a>
           <a class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 transition-colors" data-path="panier" href="checkout.html" onclick="toggleCartDrawer(true); return false;">
-            <div class="relative flex items-center"><span class="material-symbols-outlined text-primary text-[20px]">shopping_bag</span><span data-cart-count class="absolute -top-1.5 -right-2 bg-primary text-on-primary font-label-caps text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span></div>
+            <div class="relative flex items-center"><span class="material-symbols-outlined text-white text-[20px]">shopping_bag</span><span data-cart-count class="absolute -top-1.5 -right-2 bg-primary text-on-primary font-label-caps text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span></div>
             <span data-cart-total class="font-numeric-data text-[12px] text-primary font-bold hidden xs:inline">0 €</span>
           </a>
         </div>
@@ -173,83 +167,89 @@
       <div class="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
         <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-[12px] font-semibold shrink-0" onclick="toggleCategoryDrawer(true)" type="button"><span class="material-symbols-outlined text-[18px]">menu</span><span>Toutes les catégories</span></button>
         <a class="px-3 py-1.5 text-primary font-label-md text-[12px] font-semibold hover:bg-surface-container-low rounded-lg whitespace-nowrap" href="category.html?promo=1">Promotions</a>
-        <a class="px-3 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg whitespace-nowrap font-label-md text-[12px]" href="category.html?sort=newest">Nouveautés</a>
-        <a class="px-3 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg whitespace-nowrap font-label-md text-[12px]" href="a-propos.html">À propos</a>
-        <a class="px-3 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg whitespace-nowrap font-label-md text-[12px]" href="guide-achat-financement.html">Guide</a>
-        <a class="px-3 py-1.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg whitespace-nowrap font-label-md text-[12px]" href="#">Plus</a>
+        <a class="px-3 py-1.5 text-white hover:text-white rounded-lg whitespace-nowrap font-label-md text-[12px]" href="category.html?sort=newest">Nouveautés</a>
+        <a class="px-3 py-1.5 text-white hover:text-white rounded-lg whitespace-nowrap font-label-md text-[12px]" href="a-propos.html">À propos</a>
+        <a class="px-3 py-1.5 text-white hover:text-white rounded-lg whitespace-nowrap font-label-md text-[12px]" href="guide-achat-financement.html">Guide</a>
+        <a class="px-3 py-1.5 text-white hover:text-white rounded-lg whitespace-nowrap font-label-md text-[12px]" href="#">Plus</a>
       </div>
     </div>
   </header>
 
   <!-- ===================== DESKTOP HEADER ===================== -->
-  <header
-    class="hidden md:block fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-    <div class="bg-surface-container-low text-on-surface-variant text-label-md font-label-md py-space-xs">
+  <header class="hidden md:block fixed top-0 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
+    </div>
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
-  <a class="flex items-center gap-2 shrink-0" href="index.html">
-    <div class="flex flex-col">
-      <span class="font-black text-xl tracking-tighter text-on-surface leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
-      <span class="font-label-caps text-[10px] text-on-surface-variant uppercase">JS Europe</span>
+      <a class="flex items-center gap-2 shrink-0" href="index.html">
+        <div class="flex flex-col">
+          <span class="font-black text-xl tracking-tighter text-white leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+          <span class="font-label-caps text-[10px] text-white/70 tracking-wider uppercase">Marketplace Pro</span>
+        </div>
+      </a>
+      <a class="hidden lg:flex items-center gap-1.5 shrink-0 text-white hover:text-primary" href="checkout.html">
+        <span class="material-symbols-outlined text-[20px] text-primary">location_on</span>
+        <span class="leading-tight">
+          <span class="block text-[11px] text-white/60">Livraison</span>
+          <span class="block text-sm font-semibold">France</span>
+        </span>
+      </a>
+      <div class="relative flex-1 search-container min-w-0">
+        <div class="flex items-center w-full bg-white rounded-xl overflow-hidden">
+          <select id="searchScope" class="h-11 px-3 bg-neutral-100 text-on-surface text-sm border-r border-neutral-200 focus:outline-none">
+            <option>Toutes</option>
+            <option>Agricole</option>
+            <option>Énergie</option>
+            <option>BTP</option>
+            <option>Atelier</option>
+          </select>
+          <input class="flex-1 bg-transparent px-4 py-2.5 text-on-surface placeholder:text-secondary focus:outline-none" placeholder="Rechercher un matériel, une marque, une référence..." type="search" id="site-search" />
+          <button aria-label="Lancer la recherche" class="m-1 px-4 py-2 bg-primary text-on-primary rounded-lg" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button>
+        </div>
+      </div>
+      <div class="hidden xl:flex items-center gap-1.5 shrink-0 text-white">
+        <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#0055A4"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#EF4135"/></svg>
+        <span class="text-sm font-semibold">FR</span>
+      </div>
+      <a id="navAccount" class="hidden md:flex items-center gap-1.5 shrink-0 text-white hover:text-primary" href="connexion.html">
+        <span class="material-symbols-outlined text-[26px]">account_circle</span>
+        <span class="leading-tight">
+          <span id="navHello" class="block text-[11px] text-white/60">Bonjour</span>
+          <span id="navName" class="block text-sm font-semibold">Identifiez-vous</span>
+        </span>
+      </a>
+      <a id="navOrders" class="hidden lg:flex flex-col leading-tight shrink-0 text-white hover:text-primary" href="connexion.html">
+        <span class="text-[11px] text-white/60">Vos</span>
+        <span class="text-sm font-semibold">Commandes</span>
+      </a>
+      <a class="flex items-center gap-2 pl-2 pr-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 shrink-0" href="checkout.html" onclick="toggleCartDrawer(true); return false;">
+        <span class="relative">
+          <span class="material-symbols-outlined text-white text-[24px]">shopping_bag</span>
+          <span data-cart-count class="absolute -top-1.5 -right-2 bg-white text-[#3d2b22] text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+        </span>
+        <span data-cart-total class="text-sm font-bold text-white">0,00 €</span>
+      </a>
     </div>
-  </a>
-  <a class="hidden lg:flex items-center gap-1.5 shrink-0 text-on-surface hover:text-primary" href="checkout.html">
-    <span class="material-symbols-outlined text-[20px] text-primary">location_on</span>
-    <span class="leading-tight">
-      <span class="block text-[11px] text-secondary">Livraison</span>
-      <span class="block text-sm font-semibold">France</span>
-    </span>
-  </a>
-  <div class="relative flex-1 min-w-0">
-    <div class="flex items-center w-full bg-surface-container-low/70 border border-surface-container-highest/60 rounded-xl focus-within:border-primary">
-      <input class="w-full bg-transparent px-4 py-2.5 placeholder:text-secondary focus:outline-none" placeholder="Rechercher un matériel..." type="search" id="site-search" />
-      <button class="m-1 px-4 py-2 bg-primary text-on-primary rounded-lg" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button>
-    </div>
-  </div>
-  <div class="hidden xl:flex items-center gap-1.5 shrink-0 text-on-surface">
-    <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect width="6" height="12" fill="#0055A4"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#EF4135"/></svg>
-    <span class="text-sm font-semibold">FR</span>
-  </div>
-  <a id="navAccount" class="hidden md:flex items-center gap-1.5 shrink-0 text-on-surface hover:text-primary" href="connexion.html">
-    <span class="material-symbols-outlined text-[26px]">account_circle</span>
-    <span class="leading-tight">
-      <span id="navHello" class="block text-[11px] text-secondary">Bonjour</span>
-      <span id="navName" class="block text-sm font-semibold">Identifiez-vous</span>
-    </span>
-  </a>
-  <a id="navOrders" class="hidden lg:flex flex-col leading-tight shrink-0 text-on-surface hover:text-primary" href="connexion.html">
-    <span class="text-[11px] text-secondary">Vos</span>
-    <span class="text-sm font-semibold">Commandes</span>
-  </a>
-  <a class="flex items-center gap-2 pl-2 pr-3 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 shrink-0" href="#" onclick="toggleCartDrawer(true); return false;">
-    <span class="relative">
-      <span class="material-symbols-outlined text-primary text-[24px]">shopping_bag</span>
-      <span data-cart-count class="absolute -top-1.5 -right-2 bg-primary text-on-primary text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
-    </span>
-    <span data-cart-total class="text-sm font-bold text-primary">0,00 €</span>
-  </a>
-</div>
-    </div>
-    <div class="bg-surface-container-lowest border-t border-surface-container-highest/40">
-      <div
-        class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-2 py-2 overflow-x-auto scrollbar-none">
+    <div class="bg-[#4a3428] border-t border-white/10">
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 flex items-center gap-2 py-2 overflow-x-auto scrollbar-none">
         <button
           class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold transition-colors shrink-0"
           onclick="toggleCategoryDrawer(true)" type="button"><span
             class="material-symbols-outlined text-[20px]">menu</span><span>Toutes les catégories</span></button>
-        <a class="px-3 py-2 text-primary font-label-md text-label-md font-semibold hover:bg-surface-container-low rounded-lg transition-colors whitespace-nowrap"
+        <a class="px-3 py-2 text-white font-label-md text-label-md font-semibold hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap"
           href="#">Promotions</a>
-        <a class="px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors whitespace-nowrap font-label-md"
+        <a class="px-3 py-2 text-white/80 hover:text-white rounded-lg transition-colors whitespace-nowrap font-label-md"
           href="#">Nouveautés</a>
-        <a class="px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors whitespace-nowrap font-label-md"
+        <a class="px-3 py-2 text-white/80 hover:text-white rounded-lg transition-colors whitespace-nowrap font-label-md"
           href="#">À propos</a>
-        <a class="px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors whitespace-nowrap font-label-md"
+        <a class="px-3 py-2 text-white/80 hover:text-white rounded-lg transition-colors whitespace-nowrap font-label-md"
           href="#">Guide</a>
-        <a class="px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors whitespace-nowrap font-label-md"
+        <a class="px-3 py-2 text-white/80 hover:text-white rounded-lg transition-colors whitespace-nowrap font-label-md"
           href="#">Plus</a>
+
       </div>
     </div>
   </header>
 
+  
   <main class="w-full bg-background min-h-screen">
     <!-- MOBILE MAIN -->
     <div class="md:hidden pt-[98px]">
@@ -260,12 +260,12 @@
             <div class="absolute inset-0 bg-cover bg-center opacity-95" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQ5Rb0wHFRFoIr38N6m6Fykd5XO0LHy-17P7j9VoWBjjjeV46QXOtZZTohXatUUWyiiSwF1qNSYMpV0VF2M0NhJ-9IL9x3cZMUS9Mpa-Xokhxu2vVTnlB07OwpuMMNUZbTk9xBQUvzJvW6yXkv2nyw4sbvQcCA-3STHFyZf0LNnR8cg4G_xocWfSKBG1oQofE5az8cXTg49sG6bd4QOb1gdgCPnBhvgpf5KlOqncUa')"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-[#252A2D]/95 via-[#252A2D]/80 to-[#252A2D]/40"></div>
             <div class="relative z-10 space-y-2">
-              <div class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-surface-container-highest/20 backdrop-blur-sm rounded text-primary-fixed font-label-caps text-[10px] uppercase tracking-wider"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>SÉLECTION SAISONNIÈRE 2020</div>
+              <div class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-surface-container-highest/20 backdrop-blur-sm rounded text-primary-fixed font-label-caps text-[10px] uppercase tracking-wider"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>SÉLECTION SAISONNIÈRE</div>
               <h1 class="font-headline-xl-mobile text-[22px] leading-tight text-surface-container-lowest font-bold" id="hero-title-mobile">Les équipements qui font avancer vos projets.</h1>
               <p class="font-body-sm text-[12px] text-surface-container-high leading-relaxed" id="hero-subtitle-mobile">Découvrez une sélection rigoureuse de machines agricoles, outillage d'atelier et BTP certifiés, livrables avec hayon.</p>
               <div class="flex flex-col gap-2 pt-1">
                 <a class="w-full py-2.5 px-4 bg-primary text-on-primary font-label-md text-[13px] rounded-lg font-semibold text-center flex items-center justify-center gap-1.5" href="category.html"><span>Découvrir nos produits</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
-                <button class="w-full py-2 px-4 bg-surface-container-lowest/90 text-on-surface font-label-md text-[13px] rounded-lg font-semibold flex items-center justify-center gap-1.5" onclick="openDevisModal('Général - Équipements 2020')" type="button"><span class="material-symbols-outlined text-[16px] text-secondary">request_quote</span><span>Demander un devis direct</span></button>
+                <button class="w-full py-2 px-4 bg-surface-container-lowest/90 text-on-surface font-label-md text-[13px] rounded-lg font-semibold flex items-center justify-center gap-1.5" onclick="openDevisModal('Général - Équipements')" type="button"><span class="material-symbols-outlined text-[16px] text-secondary">request_quote</span><span>Demander un devis direct</span></button>
               </div>
             </div>
           </div>
@@ -368,7 +368,7 @@
             <div class="relative z-10 max-w-xl space-y-space-sm">
               <div
                 class="inline-flex items-center gap-2 px-2.5 py-1 bg-surface-container-highest/20 backdrop-blur-sm rounded text-primary-fixed font-label-caps text-label-caps uppercase tracking-wider">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>SÉLECTION SAISONNIÈRE 2020</div>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>SÉLECTION SAISONNIÈRE</div>
               <h1
                 class="font-headline-xl text-headline-xl text-surface-container-lowest tracking-tight font-bold leading-tight"
                 id="hero-title">Les équipements qui font avancer vos projets.</h1>
@@ -381,7 +381,7 @@
                     class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
                 <button
                   class="px-space-md py-2.5 bg-surface-container-lowest/90 hover:bg-surface-container-lowest text-on-surface font-label-lg text-label-lg rounded-xl transition-colors shadow-sm flex items-center gap-2"
-                  onclick="openDevisModal('Général - Équipements 2020')" type="button"><span
+                  onclick="openDevisModal('Général - Équipements')" type="button"><span
                     class="material-symbols-outlined text-[18px] text-secondary">request_quote</span><span>Demander un
                     devis direct</span></button>
               </div>
@@ -437,7 +437,7 @@
               <span class="material-symbols-outlined text-[24px]">verified_user</span></div>
             <div>
               <h3 class="font-title-md text-title-md text-on-surface font-semibold">PAIEMENT SÉCURISÉ & CHORUS</h3>
-              <p class="font-body-sm text-body-sm text-secondary mt-0.5 leading-snug">Règlement CB sécurisé, virement
+              <p class="font-body-sm text-body-sm text-secondary mt-0.5 leading-snug">Règlement par virement bancaire
                 bancaire et mandats administratifs 30j.</p>
             </div>
           </div>
@@ -888,8 +888,7 @@
                 <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8ccE9FtINTq8VpFC-3pOwY9RIBeXHEP89R8v_7JbxHfQpOMCc1C1vU57mnzCyG5BPsiwAPnhfL5WbqL9nbnWdT5Yj58Ka2BOa7aZwwNYyhfG-J6RV0N_gYejysqw1NNjwf7zcvUlAq7d-_BhI5YGk_dQDnr8UfjMDop5ZjiSfp2QIo7sALnR8xrp19vQARl6p7aRvUYYjxFcAhSNP6KAHUfk298ngpGJdZPT7eMIt" />
                 <div class="absolute top-2 left-2"><span
-                    class="px-2 py-0.5 bg-surface-container-highest text-on-surface font-label-caps text-label-caps rounded font-semibold">NOUVEAU
-                    2020</span></div>
+                    class="px-2 py-0.5 bg-surface-container-highest text-on-surface font-label-caps text-label-caps rounded font-semibold">NOUVEAU</span></div>
                 <button aria-label="Favoris"
                   class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/90 text-secondary flex items-center justify-center shadow-sm"
                   onclick="event.stopPropagation(); toggleWishlist(this, 'Mini-dumper')" type="button"><span
@@ -1367,7 +1366,7 @@
         <div class="text-center mb-space-lg">
           <span class="inline-block px-3 py-1 bg-primary/10 text-primary font-label-caps text-label-caps uppercase tracking-wider rounded">Témoignages</span>
           <h2 class="font-headline-lg text-headline-lg text-on-surface font-bold mt-space-sm">Ils nous font confiance</h2>
-          <p class="font-body-lg text-secondary max-w-2xl mx-auto mt-space-sm">Retours d'agriculteurs et d'entreprises qui équipent leur activité avec Strand.</p>
+          <p class="font-body-lg text-secondary max-w-2xl mx-auto mt-space-sm">Retours d'agriculteurs et d'entreprises qui équipent leur activité avec JS Europe.</p>
         </div>
         <div class="relative">
           <div class="flex gap-4 animate-marquee" style="animation: marquee 60s linear infinite;">
@@ -1577,7 +1576,7 @@
             S</div>
           <div><span class="font-headline-sm text-headline-sm font-bold text-on-surface block leading-tight">Rayons
               & Univers</span><span
-              class="font-label-caps text-[10px] text-secondary tracking-wider uppercase">Catalogue Strand</span></div>
+              class="font-label-caps text-[10px] text-secondary tracking-wider uppercase">Catalogue JS Europe</span></div>
         </div>
         <button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-secondary"
           onclick="toggleCategoryDrawer(false)" type="button"><span
@@ -1677,110 +1676,87 @@
 
   </main>
 
- <footer class="w-full bg-[#252A2D] text-inverse-on-surface pt-space-xl pb-space-lg">
-    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl pb-space-xl">
-        <div class="space-y-space-md">
-          <div class="flex items-center gap-space-sm">
-            <span
-              class="font-black text-xl tracking-tighter text-surface-container-lowest" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
-          </div>
-          <p class="font-body-sm text-body-sm text-secondary-fixed-dim leading-relaxed">La marketplace de référence pour
-            l'équipement professionnel, machines agricoles, BTP et outillage d'atelier en France et en Europe.</p>
-          <div class="space-y-2 pt-space-xs font-body-sm text-body-sm">
-            <div class="flex items-center gap-2 text-surface-container-lowest"><span
-                class="material-symbols-outlined text-primary text-[18px]">phone</span><span class="font-semibold">+33644686108</span><span class="text-[11px] text-secondary-fixed-dim">(Lun-Ven 8h-18h)</span></div>
-            <div class="flex items-center gap-2 text-secondary-fixed-dim"><span
-                class="material-symbols-outlined text-[18px]">mail</span><a
-                class="hover:text-surface-container-lowest transition-colors"
-                href="mailto:info@jseurope.shop">info@jseurope.shop</a></div>
-            <div class="flex items-center gap-2 text-secondary-fixed-dim"><span
-                class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span><span>TVA
-                Intracommunautaire vérifiée</span></div>
-          </div>
-        </div>
-        <div>
-          <h4
-            class="font-label-caps text-label-caps text-surface-container-lowest uppercase tracking-wider pb-space-sm mb-space-sm">
-            Nos Univers</h4>
-          <ul class="space-y-2 font-body-sm text-body-sm text-secondary-fixed-dim">
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="catalogue-materiel" href="category.html">Toutes les catégories</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="catalogue-materiel" href="category.html">Matériel Agricole & Espaces verts</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="catalogue-materiel" href="category.html">Chauffage Pro & Énergie</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="catalogue-materiel" href="category.html">BTP & Manutention industrielle</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="catalogue-materiel" href="category.html">Atelier & Outillage mécanique</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a data-path="nouveautes"
-                href="nouveautes.html">Nouveautés machines 2020</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a data-path="promotions"
-                href="promotions.html">Déstockage & Flottes récentes</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4
-            class="font-label-caps text-label-caps text-surface-container-lowest uppercase tracking-wider pb-space-sm mb-space-sm">
-            Service Client & Pro</h4>
-          <ul class="space-y-2 font-body-sm text-body-sm text-secondary-fixed-dim">
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="demande-devis" href="demande-devis.html">Demande de cotation grand compte</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="experts-techniques" href="experts-techniques.html">Parler à un conseiller technique</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="livraison-dechargement" href="livraison-dechargement.html">Conditions de livraison & déchargement hayon</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="espace-client" href="espace-client.html">Suivi de commande & BL numérique</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="espace-client" href="espace-client.html">Retours professionnels & SAV fabricant</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="guide-achat-financement" href="guide-achat-financement.html">FAQ & Guides de financement leasing</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4
-            class="font-label-caps text-label-caps text-surface-container-lowest uppercase tracking-wider pb-space-sm mb-space-sm">
-            Entreprise & Légal</h4>
-          <ul class="space-y-2 font-body-sm text-body-sm text-secondary-fixed-dim">
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a data-path="a-propos"
-                href="a-propos.html">À propos de JS EUROPE</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="mentions-legales" href="mentions-legales.html">Mentions légales</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="conditions-generales-vente" href="conditions-generales-vente.html">CGV Professionnels & Particuliers</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="politique-confidentialite" href="politique-confidentialite.html">Politique de confidentialité RGPD</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a
-                data-path="gestion-cookies" href="gestion-cookies.html">Gestion des cookies de traçage</a></li>
-            <li class="hover:text-surface-container-lowest transition-colors cursor-pointer"><a data-path="recrutement"
-                href="recrutement.html">Recrutement ingénieurs & commerce</a></li>
-          </ul>
-        </div>
-      </div>
-      <div
-        class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-secondary-fixed-dim font-body-sm text-[12px]">
-        <div class="flex flex-col sm:flex-row items-center gap-space-sm text-center sm:text-left"><span>© 2020 JS EUROPE — Tous droits réservés.</span><span class="hidden sm:inline text-secondary">•</span><span>Facturation
-            conforme réglementation française & TVA intracommunautaire.</span></div>
-        <div
-          class="flex items-center flex-wrap justify-center gap-space-sm font-label-caps text-[10px] text-surface-container-lowest">
-          <span class="px-2 py-1 bg-surface-container-highest/10 rounded">CB SÉCURISÉE</span><span
-            class="px-2 py-1 bg-surface-container-highest/10 rounded">VISA PRO</span><span
-            class="px-2 py-1 bg-surface-container-highest/10 rounded">MASTERCARD</span><span
-            class="px-2 py-1 bg-surface-container-highest/10 rounded">VIREMENT SEPA PRO</span><span
-            class="px-2 py-1 bg-surface-container-highest/10 rounded text-tertiary-fixed">CHORUS PRO 30J</span></div>
-      </div>
+ <footer class="w-full bg-[#252A2D] text-white pt-12 pb-8">
+  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div>
+      <p class="font-black text-xl tracking-tight">JS EUROPE</p>
+      <p class="mt-3 text-sm text-white/70">Matériels agricoles, équipements professionnels et conteneurs.</p>
     </div>
-  </footer>
+    <div>
+      <p class="font-semibold mb-3">Informations légales</p>
+      <ul class="space-y-2 text-sm text-white/70">
+        <li><a class="hover:text-white" href="mentions-legales.html">Mentions légales</a></li>
+        <li><a class="hover:text-white" href="conditions-generales-vente.html">Conditions générales de vente</a></li>
+        <li><a class="hover:text-white" href="politique-confidentialite.html">Politique de confidentialité</a></li>
+        <li><a class="hover:text-white" href="politique-cookies.html">Politique de cookies</a></li>
+        <li><a class="hover:text-white" href="gestion-cookies.html" onclick="if(window.openCookieBanner){openCookieBanner();return false;}">Gérer mes cookies</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold mb-3">Service client</p>
+      <ul class="space-y-2 text-sm text-white/70">
+        <li><a class="hover:text-white" href="livraison-dechargement.html">Livraison et déchargement</a></li>
+        <li><a class="hover:text-white" href="politique-retour-remboursement.html">Retours et remboursements</a></li>
+        <li><a class="hover:text-white" href="politique-paiement.html">Moyens de paiement</a></li>
+        <li><a class="hover:text-white" href="contact.html">Garanties et SAV</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold mb-3">Contact</p>
+      <ul class="space-y-2 text-sm text-white/70">
+        <li><a class="hover:text-white" href="contact.html">Nous contacter</a></li>
+        <li><a class="hover:text-white" href="tel:+33644686108">+33 6 44 68 61 08</a></li>
+        <li><a class="hover:text-white" href="mailto:info@jseurope.shop">info@jseurope.shop</a></li>
+        <li>Adresse officielle de l'entreprise</li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+    <span>© 2020 JS EUROPE — Tous droits réservés.</span>
+    <span class="px-3 py-1 rounded bg-white/10 text-white">Virement Bancaire</span>
+  </div>
+</footer>
 
-  <script src="scripts/index-legacy.js"></script>
+  <script>
+(function () {
+  const el = document.getElementById('offerTimer');
+  const box = document.getElementById('signupOffer');
+  if (!el || !box) return;
+  if (localStorage.getItem('customer_token')) { box.classList.add('hidden'); return; }
+  let left = 24 * 60 * 60;
+  setInterval(() => {
+    left = Math.max(0, left - 1);
+    const h = String(Math.floor(left / 3600)).padStart(2, '0');
+    const m = String(Math.floor((left % 3600) / 60)).padStart(2, '0');
+    const s = String(left % 60).padStart(2, '0');
+    el.textContent = h + ':' + m + ':' + s;
+  }, 1000);
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const sel = document.getElementById('searchScope');
+  if (!sel || !window.StorefrontAPI) return;
+  try {
+    const json = await StorefrontAPI.api('/storefront/categories');
+    const list = json.data || json.categories || json || [];
+    (Array.isArray(list) ? list : []).forEach(c => {
+      const o = document.createElement('option');
+      o.value = c.slug || c.id;
+      o.textContent = c.name;
+      sel.appendChild(o);
+    });
+  } catch (e) {}
+});
+</script>
+<script src="scripts/index-legacy.js"></script>
   <script src="auth.js"></script>
 <script src="scripts/api.js"></script>
 <script src="scripts/catalog.js"></script>
 <script src="scripts/site-extras.js"></script>
 <script src="scripts/cart.js"></script>
   <script src="scripts/index-page.js"></script>
+<script src="cookies.js"></script>
 </body>
 
 </html>

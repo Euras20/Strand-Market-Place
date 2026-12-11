@@ -60,14 +60,15 @@ function showSignupPopup() {
   wrap.id = 'accountPopup';
   wrap.style.cssText = 'position:fixed;inset:0;background:rgba(26,28,26,.45);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;';
   wrap.innerHTML = `
-    <div style="background:#fff;max-width:420px;width:100%;border-radius:16px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.15);">
-      <div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9d3e00;font-weight:700;">Offre bienvenue</div>
-      <h2 style="font-size:22px;font-weight:700;margin:8px 0 6px;color:#1a1c1a;">Créez votre compte</h2>
-      <p style="font-size:14px;color:#594238;line-height:1.5;margin:0 0 16px;">Inscrivez-vous et recevez un code de réduction à utiliser au moment du paiement.</p>
-      <a href="inscription.html" style="display:block;text-align:center;background:#9d3e00;color:#fff;border-radius:10px;padding:12px;font-weight:600;text-decoration:none;">Créer mon compte</a>
+    <div id="popupCard" style="background:#fff;max-width:440px;width:100%;border-radius:20px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.2);transform:translateY(-40px);opacity:0;transition:transform .45s ease,opacity .45s ease;">
+      <div style="display:inline-block;background:#fff3ec;color:#9d3e00;font-weight:800;font-size:28px;border-radius:12px;padding:6px 14px;">−10 %</div>
+      <h2 style="font-size:26px;font-weight:800;margin:14px 0 6px;color:#1a1c1a;">Votre code vous attend</h2>
+      <p style="font-size:15px;color:#594238;line-height:1.5;margin:0 0 18px;">Créez votre compte JS Europe. Le code −10 % arrive par email, à utiliser au paiement.</p>
+      <a href="inscription.html" style="display:block;text-align:center;background:#9d3e00;color:#fff;border-radius:12px;padding:14px;font-weight:700;text-decoration:none;font-size:16px;">Créer mon compte</a>
       <button id="closePopup" type="button" style="margin-top:10px;width:100%;background:transparent;border:0;color:#5a5f62;font-size:14px;cursor:pointer;">Plus tard</button>
     </div>`;
   document.body.appendChild(wrap);
+  requestAnimationFrame(() => { const c = document.getElementById('popupCard'); if (c) { c.style.transform = 'translateY(0)'; c.style.opacity = '1'; } });
   document.getElementById('closePopup').onclick = () => {
     sessionStorage.setItem('agri_popup_closed', '1');
     wrap.remove();
