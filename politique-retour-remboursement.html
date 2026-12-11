@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de retour et de remboursement — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e96516',
+            'primary-hover': '#ff7419',
+            'on-primary': '#000000',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="index.html" class="inline-flex items-center">
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center">
+          <a href="index.html" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="tel:+33644686108" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim border border-border font-body text-body-sm text-text-primary transition-colors tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">support_agent</span>
+          <span>+33 6 44 68 61 08</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl">
+      <div class="max-w-3xl flex flex-col gap-sm">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Service Après-Vente · jseurope.shop</p>
+        <h1 class="font-headline text-headline-lg text-text-primary text-balance">Politique de retour et de remboursement</h1>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          JS EUROPE souhaite offrir à ses clients des conditions de retour transparentes et conformes à leurs droits.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Sticky Left Sommaire -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-neutral border border-border rounded-xl p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-title-lg text-text-primary">Sommaire</h2>
+        <nav aria-label="Sections de la politique de retour" class="flex flex-col gap-xs font-body text-body-sm">
+          <a href="#ret-1" class="px-3 py-1.5 rounded-lg bg-surface border border-border font-semibold text-text-primary">1. Résumé des conditions de retour</a>
+          <a href="#ret-2" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">2. Droit légal de rétractation</a>
+          <a href="#ret-3" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">3. Extension commerciale à trente jours</a>
+          <a href="#ret-4" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">4. Procédure de retour</a>
+          <a href="#ret-5" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">5. Adresse et modalités de retour</a>
+          <a href="#ret-6" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">6. Frais de retour</a>
+          <a href="#ret-7" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">7. État des produits retournés</a>
+          <a href="#ret-8" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">8. Exceptions au droit de rétractation</a>
+          <a href="#ret-9" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">9. Remboursement</a>
+          <a href="#ret-10" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">10. Annulation avant expédition</a>
+          <a href="#ret-11" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">11. Produits endommagés ou non conformes</a>
+          <a href="#ret-12" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">12. Clients professionnels</a>
+          <a href="#ret-13" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">13. Formulaire type de rétractation</a>
+          <a href="#ret-14" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">14. Contact</a>
+        </nav>
+      </aside>
+
+      <!-- Return & Refund Sections -->
+      <div class="lg:col-span-8 flex flex-col gap-lg">
+        <!-- 1. Résumé des conditions de retour -->
+        <section id="ret-1" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">1. Résumé des conditions de retour</h2>
+          <div class="overflow-x-auto border border-border rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-dim border-b border-border">
+                  <th class="py-3 px-4 font-label text-label-sm text-text-secondary uppercase tracking-wider">Conditions</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-text-secondary uppercase tracking-wider">Politique applicable</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle font-body text-body-sm">
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Délai de retour des consommateurs</td>
+                  <td class="py-3 px-4 text-text-secondary">30 jours après réception</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Produits défectueux ou non conformes</td>
+                  <td class="py-3 px-4 text-text-secondary">Retours acceptés conformément aux garanties légales</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Changement d&#39;avis</td>
+                  <td class="py-3 px-4 text-text-secondary">Retour accepté selon les conditions ci-dessous</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Méthode de retour</td>
+                  <td class="py-3 px-4 text-text-secondary">Expédition ou collecte adaptée au produit</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Frais de retour pour non-conformité</td>
+                  <td class="py-3 px-4 text-text-secondary">À la charge de JS EUROPE</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Frais de retour pour changement d&#39;avis</td>
+                  <td class="py-3 px-4 text-text-secondary">À la charge du client si préalablement annoncés</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Frais de remise en stock</td>
+                  <td class="py-3 px-4 text-text-secondary">Aucun</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Moyen de remboursement</td>
+                  <td class="py-3 px-4 text-text-secondary">Moyen de paiement initial, sauf accord contraire</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. Droit légal de rétractation -->
+        <section id="ret-2" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">2. Droit légal de rétractation</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Conformément aux articles L.221-18 et suivants du Code de la consommation, le consommateur dispose de quatorze jours à compter de la réception du produit pour exercer son droit de rétractation, sans avoir à justifier sa décision.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Lorsque la commande comporte plusieurs biens livrés séparément, le délai commence à compter de la réception du dernier bien.</p>
+        </section>
+
+        <!-- 3. Extension commerciale à trente jours -->
+        <section id="ret-3" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">3. Extension commerciale à trente jours</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En complément du droit légal de rétractation, JS EUROPE propose aux consommateurs une période commerciale de retour portant le délai total à trente jours à compter de la réception de la marchandise.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour les demandes effectuées après le délai légal de quatorze jours, le produit doit être complet, non endommagé et ne pas avoir fait l&#39;objet d&#39;une utilisation dépassant les vérifications nécessaires à son examen.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Cette extension commerciale ne restreint pas les droits légaux du consommateur.</p>
+        </section>
+
+        <!-- 4. Procédure de retour -->
+        <section id="ret-4" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">4. Procédure de retour</h2>
+          <p class="font-body text-body-md text-text-secondary">Pour demander un retour, le client peut adresser une déclaration claire exprimant sa décision à :</p>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-xs font-body text-body-sm">
+            <p class="text-text-secondary">Email : <a href="mailto:info@jseurope.shop" class="font-semibold text-text-primary hover:underline">info@jseurope.shop</a></p>
+            <p class="text-text-secondary">Adresse postale : <span class="font-medium text-text-primary">[Adresse réelle du service de retour]</span></p>
+          </div>
+          <p class="font-body text-body-md text-text-secondary">Afin de faciliter le traitement de la demande, le client peut communiquer :</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+            <li>Son nom et prénom ;</li>
+            <li>Son numéro de commande ;</li>
+            <li>Le produit concerné ;</li>
+            <li>La date de réception.</li>
+          </ul>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client peut également utiliser le formulaire de rétractation disponible à la fin de cette page.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le consommateur dispose de quatorze jours après avoir communiqué sa décision de rétractation pour renvoyer le produit, sauf lorsque JS EUROPE propose de le récupérer.</p>
+        </section>
+
+        <!-- 5. Adresse et modalités de retour -->
+        <section id="ret-5" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">5. Adresse et modalités de retour</h2>
+          <p class="font-body text-body-md text-text-secondary">Adresse de retour :</p>
+          <div class="p-md rounded-lg bg-neutral border border-border font-body text-body-sm text-text-primary font-medium flex flex-col gap-xs">
+            <span>JS EUROPE – Service des retours</span>
+            <span>[Adresse complète de l&#39;entrepôt de retour]</span>
+            <span>[Pays]</span>
+          </div>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour les équipements volumineux, le service client communique les modalités de transport ou de collecte adaptées.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Cette prise de contact ne constitue pas une condition préalable à l&#39;exercice du droit légal de rétractation.</p>
+        </section>
+
+        <!-- 6. Frais de retour -->
+        <section id="ret-6" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">6. Frais de retour</h2>
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-headline text-title-lg text-text-primary">Retour pour changement d&#39;avis</h3>
+            <p class="font-body text-body-md text-text-secondary text-pretty">Les frais directs de retour sont à la charge du client lorsqu&#39;il en a été informé avant la conclusion de la vente.</p>
+            <p class="font-body text-body-md text-text-secondary text-pretty">Pour les marchandises ne pouvant être renvoyées par voie postale, le coût de retour ou son estimation raisonnable est communiqué avant la commande.</p>
+            <p class="font-body text-body-md text-text-secondary text-pretty">À défaut d&#39;information préalable conforme aux obligations légales, les frais de retour sont pris en charge par JS EUROPE.</p>
+          </div>
+          <div class="flex flex-col gap-xs pt-sm border-t border-border-subtle">
+            <h3 class="font-headline text-title-lg text-text-primary">Retour pour défaut ou non-conformité</h3>
+            <p class="font-body text-body-md text-text-secondary text-pretty">Lorsque le produit présente un défaut ou une non-conformité relevant des garanties légales, les frais nécessaires à sa prise en charge sont supportés par JS EUROPE.</p>
+          </div>
+        </section>
+
+        <!-- 7. État des produits retournés -->
+        <section id="ret-7" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">7. État des produits retournés</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Dans le cadre du droit légal de rétractation, le consommateur peut manipuler le produit dans la mesure nécessaire pour en vérifier la nature, les caractéristiques et le bon fonctionnement.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Sa responsabilité peut être engagée en cas de dépréciation résultant de manipulations excessives, dans les conditions prévues par la loi.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">L&#39;absence de l&#39;emballage d&#39;origine ne constitue pas, à elle seule, un motif de refus du droit légal de rétractation.</p>
+        </section>
+
+        <!-- 8. Exceptions au droit de rétractation -->
+        <section id="ret-8" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">8. Exceptions au droit de rétractation</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les exceptions sont limitées aux situations prévues par l&#39;article L.221-28 du Code de la consommation.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Cela peut notamment concerner les biens confectionnés selon les spécifications du consommateur ou nettement personnalisés.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Lorsqu&#39;une exception s&#39;applique, elle est communiquée avant la validation de la commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les garanties légales restent applicables.</p>
+        </section>
+
+        <!-- 9. Remboursement -->
+        <section id="ret-9" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">9. Remboursement</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Dans le cadre du droit légal de rétractation, JS EUROPE rembourse les sommes versées, y compris les frais de livraison standard, au plus tard dans les quatorze jours suivant la notification de la décision de rétractation.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le remboursement peut être différé jusqu&#39;à la récupération du produit ou jusqu&#39;à la réception d&#39;une preuve de son expédition, la date retenue étant celle du premier de ces événements, sauf lorsque JS EUROPE propose de récupérer elle-même le bien.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les frais supplémentaires liés au choix d&#39;une livraison plus coûteuse que la livraison standard proposée ne sont pas remboursés.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour les retours effectués dans le cadre de l&#39;extension commerciale, le remboursement est réalisé dans un délai maximal de quatorze jours après réception du produit retourné.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le remboursement est effectué par le moyen de paiement initial, sauf accord exprès du client pour une autre méthode ne lui occasionnant aucun frais.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Aucun avoir ne sera imposé en remplacement d&#39;un remboursement dû.</p>
+        </section>
+
+        <!-- 10. Annulation avant expédition -->
+        <section id="ret-10" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">10. Annulation avant expédition</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client souhaitant annuler sa commande avant son expédition peut contacter le service client.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les droits légaux de rétractation et de remboursement restent applicables.</p>
+        </section>
+
+        <!-- 11. Produits endommagés ou non conformes -->
+        <section id="ret-11" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">11. Produits endommagés ou non conformes</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Si un produit est reçu endommagé, incomplet ou non conforme, le client peut contacter JS EUROPE afin de bénéficier des solutions prévues par les garanties légales.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Selon la situation et les conditions légales applicables, ces solutions peuvent comprendre la réparation, le remplacement, la réduction du prix ou le remboursement.</p>
+        </section>
+
+        <!-- 12. Clients professionnels -->
+        <section id="ret-12" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">12. Clients professionnels</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les retours pour changement d&#39;avis des clients professionnels sont régis par les conditions contractuelles qui leur ont été communiquées avant la vente, sans préjudice des droits légaux applicables.</p>
+        </section>
+
+        <!-- 13. Formulaire type de rétractation -->
+        <section id="ret-13" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">13. Formulaire type de rétractation</h2>
+          <p class="font-body text-body-md text-text-secondary">Veuillez compléter et renvoyer ce formulaire uniquement si vous souhaitez vous rétracter du contrat.</p>
+          <div class="p-lg rounded-lg bg-neutral border border-border flex flex-col gap-md font-body text-body-sm text-text-secondary">
+            <div class="flex flex-col gap-xs">
+              <p class="font-semibold text-text-primary">À l&#39;attention de JS EUROPE :</p>
+              <p>[Adresse postale complète] · <a href="mailto:info@jseurope.shop" class="font-medium text-text-primary hover:underline">info@jseurope.shop</a></p>
+            </div>
+            <p class="text-text-primary">Je/Nous (*) vous notifie/notifions (*) par la présente ma/notre (*) rétractation du contrat portant sur la vente du bien (*) ci-dessous :</p>
+            <div class="flex flex-col gap-sm bg-surface border border-border rounded-lg p-md">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-xs border-b border-border-subtle pb-2">
+                <span class="font-medium text-text-primary">Produit concerné :</span>
+                <span class="text-text-secondary">..................................................</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-xs border-b border-border-subtle pb-2">
+                <span class="font-medium text-text-primary">Commandé le (*) / reçu le (*) :</span>
+                <span class="text-text-secondary">...................................</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-xs border-b border-border-subtle pb-2">
+                <span class="font-medium text-text-primary">Nom du ou des consommateurs :</span>
+                <span class="text-text-secondary">...................................</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-xs border-b border-border-subtle pb-2">
+                <span class="font-medium text-text-primary">Adresse du ou des consommateurs :</span>
+                <span class="text-text-secondary">...............................</span>
+              </div>
+              <div class="flex flex-col gap-xs border-b border-border-subtle pb-2">
+                <span class="font-medium text-text-primary">Signature du ou des consommateurs (uniquement en cas de notification sur papier) :</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-xs">
+                <span class="font-medium text-text-primary">Date :</span>
+                <span class="text-text-secondary">............................................................</span>
+              </div>
+            </div>
+            <p class="font-label text-label-sm text-text-secondary">(*) Rayez la mention inutile.</p>
+          </div>
+        </section>
+
+        <!-- 14. Contact -->
+        <section id="ret-14" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">14. Contact</h2>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col sm:flex-row sm:items-center gap-md font-body text-body-sm">
+            <p class="text-text-secondary">Email : <a href="mailto:info@jseurope.shop" class="font-semibold text-text-primary hover:underline">info@jseurope.shop</a></p>
+            <p class="text-text-secondary tabular-nums">Téléphone : <a href="tel:+33644686108" class="font-semibold text-text-primary hover:underline">+33 6 44 68 61 08</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="mentions-legales.html" class="text-text-secondary hover:text-text-primary transition-colors" >Mentions légales</a>
+        <a href="conditions-generales-vente.html" class="text-text-secondary hover:text-text-primary transition-colors" >CGU / CGV</a>
+        <a href="politique-confidentialite.html" class="text-text-secondary hover:text-text-primary transition-colors" >Confidentialité</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Livraison &amp; Déchargement</a>
+        <a href="#" class="font-semibold text-text-primary underline underline-offset-4">Retours &amp; Remboursement</a>
+      </nav>
+    </div>
+  </footer>
+
+
+</body></html>

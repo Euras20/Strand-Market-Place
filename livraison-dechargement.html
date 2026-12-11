@@ -1,71 +1,300 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Livraison & déchargement · Strand</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de livraison et de déchargement — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            primary: "#9d3e00",
-            "on-primary": "#ffffff",
-            "primary-container": "#ffdbcc",
-            "on-primary-container": "#7b2f00",
-            surface: "#fafaf9",
-            "surface-container-lowest": "#ffffff",
-            "on-surface": "#1a1c1a",
-            "on-surface-variant": "#594238",
-            outline: "#8c7166",
-            "outline-variant": "#d8c2b8",
-            background: "#fffbff"
+            primary: '#e96516',
+            'primary-hover': '#ff7419',
+            'on-primary': '#000000',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
           },
-          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] }
-        }
-      }
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
     };
   </script>
-  <style>body { font-family: Inter, system-ui, sans-serif; } .prose h2 { font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #9d3e00; } .prose p, .prose li { line-height: 1.7; } .prose ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0 1rem; }</style>
 </head>
-<body class="bg-background text-on-surface min-h-screen antialiased">
-  <header class="bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/40 sticky top-0 z-40">
-    <div class="max-w-3xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 text-sm font-medium text-on-surface-variant hover:text-primary transition">
-        <span class="material-symbols-outlined text-[20px]">arrow_back</span> Accueil
-      </a>
-      <span class="text-xs uppercase tracking-[0.18em] text-on-surface-variant font-medium">JS EUROPE</span>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="index.html" class="inline-flex items-center">
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center">
+          <a href="index.html" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="tel:+33644686108" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim border border-border font-body text-body-sm text-text-primary transition-colors tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">support_agent</span>
+          <span>+33 6 44 68 61 08</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-5 py-12 md:py-16">
-    <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-on-surface mb-6">Conditions de livraison & déchargement</h1>
-    <div class="prose text-on-surface-variant text-sm md:text-[15px] space-y-4">
-      
-<p>Nous organisons la livraison de matériel professionnel sur site.</p>
-<ul>
-<li>Livraison standard ou avec hayon selon les équipements</li>
-<li>Déchargement à prévoir selon l'accessibilité du site</li>
-<li>Délais communiqués après validation de la commande</li>
-</ul>
-<p>Pour les machines volumineuses, un conseiller vous confirme les modalités avant expédition.</p>
+  <!-- Hero Banner -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl">
+      <div class="max-w-3xl flex flex-col gap-sm">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Logistique &amp; Transport · jseurope.shop</p>
+        <h1 class="font-headline text-headline-lg text-text-primary text-balance">Politique de livraison et de déchargement</h1>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          JS EUROPE organise la livraison de ses produits selon leur nature, leurs dimensions, leur poids et leur destination.
+        </p>
+      </div>
+    </div>
+  </section>
 
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Sticky Left Sommaire -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-neutral border border-border rounded-xl p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-title-lg text-text-primary">Sommaire</h2>
+        <nav aria-label="Sections de la politique de livraison" class="flex flex-col gap-xs font-body text-body-sm">
+          <a href="#liv-1" class="px-3 py-1.5 rounded-lg bg-surface border border-border font-semibold text-text-primary">1. Zones de livraison</a>
+          <a href="#liv-2" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">2. Origine des expéditions</a>
+          <a href="#liv-3" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">3. Délais de traitement</a>
+          <a href="#liv-4" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">4. Délais d&#39;acheminement</a>
+          <a href="#liv-5" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">5. Frais de livraison</a>
+          <a href="#liv-6" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">6. Livraison des équipements volumineux</a>
+          <a href="#liv-7" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">7. Déchargement</a>
+          <a href="#liv-8" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">8. Suivi de livraison</a>
+          <a href="#liv-9" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">9. Réception de la marchandise</a>
+          <a href="#liv-10" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">10. Retard ou absence de livraison</a>
+          <a href="#liv-11" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">11. Contact</a>
+        </nav>
+      </aside>
+
+      <!-- Delivery Sections -->
+      <div class="lg:col-span-8 flex flex-col gap-lg">
+        <!-- 1. Zones de livraison -->
+        <section id="liv-1" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">1. Zones de livraison</h2>
+          <p class="font-body text-body-md text-text-secondary">Nous assurons la livraison dans les zones suivantes :</p>
+          <div class="p-md rounded-lg bg-neutral border border-border font-body text-body-sm font-medium text-text-primary">
+            [Liste exacte des pays et territoires desservis]
+          </div>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les restrictions géographiques éventuelles sont indiquées avant la validation de la commande.</p>
+        </section>
+
+        <!-- 2. Origine des expéditions -->
+        <section id="liv-2" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">2. Origine des expéditions</h2>
+          <p class="font-body text-body-md text-text-secondary">Les marchandises sont expédiées depuis les entrepôts situés dans les zones suivantes :</p>
+          <div class="p-md rounded-lg bg-neutral border border-border font-body text-body-sm font-medium text-text-primary">
+            [Localisation réelle des entrepôts]
+          </div>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Les livraisons sont réalisées par <span class="font-medium text-text-primary">[transporteurs ou partenaires logistiques réels]</span>, selon la nature des marchandises.
+          </p>
+        </section>
+
+        <!-- 3. Délais de traitement -->
+        <section id="liv-3" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">3. Délais de traitement</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le délai habituel de préparation d&#39;une commande est de <span class="font-medium text-text-primary">[X à X jours ouvrés]</span>.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les commandes sont traitées les <span class="font-medium text-text-primary">[jours de traitement réels]</span>, hors jours fériés.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le délai applicable à chaque produit est communiqué avant la validation de la commande.</p>
+        </section>
+
+        <!-- 4. Délais d'acheminement -->
+        <section id="liv-4" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">4. Délais d&#39;acheminement</h2>
+          <div class="overflow-x-auto border border-border rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-dim border-b border-border">
+                  <th class="py-3 px-4 font-label text-label-sm text-text-secondary uppercase tracking-wider">Type de marchandise</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-text-secondary uppercase tracking-wider">Délai de transport</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle font-body text-body-sm">
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Accessoires et petits équipements</td>
+                  <td class="py-3 px-4 text-text-secondary">[X à X jours ouvrés]</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Matériel agricole</td>
+                  <td class="py-3 px-4 text-text-secondary">[X à X jours ouvrés]</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Machines et équipements volumineux</td>
+                  <td class="py-3 px-4 text-text-secondary">[X à X jours ouvrés]</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Conteneurs</td>
+                  <td class="py-3 px-4 text-text-secondary">[X à X jours ouvrés]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le délai total comprend la préparation de la commande et son acheminement.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">La date ou le délai de livraison convenu est précisé dans les informations contractuelles de la commande.</p>
+        </section>
+
+        <!-- 5. Frais de livraison -->
+        <section id="liv-5" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">5. Frais de livraison</h2>
+          <p class="font-body text-body-md text-text-secondary">Les frais de livraison sont déterminés selon :</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+            <li>La destination ;</li>
+            <li>Le poids et les dimensions de la marchandise ;</li>
+            <li>Le mode de transport ;</li>
+            <li>Les prestations de manutention ou de déchargement sélectionnées.</li>
+          </ul>
+          <p class="font-body text-body-md text-text-secondary pt-xs text-pretty">Le coût total de la livraison est communiqué avant la validation définitive de la commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Lorsque la livraison est annoncée comme gratuite, aucun frais de transport obligatoire ne sera ajouté ultérieurement.</p>
+        </section>
+
+        <!-- 6. Livraison des équipements volumineux -->
+        <section id="liv-6" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">6. Livraison des équipements volumineux</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">La livraison des conteneurs, machines et équipements lourds peut nécessiter un véhicule spécialisé. Les conditions d&#39;accès doivent être compatibles avec le véhicule utilisé.</p>
+          <p class="font-body text-body-md text-text-secondary">Avant la commande, le client est informé des exigences relatives :</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+            <li>À la largeur et à la hauteur des accès ;</li>
+            <li>À la stabilité du terrain ;</li>
+            <li>À l&#39;espace nécessaire aux manœuvres ;</li>
+            <li>Aux éventuelles autorisations d&#39;accès ;</li>
+            <li>Aux équipements nécessaires au déchargement.</li>
+          </ul>
+        </section>
+
+        <!-- 7. Déchargement -->
+        <section id="liv-7" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">7. Déchargement</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">La prise en charge du déchargement dépend de la prestation sélectionnée.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les conditions de déchargement, les équipements utilisés et les frais éventuels sont précisés avant la validation de la commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Aucune prestation supplémentaire payante ne sera imposée sans accord préalable du client.</p>
+        </section>
+
+        <!-- 8. Suivi de livraison -->
+        <section id="liv-8" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">8. Suivi de livraison</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client est informé des modalités de suivi disponibles et, lorsque nécessaire, de la prise de rendez-vous avec le transporteur.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour les marchandises nécessitant une livraison sur rendez-vous, les modalités de réception sont convenues avec le client.</p>
+        </section>
+
+        <!-- 9. Réception de la marchandise -->
+        <section id="liv-9" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">9. Réception de la marchandise</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Lors de la livraison, le client est invité à vérifier l&#39;état apparent du produit et sa conformité avec la commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas de dommage, de produit manquant ou d&#39;erreur, il peut contacter notre service client.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Cette vérification ne limite pas les garanties légales dont bénéficie le consommateur.</p>
+        </section>
+
+        <!-- 10. Retard ou absence de livraison -->
+        <section id="liv-10" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">10. Retard ou absence de livraison</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas de difficulté affectant la livraison, JS EUROPE informe le client et lui communique les solutions disponibles.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le consommateur conserve la possibilité d&#39;exercer les recours prévus par le Code de la consommation, notamment la résolution du contrat dans les conditions légales.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas de résolution ouvrant droit à remboursement, les sommes versées sont restituées dans les délais prévus par la loi.</p>
+        </section>
+
+        <!-- 11. Contact -->
+        <section id="liv-11" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">11. Contact</h2>
+          <p class="font-body text-body-md text-text-secondary">Pour toute question relative au transport, à la livraison ou au déchargement :</p>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col sm:flex-row sm:items-center gap-md font-body text-body-sm">
+            <p class="text-text-secondary">Email : <a href="mailto:info@jseurope.shop" class="font-semibold text-text-primary hover:underline">info@jseurope.shop</a></p>
+            <p class="text-text-secondary tabular-nums">Téléphone : <a href="tel:+33644686108" class="font-semibold text-text-primary hover:underline">+33 6 44 68 61 08</a></p>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
 
-  <footer class="border-t border-outline-variant/30 mt-12 py-8 text-center text-xs text-on-surface-variant">
-    <a href="index.html" class="hover:text-primary">Accueil</a>
-    <span class="mx-2">·</span>
-    <a href="category.html" class="hover:text-primary">Catalogue</a>
-    <span class="mx-2">·</span>
-    <a href="tracking.html" class="hover:text-primary">Suivi</a>
-    <span class="mx-2">·</span>
-    <a href="demande-devis.html" class="hover:text-primary">Devis</a>
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="mentions-legales.html" class="text-text-secondary hover:text-text-primary transition-colors" >Mentions légales</a>
+        <a href="conditions-generales-vente.html" class="text-text-secondary hover:text-text-primary transition-colors" >CGU / CGV</a>
+        <a href="politique-confidentialite.html" class="text-text-secondary hover:text-text-primary transition-colors" >Confidentialité</a>
+        <a href="#" class="font-semibold text-text-primary underline underline-offset-4">Livraison &amp; Déchargement</a>
+      </nav>
+    </div>
   </footer>
-</body>
-</html>
+
+
+</body></html>

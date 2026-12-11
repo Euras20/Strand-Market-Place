@@ -1,46 +1,351 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Conditions Générales de Vente · JS EUROPE</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conditions générales de vente (CGV) — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e96516',
+            'primary-hover': '#ff7419',
+            'on-primary': '#000000',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body class="bg-stone-50">
-  <header class="bg-white border-b">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between">
-      <a href="index.html" class="font-black text-xl tracking-tighter">JS EUROPE</a>
-      <a href="index.html" class="text-sm text-stone-600">← Retour</a>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="index.html" class="inline-flex items-center">
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center">
+          <a href="index.html" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="tel:+33644686108" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim border border-border font-body text-body-sm text-text-primary transition-colors tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">support_agent</span>
+          <span>+33 6 44 68 61 08</span>
+        </a>
+      </div>
     </div>
   </header>
-  <main class="max-w-3xl mx-auto px-4 py-12 space-y-6 leading-relaxed">
-    <h1 class="text-3xl font-bold">Conditions Générales de Vente</h1>
-    <p>Les présentes Conditions Générales de Vente (CGV) régissent l’ensemble des ventes de matériel professionnel conclues par JS EUROPE, SARLU au capital de 300 000 €, immatriculée sous le SIREN 803 558 410, dont le siège social est situé au 47 rue du Trou Grillon, 91280 Saint-Pierre-du-Perray.</p>
 
-    <h2 class="text-xl font-semibold mt-8">Article 1 – Objet</h2>
-    <p>Les présentes CGV s’appliquent à toutes les commandes passées sur le site ou par devis. Toute commande implique l’acceptation sans réserve des présentes conditions.</p>
+  <!-- Hero Banner -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl">
+      <div class="max-w-3xl flex flex-col gap-sm">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Documents contractuels · jseurope.shop</p>
+        <h1 class="font-headline text-headline-lg text-text-primary text-balance">Conditions générales de vente (CGV)</h1>
+        <p class="font-body text-body-sm font-medium text-text-secondary">Dernière mise à jour : [Date de publication]</p>
+      </div>
+    </div>
+  </section>
 
-    <h2 class="text-xl font-semibold mt-8">Article 2 – Prix</h2>
-    <p>Les prix sont indiqués en euros hors taxes (HT), sauf mention contraire. Ils sont susceptibles d’être modifiés à tout moment, le prix applicable étant celui en vigueur au moment de la validation de la commande. Les frais de transport sont indiqués avant validation.</p>
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Sticky Left Sommaire -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-neutral border border-border rounded-xl p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-title-lg text-text-primary">Sommaire</h2>
+        <nav aria-label="Articles des CGV" class="flex flex-col gap-xs font-body text-body-sm">
+          <a href="#art-1" class="px-3 py-1.5 rounded-lg bg-surface border border-border font-semibold text-text-primary">Article 1 – Identification du vendeur</a>
+          <a href="#art-2" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 2 – Champ d&#39;application</a>
+          <a href="#art-3" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 3 – Produits</a>
+          <a href="#art-4" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 4 – Prix</a>
+          <a href="#art-5" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 5 – Disponibilité des produits</a>
+          <a href="#art-6" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 6 – Processus de commande</a>
+          <a href="#art-7" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 7 – Modalités de paiement</a>
+          <a href="#art-8" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 8 – Livraison</a>
+          <a href="#art-9" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 9 – Réception et transfert des risques</a>
+          <a href="#art-10" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 10 – Droit de rétractation et retours</a>
+          <a href="#art-11" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 11 – Garanties légales</a>
+          <a href="#art-12" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 12 – Service après-vente</a>
+          <a href="#art-13" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 13 – Responsabilité</a>
+          <a href="#art-14" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 14 – Force majeure</a>
+          <a href="#art-15" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 15 – Données personnelles</a>
+          <a href="#art-16" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 16 – Réclamations et médiation</a>
+          <a href="#art-17" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 17 – Droit applicable et juridiction</a>
+          <a href="#art-18" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">Article 18 – Modification des conditions générales</a>
+        </nav>
+      </aside>
 
-    <h2 class="text-xl font-semibold mt-8">Article 3 – Commande</h2>
-    <p>La commande est ferme après validation et encaissement du paiement. JS EUROPE se réserve le droit de refuser ou d’annuler toute commande en cas d’indisponibilité du produit ou de litige de paiement.</p>
+      <!-- Articles Content -->
+      <div class="lg:col-span-8 flex flex-col gap-lg">
+        <!-- Article 1 -->
+        <section id="art-1" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 1 – Identification du vendeur</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Les présentes conditions générales de vente régissent les ventes réalisées sur le site <span class="font-medium text-text-primary">https://jseurope.shop</span>, exploité par la société <span class="font-medium text-text-primary">JS EUROPE</span>, dont les informations légales complètes figurent dans la rubrique <a href="mentions-legales.html" class="font-semibold text-text-primary underline underline-offset-4" >Mentions légales</a>.
+          </p>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-xs font-body text-body-sm">
+            <p class="font-semibold text-text-primary">Pour toute demande :</p>
+            <p class="text-text-secondary">Email : <a href="mailto:info@jseurope.shop" class="font-medium text-text-primary hover:underline">info@jseurope.shop</a></p>
+            <p class="text-text-secondary tabular-nums">Téléphone : <a href="tel:+33644686108" class="font-medium text-text-primary hover:underline">+33 6 44 68 61 08</a></p>
+          </div>
+        </section>
 
-    <h2 class="text-xl font-semibold mt-8">Article 4 – Livraison</h2>
-    <p>Les délais de livraison sont donnés à titre indicatif. La livraison s’effectue à l’adresse indiquée par le client. Le transfert des risques intervient à la remise du matériel au transporteur.</p>
+        <!-- Article 2 -->
+        <section id="art-2" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 2 – Champ d&#39;application</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les présentes conditions s&#39;appliquent aux commandes effectuées par les particuliers et les professionnels sur le site JS EUROPE.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les dispositions impératives du Code de la consommation s&#39;appliquent aux clients ayant la qualité de consommateur.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les conditions particulières applicables aux clients professionnels leur sont communiquées avant la conclusion de la vente.</p>
+        </section>
 
-    <h2 class="text-xl font-semibold mt-8">Article 5 – Paiement</h2>
-    <p>Le paiement s’effectue selon les modalités proposées lors de la commande (virement, autres moyens indiqués). La commande n’est définitive qu’après encaissement intégral.</p>
+        <!-- Article 3 -->
+        <section id="art-3" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 3 – Produits</h2>
+          <p class="font-body text-body-md text-text-secondary">JS EUROPE commercialise notamment :</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+            <li>Des matériels et équipements agricoles ;</li>
+            <li>Des machines et équipements professionnels ;</li>
+            <li>Des conteneurs maritimes et aménagés ;</li>
+            <li>Des équipements industriels ;</li>
+            <li>Des accessoires et matériels complémentaires.</li>
+          </ul>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Chaque fiche produit présente les caractéristiques essentielles du produit, son état, son prix et les informations relatives à sa disponibilité.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les produits neufs, d&#39;occasion ou reconditionnés sont identifiés comme tels.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les caractéristiques techniques, accessoires inclus et éventuelles prestations complémentaires sont précisés avant la validation de la commande.</p>
+        </section>
 
-    <h2 class="text-xl font-semibold mt-8">Article 6 – Droit de rétractation</h2>
-    <p>Pour les contrats conclus entre professionnels, le droit de rétractation prévu par le Code de la consommation ne s’applique pas. Pour les particuliers, les dispositions légales en vigueur s’appliquent.</p>
+        <!-- Article 4 -->
+        <section id="art-4" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 4 – Prix</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les prix sont exprimés en euros (EUR).</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour les consommateurs, les prix sont affichés toutes taxes comprises (TTC). Les prix hors taxes peuvent également être indiqués à titre informatif pour les clients professionnels.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les frais de livraison, de manutention, de déchargement et les éventuels frais supplémentaires sont communiqués avant la validation définitive de la commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le montant total à payer est présenté au client avant son engagement.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Aucun frais supplémentaire non accepté par le client ne peut être ajouté à la commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le prix applicable est celui affiché au moment de la validation de la commande.</p>
+        </section>
 
-    <h2 class="text-xl font-semibold mt-8">Article 7 – Garantie</h2>
-    <p>Les matériels bénéficient de la garantie légale de conformité et de la garantie contre les vices cachés. Les conditions spécifiques de garantie constructeur sont indiquées sur les fiches produits.</p>
+        <!-- Article 5 -->
+        <section id="art-5" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 5 – Disponibilité des produits</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les offres sont proposées dans la limite des disponibilités réelles.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas d&#39;indisponibilité constatée après la commande, JS EUROPE informe le client dans les meilleurs délais.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client peut accepter une nouvelle date de livraison, accepter une solution de remplacement ou obtenir l&#39;annulation et le remboursement de sa commande, conformément à la réglementation applicable.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Aucun produit de substitution ne sera imposé sans son accord.</p>
+        </section>
 
-    <h2 class="text-xl font-semibold mt-8">Article 8 – Contact</h2>
-    <p>Pour toute question relative aux présentes CGV : contact@jseurope.fr</p>
+        <!-- Article 6 -->
+        <section id="art-6" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 6 – Processus de commande</h2>
+          <p class="font-body text-body-md text-text-secondary">Pour effectuer une commande, le client doit :</p>
+          <ol class="list-decimal pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+            <li>Sélectionner le produit souhaité.</li>
+            <li>Ajouter le produit à son panier.</li>
+            <li>Renseigner ses coordonnées de facturation et de livraison.</li>
+            <li>Sélectionner les modalités de livraison proposées.</li>
+            <li>Choisir un moyen de paiement disponible.</li>
+            <li>Vérifier le récapitulatif et le montant total.</li>
+            <li>Prendre connaissance et accepter les présentes CGV.</li>
+            <li>Valider sa commande avec obligation de paiement.</li>
+          </ol>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client peut corriger ses informations avant la validation définitive.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Une confirmation de commande est ensuite transmise par courrier électronique, accompagnée des informations contractuelles applicables.</p>
+        </section>
+
+        <!-- Article 7 -->
+        <section id="art-7" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 7 – Modalités de paiement</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les moyens de paiement effectivement disponibles sont présentés au client lors de la commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les conditions détaillées figurent dans la Politique de paiement du site.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le règlement doit être effectué exclusivement au bénéfice du vendeur légalement identifié.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Aucun paiement complémentaire ne sera exigé sans justification contractuelle et sans accord préalable du client.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Une facture est mise à disposition conformément aux obligations légales.</p>
+        </section>
+
+        <!-- Article 8 -->
+        <section id="art-8" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 8 – Livraison</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les produits sont livrés à l&#39;adresse indiquée par le client, dans les zones géographiques desservies par JS EUROPE.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les frais, modalités et délais de livraison sont communiqués avant la conclusion de la vente.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour les produits volumineux, les conditions d&#39;accès, de manutention et de déchargement sont précisées avant la commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les modalités détaillées figurent dans notre Politique de livraison.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">À défaut de délai convenu, les produits destinés aux consommateurs sont livrés au plus tard dans les trente jours suivant la conclusion du contrat.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas de retard, le consommateur bénéficie des recours prévus par le Code de la consommation, notamment de la possibilité de résoudre le contrat dans les conditions légales.</p>
+        </section>
+
+        <!-- Article 9 -->
+        <section id="art-9" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 9 – Réception et transfert des risques</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client est invité à vérifier l&#39;état apparent des marchandises lors de leur réception.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas de dommage, de produit manquant ou de non-conformité, il peut contacter notre service client afin qu&#39;une solution soit mise en œuvre.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour les consommateurs, les risques de perte ou de détérioration sont transférés lors de la prise de possession physique du produit, sauf exception légale concernant le choix indépendant du transporteur.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">L&#39;absence de réserves lors de la livraison ne prive pas le consommateur de ses garanties légales.</p>
+        </section>
+
+        <!-- Article 10 -->
+        <section id="art-10" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 10 – Droit de rétractation et retours</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les consommateurs disposent d&#39;un droit légal de rétractation de quatorze jours à compter de la réception du produit, sous réserve des exceptions prévues par la loi.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">JS EUROPE propose également une période commerciale de retour portant le délai total à trente jours à compter de la réception du produit, selon les modalités détaillées dans sa Politique de retour et de remboursement.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Cette politique commerciale ne limite pas les droits légaux du consommateur.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les frais de retour, les modalités de collecte et les conditions applicables aux marchandises volumineuses sont précisés avant la conclusion de la vente.</p>
+        </section>
+
+        <!-- Article 11 -->
+        <section id="art-11" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 11 – Garanties légales</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les consommateurs bénéficient de la garantie légale de conformité prévue aux articles L.217-3 et suivants du Code de la consommation et de la garantie des vices cachés prévue aux articles 1641 et suivants du Code civil.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">La garantie légale de conformité peut être mise en œuvre pendant deux ans à compter de la délivrance du bien.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le consommateur peut demander la réparation ou le remplacement du produit, dans les conditions prévues par la loi, sans frais.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Lorsque les conditions légales sont réunies, il peut obtenir une réduction du prix ou la résolution du contrat.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">La garantie des vices cachés peut être exercée dans un délai de deux ans à compter de la découverte du vice, dans les conditions prévues par le Code civil.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les éventuelles garanties commerciales ou garanties constructeur sont complémentaires et ne se substituent pas aux garanties légales.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">L&#39;encadré réglementaire relatif aux garanties légales applicable aux ventes de biens figure en annexe des présentes conditions.</p>
+        </section>
+
+        <!-- Article 12 -->
+        <section id="art-12" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 12 – Service après-vente</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour toute demande concernant une panne, un défaut, une non-conformité ou une garantie, le client peut contacter JS EUROPE :</p>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-xs font-body text-body-sm">
+            <p class="text-text-secondary">Email : <a href="mailto:info@jseurope.shop" class="font-medium text-text-primary hover:underline">info@jseurope.shop</a></p>
+            <p class="text-text-secondary tabular-nums">Téléphone : <a href="tel:+33644686108" class="font-medium text-text-primary hover:underline">+33 6 44 68 61 08</a></p>
+          </div>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le numéro de commande et une description du problème faciliteront le traitement de la demande.</p>
+        </section>
+
+        <!-- Article 13 -->
+        <section id="art-13" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 13 – Responsabilité</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">JS EUROPE assume les responsabilités qui lui incombent au titre de la législation applicable et de ses engagements contractuels.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les présentes conditions ne peuvent avoir pour effet d&#39;exclure ou de limiter les droits impératifs du consommateur.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client est tenu de respecter les consignes de sécurité et d&#39;utilisation propres aux équipements achetés.</p>
+        </section>
+
+        <!-- Article 14 -->
+        <section id="art-14" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 14 – Force majeure</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas d&#39;événement constitutif de force majeure au sens de l&#39;article 1218 du Code civil, l&#39;exécution des obligations concernées peut être suspendue ou le contrat résolu conformément aux dispositions légales.</p>
+        </section>
+
+        <!-- Article 15 -->
+        <section id="art-15" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 15 – Données personnelles</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les données personnelles sont traitées conformément au Règlement général sur la protection des données (RGPD) et à la législation française applicable.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les modalités de traitement sont détaillées dans notre <a href="#" class="font-semibold text-text-primary underline underline-offset-4">Politique de confidentialité</a>.</p>
+        </section>
+
+        <!-- Article 16 -->
+        <section id="art-16" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 16 – Réclamations et médiation</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas de différend, le client est invité à adresser une réclamation écrite au service client.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">À défaut de résolution amiable, le consommateur peut saisir gratuitement le médiateur de la consommation désigné par JS EUROPE.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les coordonnées du médiateur figurent dans les <a href="mentions-legales.html" class="font-semibold text-text-primary underline underline-offset-4" >Mentions légales</a>.</p>
+        </section>
+
+        <!-- Article 17 -->
+        <section id="art-17" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 17 – Droit applicable et juridiction</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les présentes conditions sont régies par le droit français.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas de litige, les juridictions compétentes sont déterminées conformément aux dispositions légales applicables, sans restriction des droits du consommateur.</p>
+        </section>
+
+        <!-- Article 18 -->
+        <section id="art-18" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Article 18 – Modification des conditions générales</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">JS EUROPE peut modifier les présentes CGV.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">La version applicable à une commande est celle en vigueur au moment de sa conclusion.</p>
+        </section>
+      </div>
+    </div>
   </main>
-</body>
-</html>
+
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="mentions-legales.html" class="text-text-secondary hover:text-text-primary transition-colors" >Mentions légales</a>
+        <a href="conditions-generales-vente.html" class="font-semibold text-text-primary underline underline-offset-4" >CGU / CGV</a>
+        <a href="politique-confidentialite.html" class="text-text-secondary hover:text-text-primary transition-colors" >Confidentialité</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Conformité CE</a>
+      </nav>
+    </div>
+  </footer>
+
+
+</body></html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de paiement — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e96516',
+            'primary-hover': '#ff7419',
+            'on-primary': '#000000',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="index.html" class="inline-flex items-center">
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center">
+          <a href="index.html" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="tel:+33644686108" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim border border-border font-body text-body-sm text-text-primary transition-colors tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">support_agent</span>
+          <span>+33 6 44 68 61 08</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl">
+      <div class="max-w-3xl flex flex-col gap-sm">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Paiement &amp; Sécurité · jseurope.shop</p>
+        <h1 class="font-headline text-headline-lg text-text-primary text-balance">Politique de paiement</h1>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Modalités de règlement, sécurité des transactions, facturation et assistance pour vos commandes sur JS EUROPE.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Sticky Left Sommaire -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-neutral border border-border rounded-xl p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-title-lg text-text-primary">Sommaire</h2>
+        <nav aria-label="Sections de la politique de paiement" class="flex flex-col gap-xs font-body text-body-sm">
+          <a href="#pay-1" class="px-3 py-1.5 rounded-lg bg-surface border border-border font-semibold text-text-primary">1. Devise</a>
+          <a href="#pay-2" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">2. Moyens de paiement acceptés</a>
+          <a href="#pay-3" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">3. Montant de la transaction</a>
+          <a href="#pay-4" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">4. Paiement par virement bancaire</a>
+          <a href="#pay-5" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">5. Sécurité des transactions</a>
+          <a href="#pay-6" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">6. Confirmation du paiement</a>
+          <a href="#pay-7" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">7. Facturation</a>
+          <a href="#pay-8" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">8. Paiement refusé ou incident</a>
+          <a href="#pay-9" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">9. Remboursements</a>
+          <a href="#pay-10" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">10. Assistance</a>
+        </nav>
+      </aside>
+
+      <!-- Payment Policy Sections -->
+      <div class="lg:col-span-8 flex flex-col gap-lg">
+        <!-- 1. Devise -->
+        <section id="pay-1" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">1. Devise</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Les transactions réalisées sur le site <span class="font-medium text-text-primary">https://jseurope.shop</span> sont effectuées en euros (EUR).
+          </p>
+        </section>
+
+        <!-- 2. Moyens de paiement acceptés -->
+        <section id="pay-2" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">2. Moyens de paiement acceptés</h2>
+          <p class="font-body text-body-md text-text-secondary">JS EUROPE accepte les moyens de paiement suivants :</p>
+          <div class="p-md rounded-lg bg-neutral border border-border font-body text-body-sm font-medium text-text-primary">
+            [Liste des moyens de paiement réellement disponibles et opérationnels]
+          </div>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les moyens de paiement proposés peuvent varier selon les caractéristiques de la commande et les conditions applicables.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les options disponibles sont présentées avant la validation définitive de la commande.</p>
+        </section>
+
+        <!-- 3. Montant de la transaction -->
+        <section id="pay-3" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">3. Montant de la transaction</h2>
+          <p class="font-body text-body-md text-text-secondary">Le montant total à régler comprend :</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+            <li>Le prix des produits ;</li>
+            <li>Les taxes applicables ;</li>
+            <li>Les frais de livraison ;</li>
+            <li>Les prestations complémentaires sélectionnées et acceptées.</li>
+          </ul>
+          <p class="font-body text-body-md text-text-secondary pt-xs text-pretty">Le montant total est communiqué avant tout engagement de paiement.</p>
+        </section>
+
+        <!-- 4. Paiement par virement bancaire -->
+        <section id="pay-4" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">4. Paiement par virement bancaire</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Lorsque le virement bancaire est proposé, les instructions de paiement sont communiquées au client avec les références de sa commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le bénéficiaire du paiement doit correspondre à l&#39;entité vendeuse légalement identifiée.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client est invité à vérifier les informations bancaires et à contacter notre service client en cas de doute.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les modalités de confirmation du règlement sont précisées lors de la commande.</p>
+        </section>
+
+        <!-- 5. Sécurité des transactions -->
+        <section id="pay-5" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">5. Sécurité des transactions</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les échanges de données sur le site sont protégés par une connexion HTTPS.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les paiements électroniques sont traités selon les dispositifs de sécurité du moyen de paiement sélectionné.</p>
+          <div class="p-md rounded-lg bg-neutral border border-border font-body text-body-sm text-text-secondary text-pretty">
+            JS EUROPE ne demande jamais à ses clients de communiquer leurs mots de passe bancaires, codes confidentiels ou codes d&#39;authentification par courrier électronique ou par téléphone.
+          </div>
+        </section>
+
+        <!-- 6. Confirmation du paiement -->
+        <section id="pay-6" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">6. Confirmation du paiement</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Après validation du règlement, le client reçoit une confirmation selon les modalités applicables au moyen de paiement utilisé.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le traitement de la commande intervient conformément aux conditions communiquées lors de l&#39;achat.</p>
+        </section>
+
+        <!-- 7. Facturation -->
+        <section id="pay-7" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">7. Facturation</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Une facture correspondant à la transaction est mise à disposition du client.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Elle comporte les informations relatives au vendeur, aux produits commandés, aux taxes et au montant de la transaction, conformément aux obligations applicables.</p>
+        </section>
+
+        <!-- 8. Paiement refusé ou incident -->
+        <section id="pay-8" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">8. Paiement refusé ou incident</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">En cas de paiement refusé ou d&#39;incident technique, le client peut contacter le service client afin de vérifier la situation de sa commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Aucun règlement supplémentaire ne doit être effectué sans vérification préalable.</p>
+        </section>
+
+        <!-- 9. Remboursements -->
+        <section id="pay-9" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">9. Remboursements</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les remboursements sont effectués conformément à notre Politique de retour et de remboursement.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Ils sont réalisés par le moyen de paiement initial, sauf accord contraire du client et sans frais supplémentaires pour celui-ci.</p>
+        </section>
+
+        <!-- 10. Assistance -->
+        <section id="pay-10" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">10. Assistance</h2>
+          <p class="font-body text-body-md text-text-secondary">Pour toute question relative à un paiement ou à une facture :</p>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col sm:flex-row sm:items-center gap-md font-body text-body-sm">
+            <p class="text-text-secondary">Email : <a href="mailto:info@jseurope.shop" class="font-semibold text-text-primary hover:underline">info@jseurope.shop</a></p>
+            <p class="text-text-secondary tabular-nums">Téléphone : <a href="tel:+33644686108" class="font-semibold text-text-primary hover:underline">+33 6 44 68 61 08</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="mentions-legales.html" class="text-text-secondary hover:text-text-primary transition-colors" >Mentions légales</a>
+        <a href="conditions-generales-vente.html" class="text-text-secondary hover:text-text-primary transition-colors" >CGU / CGV</a>
+        <a href="politique-confidentialite.html" class="text-text-secondary hover:text-text-primary transition-colors" >Confidentialité</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Livraison &amp; Déchargement</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Retours &amp; Remboursement</a>
+        <a href="politique-paiement.html" class="font-semibold text-text-primary underline underline-offset-4" >Politique de paiement</a>
+      </nav>
+    </div>
+  </footer>
+
+
+</body></html>

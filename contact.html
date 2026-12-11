@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact et service client — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e96516',
+            'primary-hover': '#ff7419',
+            'on-primary': '#000000',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="index.html" class="inline-flex items-center">
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center">
+          <a href="index.html" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="tel:+33644686108" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim border border-border font-body text-body-sm text-text-primary transition-colors tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">support_agent</span>
+          <span>+33 6 44 68 61 08</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl">
+      <div class="max-w-3xl flex flex-col gap-sm">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Service Client · jseurope.shop</p>
+        <h1 class="font-headline text-headline-lg text-text-primary text-balance">Contactez JS EUROPE</h1>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Notre service client est à votre disposition pour vous accompagner dans vos achats et répondre à vos questions concernant nos produits et services.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Left Column: Coordinates, Hours, & Live Chat Bot -->
+      <div class="lg:col-span-5 flex flex-col gap-lg">
+        <!-- Nos coordonnées -->
+        <section class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">Nos coordonnées</h2>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-sm font-body text-body-sm">
+            <p class="font-headline text-body-md font-bold text-text-primary">JS EUROPE</p>
+            <div class="flex items-start gap-2.5 text-text-secondary">
+              <span class="material-symbols-outlined text-[18px] text-text-secondary mt-0.5">location_on</span>
+              <p>Adresse du siège social : <span class="font-medium text-text-primary">[Adresse officielle complète]</span></p>
+            </div>
+            <div class="flex items-center gap-2.5 text-text-secondary">
+              <span class="material-symbols-outlined text-[18px] text-text-secondary">call</span>
+              <p class="tabular-nums">Téléphone : <a href="tel:+33644686108" class="font-semibold text-text-primary hover:underline">+33 6 44 68 61 08</a></p>
+            </div>
+            <div class="flex items-center gap-2.5 text-text-secondary">
+              <span class="material-symbols-outlined text-[18px] text-text-secondary">mail</span>
+              <p>Adresse électronique : <a href="mailto:info@jseurope.shop" class="font-semibold text-text-primary hover:underline">info@jseurope.shop</a></p>
+            </div>
+            <div class="flex items-center gap-2.5 text-text-secondary">
+              <span class="material-symbols-outlined text-[18px] text-text-secondary">language</span>
+              <p>Site internet : <a href="https://jseurope.shop" class="font-medium text-text-primary hover:underline">https://jseurope.shop</a></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Horaires du service client -->
+        <section class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">Horaires du service client</h2>
+          <div class="overflow-x-auto border border-border rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-dim border-b border-border">
+                  <th class="py-3 px-4 font-label text-label-sm text-text-secondary uppercase tracking-wider">Jour</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-text-secondary uppercase tracking-wider">Horaires</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle font-body text-body-sm">
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Lundi au vendredi</td>
+                  <td class="py-3 px-4 text-text-secondary">[Horaires réels]</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Samedi</td>
+                  <td class="py-3 px-4 text-text-secondary">[Horaires réels]</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Dimanche</td>
+                  <td class="py-3 px-4 text-text-secondary">[Horaires réels]</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Live Chat Bot Widget -->
+        <section aria-label="Chat en direct JS EUROPE" class="bg-surface border border-border rounded-xl overflow-hidden flex flex-col shadow-sm">
+          <div class="bg-neutral border-b border-border px-lg py-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+                <span class="material-symbols-outlined text-[20px]">smart_toy</span>
+              </div>
+              <div>
+                <h2 class="font-headline text-body-md font-bold text-text-primary">Assistant JS EUROPE</h2>
+                <p class="font-label text-label-sm text-text-secondary flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-success inline-block"></span>
+                  <span>Chat en direct · Réponse immédiate</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="p-md flex flex-col gap-sm bg-surface-dim min-h-[240px] max-h-[300px] overflow-y-auto">
+            <div class="self-start max-w-[85%] bg-surface border border-border rounded-xl rounded-tl-sm px-md py-sm font-body text-body-sm text-text-primary shadow-sm">
+              Bonjour ! Je suis l&#39;assistant JS EUROPE. Comment puis-je vous aider aujourd&#39;hui ?
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-quick="Suivi de ma commande" class="quick-reply px-3 py-1.5 rounded-full bg-surface border border-border hover:bg-neutral font-label text-label-sm text-text-primary transition-colors">Suivi de commande</button>
+              <button type="button" data-quick="Renseignement technique" class="quick-reply px-3 py-1.5 rounded-full bg-surface border border-border hover:bg-neutral font-label text-label-sm text-text-primary transition-colors">Renseignement technique</button>
+              <button type="button" data-quick="Livraison et déchargement" class="quick-reply px-3 py-1.5 rounded-full bg-surface border border-border hover:bg-neutral font-label text-label-sm text-text-primary transition-colors">Livraison &amp; déchargement</button>
+              <button type="button" data-quick="Retour ou garantie SAV" class="quick-reply px-3 py-1.5 rounded-full bg-surface border border-border hover:bg-neutral font-label text-label-sm text-text-primary transition-colors">Retour / SAV</button>
+            </div>
+          </div>
+
+          <form id="chat-form" class="p-sm bg-surface border-t border-border flex items-center gap-sm">
+            <label for="chat-input" class="sr-only">Votre message au chat en direct</label>
+            <input id="chat-input" type="text" placeholder="Posez votre question..." class="flex-1 rounded-lg border-border bg-surface-dim px-3 py-2 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary">
+            <button type="submit" class="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-label text-label-sm font-semibold transition-colors">
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right Column: Info, Services, Order Tracking, Returns, & Contact Form -->
+      <div class="lg:col-span-7 flex flex-col gap-lg">
+        <!-- Informations et conseils -->
+        <section class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Informations et conseils</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Vous souhaitez obtenir des renseignements sur un équipement, vérifier ses caractéristiques techniques ou connaître les modalités de livraison ?</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Contactez notre équipe pour obtenir les informations nécessaires à votre achat.</p>
+        </section>
+
+        <!-- Nos services -->
+        <section class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Nos services</h2>
+          <p class="font-body text-body-md text-text-secondary">Notre équipe répond à vos demandes concernant :</p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-lg gap-y-xs list-disc pl-lg font-body text-body-md text-text-secondary">
+            <li>Les renseignements techniques ;</li>
+            <li>La disponibilité des produits ;</li>
+            <li>Les commandes et la facturation ;</li>
+            <li>Les modalités de paiement ;</li>
+            <li>Le suivi des livraisons ;</li>
+            <li>Le transport et le déchargement ;</li>
+            <li>Les retours et remboursements ;</li>
+            <li>Les garanties et le service après-vente.</li>
+          </ul>
+        </section>
+
+        <!-- Suivi de commande & Retours et réclamations -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <section class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+            <h2 class="font-headline text-title-lg text-text-primary">Suivi de commande</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty">Si vous avez déjà effectué un achat, veuillez indiquer votre numéro de commande lors de votre prise de contact afin de faciliter le traitement de votre demande.</p>
+          </section>
+
+          <section class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+            <h2 class="font-headline text-title-lg text-text-primary">Retours et réclamations</h2>
+            <p class="font-body text-body-sm text-text-secondary text-pretty">Pour toute demande de retour ou réclamation, vous pouvez contacter notre service client par courrier électronique ou utiliser le formulaire de contact.</p>
+            <p class="font-body text-body-sm text-text-secondary text-pretty">Les modalités détaillées sont disponibles dans notre <a href="#" class="font-medium text-text-primary underline underline-offset-2">Politique de retour et de remboursement</a>.</p>
+          </section>
+        </div>
+
+        <!-- Formulaire de contact -->
+        <section id="formulaire-contact" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <div>
+            <h2 class="font-headline text-headline-sm text-text-primary">Formulaire de contact</h2>
+            <p class="font-body text-body-sm text-text-secondary mt-1">Remplissez les champs ci-dessous pour transmettre votre demande à notre équipe.</p>
+          </div>
+
+          <form id="contact-form" class="flex flex-col gap-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="contact-name" class="font-label text-label-sm text-text-primary font-medium">Nom et prénom</label>
+                <input id="contact-name" type="text" required placeholder="Jean Dupont" class="rounded-lg border-border bg-surface-dim px-3.5 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="contact-email" class="font-label text-label-sm text-text-primary font-medium">Adresse électronique</label>
+                <input id="contact-email" type="email" required placeholder="jean.dupont@exemple.fr" class="rounded-lg border-border bg-surface-dim px-3.5 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <div class="flex flex-col gap-xs">
+                <label for="contact-phone" class="font-label text-label-sm text-text-primary font-medium">Téléphone (facultatif)</label>
+                <input id="contact-phone" type="tel" placeholder="+33 6 00 00 00 00" class="rounded-lg border-border bg-surface-dim px-3.5 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary">
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label for="contact-order" class="font-label text-label-sm text-text-primary font-medium">Numéro de commande (facultatif)</label>
+                <input id="contact-order" type="text" placeholder="Ex. JS-2026-00412" class="rounded-lg border-border bg-surface-dim px-3.5 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="contact-subject" class="font-label text-label-sm text-text-primary font-medium">Objet de la demande</label>
+              <input id="contact-subject" type="text" required placeholder="Renseignement technique, livraison, suivi de commande..." class="rounded-lg border-border bg-surface-dim px-3.5 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary">
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label for="contact-message" class="font-label text-label-sm text-text-primary font-medium">Message</label>
+              <textarea id="contact-message" rows="4" required placeholder="Décrivez votre besoin ou votre question..." class="rounded-lg border-border bg-surface-dim px-3.5 py-2.5 font-body text-body-sm text-text-primary focus:border-primary focus:ring-primary"></textarea>
+            </div>
+
+            <p class="font-label text-label-sm text-text-secondary">
+              Les données communiquées sont traitées conformément à notre <a href="#" class="font-medium text-text-primary underline underline-offset-2">Politique de confidentialité</a>.
+            </p>
+
+            <div class="flex items-center justify-between gap-md pt-xs">
+              <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-body text-body-sm font-semibold transition-colors">
+                <span>Envoyer la demande</span>
+                <span class="material-symbols-outlined text-[18px]">send</span>
+              </button>
+              <p id="contact-feedback" class="hidden font-body text-body-sm font-medium text-accent">Votre message a bien été envoyé à notre service client.</p>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="mentions-legales.html" class="text-text-secondary hover:text-text-primary transition-colors" >Mentions légales</a>
+        <a href="conditions-generales-vente.html" class="text-text-secondary hover:text-text-primary transition-colors" >CGU / CGV</a>
+        <a href="politique-confidentialite.html" class="text-text-secondary hover:text-text-primary transition-colors" >Confidentialité</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Livraison &amp; Déchargement</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Retours &amp; Remboursement</a>
+        <a href="politique-paiement.html" class="text-text-secondary hover:text-text-primary transition-colors" >Politique de paiement</a>
+        <a href="gestion-cookies.html" class="text-text-secondary hover:text-text-primary transition-colors" >Politique de cookies</a>
+        <a href="contact.html" class="font-semibold text-text-primary underline underline-offset-4" >Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const chatMessages = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chat-form');
+      const chatInput = document.getElementById('chat-input');
+      const quickButtons = document.querySelectorAll('.quick-reply');
+
+      function appendMessage(text, sender) {
+        const bubble = document.createElement('div');
+        if (sender === 'user') {
+          bubble.className = 'self-end max-w-[85%] bg-primary text-on-primary rounded-xl rounded-tr-sm px-md py-sm font-body text-body-sm font-medium';
+        } else {
+          bubble.className = 'self-start max-w-[85%] bg-surface border border-border rounded-xl rounded-tl-sm px-md py-sm font-body text-body-sm text-text-primary shadow-sm';
+        }
+        bubble.textContent = text;
+        chatMessages.appendChild(bubble);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function botReply(userText) {
+        const lower = userText.toLowerCase();
+        let reply = "Merci pour votre message. Un conseiller JS EUROPE peut aussi vous répondre au +33 6 44 68 61 08 ou par email à info@jseurope.shop.";
+        if (lower.includes('commande') || lower.includes('suivi')) {
+          reply = "Pour suivre votre commande, merci d'indiquer votre numéro de commande dans le formulaire ci-contre ou par email à info@jseurope.shop.";
+        } else if (lower.includes('technique') || lower.includes('renseignement')) {
+          reply = "Nos conseillers techniques sont disponibles pour vérifier les caractéristiques d'un équipement. Précisez la référence souhaitée !";
+        } else if (lower.includes('livraison') || lower.includes('déchargement')) {
+          reply = "Les délais et modalités de déchargement dépendent du type de matériel. Consultez notre Politique de livraison ou indiquez votre code postal.";
+        } else if (lower.includes('retour') || lower.includes('sav') || lower.includes('garantie')) {
+          reply = "Vous disposez de 30 jours après réception pour un retour consommateur. Écrivez-nous à info@jseurope.shop avec votre numéro de commande.";
+        }
+        setTimeout(function () {
+          appendMessage(reply, 'bot');
+        }, 300);
+      }
+
+      quickButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const text = btn.getAttribute('data-quick') || btn.textContent;
+          appendMessage(text, 'user');
+          botReply(text);
+        });
+      });
+
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const value = chatInput.value.trim();
+        if (!value) return;
+        appendMessage(value, 'user');
+        chatInput.value = '';
+        botReply(value);
+      });
+
+      const contactForm = document.getElementById('contact-form');
+      const contactFeedback = document.getElementById('contact-feedback');
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        contactFeedback.classList.remove('hidden');
+        contactForm.reset();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,27 +1,327 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Mentions légales · JS EUROPE</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentions légales — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e96516',
+            'primary-hover': '#ff7419',
+            'on-primary': '#000000',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body class="bg-stone-50">
-  <header class="bg-white border-b">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between">
-      <a href="index.html" class="font-black text-xl tracking-tighter">JS EUROPE</a>
-      <a href="index.html" class="text-sm text-stone-600">← Retour</a>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="index.html" class="inline-flex items-center">
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center">
+          <a href="index.html" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="tel:+33644686108" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim border border-border font-body text-body-sm text-text-primary transition-colors tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">support_agent</span>
+          <span>+33 6 44 68 61 08</span>
+        </a>
+      </div>
     </div>
   </header>
-  <main class="max-w-3xl mx-auto px-4 py-12 space-y-4">
-    <h1 class="text-3xl font-bold mb-6">Mentions légales</h1>
-    <p><strong>Éditeur :</strong> JS EUROPE, SARLU au capital de 300 000 €</p>
-    <p><strong>Siège social :</strong> 47 rue du Trou Grillon, 91280 Saint-Pierre-du-Perray</p>
-    <p><strong>SIREN :</strong> 803 558 410</p>
-    <p><strong>Gérant :</strong> Strady Joe</p>
-    <p><strong>Contact :</strong> contact@jseurope.fr</p>
-    <p class="mt-6 text-sm text-stone-600">Hébergement : Netlify, Inc.</p>
+
+  <!-- Page Hero Banner -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl">
+      <div class="max-w-3xl flex flex-col gap-sm">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Informations réglementaires · jseurope.shop</p>
+        <h1 class="font-headline text-headline-lg text-text-primary text-balance">Mentions légales</h1>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Informations légales relatives à l&#39;édition, l&#39;hébergement et l&#39;exploitation du site internet https://jseurope.shop par la société JS EUROPE.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Left Sticky Table of Contents -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-neutral border border-border rounded-xl p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-title-lg text-text-primary">Sommaire</h2>
+        <nav aria-label="Sections des mentions légales" class="flex flex-col gap-xs font-body text-body-sm">
+          <a href="#section-1" class="px-3 py-2 rounded-lg bg-surface border border-border font-semibold text-text-primary">1. Identification de l&#39;éditeur</a>
+          <a href="#section-2" class="px-3 py-2 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">2. Coordonnées</a>
+          <a href="#section-3" class="px-3 py-2 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">3. Directeur de la publication</a>
+          <a href="#section-4" class="px-3 py-2 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">4. Hébergement du site</a>
+          <a href="#section-5" class="px-3 py-2 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">5. Activité commerciale</a>
+          <a href="#section-6" class="px-3 py-2 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">6. Propriété intellectuelle</a>
+          <a href="#section-7" class="px-3 py-2 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">7. Protection des données personnelles</a>
+          <a href="#section-8" class="px-3 py-2 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">8. Médiation de la consommation</a>
+          <a href="#section-9" class="px-3 py-2 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">9. Droit applicable</a>
+        </nav>
+      </aside>
+
+      <!-- Legal Sections -->
+      <div class="lg:col-span-8 flex flex-col gap-lg">
+        <!-- 1. Identification de l'éditeur -->
+        <section id="section-1" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">1. Identification de l&#39;éditeur</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Le site internet <span class="font-medium text-text-primary">https://jseurope.shop</span> est édité par la société <span class="font-medium text-text-primary">JS EUROPE</span>, spécialisée dans la commercialisation de matériels agricoles, d&#39;équipements professionnels, de conteneurs et de solutions destinées aux particuliers et aux entreprises.
+          </p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-md p-md rounded-lg bg-neutral border border-border font-body text-body-sm">
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Raison sociale</dt>
+              <dd class="font-semibold text-text-primary">JS EUROPE</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Forme juridique</dt>
+              <dd class="text-text-primary">[Forme juridique officielle]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Capital social</dt>
+              <dd class="text-text-primary">[Capital social officiel]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Siège social</dt>
+              <dd class="text-text-primary">[Adresse officielle complète]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">SIREN</dt>
+              <dd class="text-text-primary tabular-nums">[Numéro SIREN]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">SIRET</dt>
+              <dd class="text-text-primary tabular-nums">[Numéro SIRET]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Immatriculation au RCS</dt>
+              <dd class="text-text-primary">[Ville et numéro]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Numéro de TVA intracommunautaire</dt>
+              <dd class="text-text-primary tabular-nums">[Numéro de TVA]</dd>
+            </div>
+            <div class="flex flex-col gap-xs sm:col-span-2">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Représentant légal</dt>
+              <dd class="text-text-primary">[Nom et prénom]</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- 2. Coordonnées -->
+        <section id="section-2" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">2. Coordonnées</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md items-stretch">
+            <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-xs h-full">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Site internet</span>
+              <a href="https://jseurope.shop" class="font-body text-body-sm font-semibold text-text-primary hover:underline break-all">https://jseurope.shop</a>
+            </div>
+            <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-xs h-full">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Adresse électronique</span>
+              <a href="mailto:info@jseurope.shop" class="font-body text-body-sm font-semibold text-text-primary hover:underline break-all">info@jseurope.shop</a>
+            </div>
+            <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-xs h-full">
+              <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Téléphone</span>
+              <a href="tel:+33644686108" class="font-body text-body-sm font-semibold text-text-primary hover:underline tabular-nums">+33 6 44 68 61 08</a>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Notre service client est à votre disposition pour toute demande relative aux produits, aux commandes, aux livraisons, aux garanties et au service après-vente.
+          </p>
+        </section>
+
+        <!-- 3. Directeur de la publication -->
+        <section id="section-3" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">3. Directeur de la publication</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Le directeur de la publication est <span class="font-medium text-text-primary">[nom du responsable légal]</span>, agissant en qualité de représentant légal de JS EUROPE.
+          </p>
+        </section>
+
+        <!-- 4. Hébergement du site -->
+        <section id="section-4" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">4. Hébergement du site</h2>
+          <p class="font-body text-body-md text-text-secondary">Le site est hébergé par :</p>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-md p-md rounded-lg bg-neutral border border-border font-body text-body-sm">
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Raison sociale</dt>
+              <dd class="font-semibold text-text-primary">[Nom de l&#39;hébergeur]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Téléphone</dt>
+              <dd class="text-text-primary tabular-nums">[Numéro de téléphone]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Adresse</dt>
+              <dd class="text-text-primary">[Adresse complète]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Site internet</dt>
+              <dd class="text-text-primary">[URL de l&#39;hébergeur]</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- 5. Activité commerciale -->
+        <section id="section-5" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">5. Activité commerciale</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            JS EUROPE propose à la vente des équipements et matériels destinés aux usages agricoles, industriels, professionnels et particuliers.
+          </p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Les caractéristiques, les prix, les disponibilités et les conditions de livraison des produits sont précisés dans les fiches produits et lors du processus de commande.
+          </p>
+        </section>
+
+        <!-- 6. Propriété intellectuelle -->
+        <section id="section-6" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">6. Propriété intellectuelle</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Les contenus originaux du site, notamment les textes, éléments graphiques, photographies et logos appartenant à JS EUROPE, sont protégés par les dispositions applicables en matière de propriété intellectuelle.
+          </p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Les marques et contenus appartenant à des tiers demeurent la propriété de leurs titulaires respectifs.
+          </p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Toute reproduction ou utilisation non autorisée est interdite, sous réserve des exceptions prévues par la loi.
+          </p>
+        </section>
+
+        <!-- 7. Protection des données personnelles -->
+        <section id="section-7" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">7. Protection des données personnelles</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Les modalités de collecte et de traitement des données personnelles sont détaillées dans notre <a href="#" class="font-semibold text-text-primary underline underline-offset-4 hover:text-primary">Politique de confidentialité</a>.
+          </p>
+        </section>
+
+        <!-- 8. Médiation de la consommation -->
+        <section id="section-8" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">8. Médiation de la consommation</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Conformément aux articles L.611-1 et suivants du Code de la consommation, tout consommateur peut recourir gratuitement à un médiateur de la consommation après avoir adressé une réclamation écrite à JS EUROPE et en l&#39;absence de résolution amiable.
+          </p>
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-md p-md rounded-lg bg-neutral border border-border font-body text-body-sm">
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Médiateur désigné</dt>
+              <dd class="font-semibold text-text-primary">[Nom du médiateur conventionné]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Adresse</dt>
+              <dd class="text-text-primary">[Adresse du médiateur]</dd>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <dt class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Site internet</dt>
+              <dd class="text-text-primary">[URL officielle]</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- 9. Droit applicable -->
+        <section id="section-9" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">9. Droit applicable</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Le site est soumis au droit français, sans préjudice des dispositions impératives protégeant les consommateurs dans leur pays de résidence.
+          </p>
+        </section>
+      </div>
+    </div>
   </main>
-</body>
-</html>
+
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="mentions-legales.html" class="font-semibold text-text-primary underline underline-offset-4" >Mentions légales</a>
+        <a href="conditions-generales-vente.html" class="text-text-secondary hover:text-text-primary transition-colors" >CGU / CGV</a>
+        <a href="politique-confidentialite.html" class="text-text-secondary hover:text-text-primary transition-colors" >Confidentialité</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Conformité CE</a>
+      </nav>
+    </div>
+  </footer>
+
+
+</body></html>

@@ -1,25 +1,327 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Politique de confidentialité · JS EUROPE</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de confidentialité — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e96516',
+            'primary-hover': '#ff7419',
+            'on-primary': '#000000',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body class="bg-stone-50">
-  <header class="bg-white border-b">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between">
-      <a href="index.html" class="font-black text-xl tracking-tighter">JS EUROPE</a>
-      <a href="index.html" class="text-sm text-stone-600">← Retour</a>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="index.html" class="inline-flex items-center">
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center">
+          <a href="index.html" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="tel:+33644686108" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-dim border border-border font-body text-body-sm text-text-primary transition-colors tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">support_agent</span>
+          <span>+33 6 44 68 61 08</span>
+        </a>
+      </div>
     </div>
   </header>
-  <main class="max-w-3xl mx-auto px-4 py-12 space-y-4">
-    <h1 class="text-3xl font-bold">Politique de confidentialité</h1>
-    <p>JS EUROPE collecte uniquement les données nécessaires au traitement des commandes et à la relation client (nom, adresse, email, téléphone).</p>
-    <p>Ces données ne sont pas vendues à des tiers. Elles sont conservées le temps nécessaire aux obligations légales et comptables.</p>
-    <p>Vous pouvez exercer vos droits d’accès, de rectification et de suppression en écrivant à contact@jseurope.fr.</p>
-    <p class="text-sm text-stone-600">Responsable du traitement : JS EUROPE, 47 rue du Trou Grillon, 91280 Saint-Pierre-du-Perray.</p>
+
+  <!-- Hero Banner -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl">
+      <div class="max-w-3xl flex flex-col gap-sm">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Protection des données · jseurope.shop</p>
+        <h1 class="font-headline text-headline-lg text-text-primary text-balance">Politique de confidentialité</h1>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          JS EUROPE accorde une importance particulière à la protection des données personnelles de ses clients et visiteurs. La présente politique explique les conditions dans lesquelles les données personnelles sont collectées, utilisées, conservées et protégées sur le site https://jseurope.shop.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- Sticky Left Sommaire -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-neutral border border-border rounded-xl p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-title-lg text-text-primary">Sommaire</h2>
+        <nav aria-label="Sections de la politique de confidentialité" class="flex flex-col gap-xs font-body text-body-sm">
+          <a href="#sec-1" class="px-3 py-1.5 rounded-lg bg-surface border border-border font-semibold text-text-primary">1. Responsable du traitement</a>
+          <a href="#sec-2" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">2. Données collectées</a>
+          <a href="#sec-3" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">3. Finalités et bases légales</a>
+          <a href="#sec-4" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">4. Destinataires des données</a>
+          <a href="#sec-5" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">5. Données de paiement</a>
+          <a href="#sec-6" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">6. Durée de conservation</a>
+          <a href="#sec-7" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">7. Sécurité</a>
+          <a href="#sec-8" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">8. Transferts internationaux</a>
+          <a href="#sec-9" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">9. Vos droits</a>
+          <a href="#sec-10" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">10. Cookies</a>
+          <a href="#sec-11" class="px-3 py-1.5 rounded-lg text-text-secondary hover:bg-surface hover:text-text-primary transition-colors">11. Modification de la politique</a>
+        </nav>
+      </aside>
+
+      <!-- Privacy Sections -->
+      <div class="lg:col-span-8 flex flex-col gap-lg">
+        <!-- 1. Responsable du traitement -->
+        <section id="sec-1" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">1. Responsable du traitement</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">
+            Le responsable du traitement est la société <span class="font-medium text-text-primary">JS EUROPE</span>, identifiée dans les <a href="mentions-legales.html" class="font-semibold text-text-primary underline underline-offset-4" >Mentions légales</a> du site.
+          </p>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-xs font-body text-body-sm">
+            <p class="font-semibold text-text-primary">Pour toute question concernant vos données personnelles :</p>
+            <p class="text-text-secondary">Email : <a href="mailto:info@jseurope.shop" class="font-medium text-text-primary hover:underline">info@jseurope.shop</a></p>
+          </div>
+        </section>
+
+        <!-- 2. Données collectées -->
+        <section id="sec-2" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">2. Données collectées</h2>
+          <p class="font-body text-body-md text-text-secondary">Selon les fonctionnalités utilisées, nous pouvons collecter les catégories de données suivantes :</p>
+          <ul class="list-disc pl-lg grid grid-cols-1 sm:grid-cols-2 gap-x-lg gap-y-xs font-body text-body-md text-text-secondary">
+            <li>Nom et prénom ;</li>
+            <li>Adresse électronique ;</li>
+            <li>Numéro de téléphone ;</li>
+            <li>Adresse de facturation et de livraison ;</li>
+            <li>Informations professionnelles, lorsque nécessaires ;</li>
+            <li>Informations relatives aux commandes ;</li>
+            <li>Informations relatives aux transactions ;</li>
+            <li>Correspondances avec le service client ;</li>
+            <li>Données techniques de navigation ;</li>
+            <li>Préférences relatives aux cookies.</li>
+          </ul>
+          <p class="font-body text-body-md text-text-secondary pt-xs">Les données obligatoires sont identifiées lors de leur collecte.</p>
+        </section>
+
+        <!-- 3. Finalités et bases légales -->
+        <section id="sec-3" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">3. Finalités et bases légales</h2>
+          <p class="font-body text-body-md text-text-secondary">Les données personnelles sont traitées pour les finalités suivantes :</p>
+          <div class="overflow-x-auto border border-border rounded-lg">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-dim border-b border-border">
+                  <th class="py-3 px-4 font-label text-label-sm text-text-secondary uppercase tracking-wider">Finalité</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-text-secondary uppercase tracking-wider">Base légale</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle font-body text-body-sm">
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Gestion des commandes et livraisons</td>
+                  <td class="py-3 px-4 text-text-secondary">Exécution du contrat</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Gestion des comptes clients</td>
+                  <td class="py-3 px-4 text-text-secondary">Exécution du contrat</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Facturation et comptabilité</td>
+                  <td class="py-3 px-4 text-text-secondary">Obligation légale</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Gestion des garanties et réclamations</td>
+                  <td class="py-3 px-4 text-text-secondary">Contrat et obligations légales</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Prévention de la fraude et sécurité</td>
+                  <td class="py-3 px-4 text-text-secondary">Intérêt légitime</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Prospection commerciale</td>
+                  <td class="py-3 px-4 text-text-secondary">Consentement ou autre base autorisée par la loi</td>
+                </tr>
+                <tr class="hover:bg-neutral">
+                  <td class="py-3 px-4 font-medium text-text-primary">Cookies publicitaires et mesure d&#39;audience non exemptée</td>
+                  <td class="py-3 px-4 text-text-secondary">Consentement</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le client peut s&#39;opposer à la prospection commerciale ou retirer son consentement à tout moment.</p>
+        </section>
+
+        <!-- 4. Destinataires des données -->
+        <section id="sec-4" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">4. Destinataires des données</h2>
+          <p class="font-body text-body-md text-text-secondary">Les données peuvent être communiquées, dans la limite de ce qui est nécessaire, aux catégories de destinataires suivantes :</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+            <li>Personnel habilité de JS EUROPE ;</li>
+            <li>Prestataires de paiement ;</li>
+            <li>Transporteurs et partenaires logistiques ;</li>
+            <li>Hébergeurs et prestataires informatiques ;</li>
+            <li>Prestataires comptables ;</li>
+            <li>Prestataires publicitaires ou analytiques, selon les choix de consentement ;</li>
+            <li>Autorités compétentes lorsque la loi l&#39;exige.</li>
+          </ul>
+          <p class="font-body text-body-md text-text-secondary pt-xs text-pretty">Les prestataires intervenant pour notre compte sont soumis aux obligations applicables en matière de protection des données.</p>
+        </section>
+
+        <!-- 5. Données de paiement -->
+        <section id="sec-5" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">5. Données de paiement</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les informations nécessaires au règlement sont traitées selon le moyen de paiement sélectionné.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Lorsque le paiement est confié à un prestataire spécialisé, les données sont traitées conformément aux conditions de sécurité et de confidentialité de ce prestataire.</p>
+        </section>
+
+        <!-- 6. Durée de conservation -->
+        <section id="sec-6" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">6. Durée de conservation</h2>
+          <p class="font-body text-body-md text-text-secondary">Les données sont conservées pendant une durée proportionnée à leur finalité.</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+            <li><span class="font-medium text-text-primary">Données de commande :</span> pendant la relation contractuelle, puis pendant les délais légaux applicables.</li>
+            <li><span class="font-medium text-text-primary">Documents comptables et factures :</span> dix ans.</li>
+            <li><span class="font-medium text-text-primary">Données de prospection :</span> en principe trois ans à compter du dernier contact pertinent ou de la fin de la relation commerciale.</li>
+            <li><span class="font-medium text-text-primary">Données relatives aux cookies :</span> selon les durées précisées dans la Politique de cookies.</li>
+          </ul>
+          <p class="font-body text-body-md text-text-secondary pt-xs text-pretty">Les données nécessaires à la gestion d&#39;un litige peuvent être conservées jusqu&#39;à son règlement définitif.</p>
+        </section>
+
+        <!-- 7. Sécurité -->
+        <section id="sec-7" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">7. Sécurité</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">JS EUROPE met en œuvre des mesures techniques et organisationnelles adaptées afin de protéger les données personnelles contre les accès non autorisés, la perte, la modification et la divulgation illicite.</p>
+        </section>
+
+        <!-- 8. Transferts internationaux -->
+        <section id="sec-8" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">8. Transferts internationaux</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Lorsque des données sont transférées en dehors de l&#39;Espace économique européen, ces transferts sont encadrés par les mécanismes de protection prévus par le RGPD.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les informations relatives aux prestataires concernés et aux garanties applicables peuvent être obtenues auprès de notre service client.</p>
+        </section>
+
+        <!-- 9. Vos droits -->
+        <section id="sec-9" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-text-primary">9. Vos droits</h2>
+          <p class="font-body text-body-md text-text-secondary">Conformément au RGPD, vous disposez, dans les conditions prévues par la réglementation, des droits suivants :</p>
+          <ul class="list-disc pl-lg grid grid-cols-1 sm:grid-cols-2 gap-x-lg gap-y-xs font-body text-body-md text-text-secondary">
+            <li>Droit d&#39;accès ;</li>
+            <li>Droit de rectification ;</li>
+            <li>Droit à l&#39;effacement ;</li>
+            <li>Droit à la limitation du traitement ;</li>
+            <li>Droit d&#39;opposition ;</li>
+            <li>Droit à la portabilité ;</li>
+            <li>Droit de retirer votre consentement ;</li>
+            <li>Droit de définir des directives relatives au sort de vos données après votre décès.</li>
+          </ul>
+          <div class="p-md rounded-lg bg-neutral border border-border flex flex-col gap-xs font-body text-body-sm">
+            <p class="text-text-secondary">Pour exercer vos droits, adressez votre demande à <a href="mailto:info@jseurope.shop" class="font-semibold text-text-primary hover:underline">info@jseurope.shop</a>. Une réponse vous sera apportée dans les délais légaux.</p>
+            <p class="text-text-secondary">Vous pouvez également introduire une réclamation auprès de la Commission nationale de l&#39;informatique et des libertés (CNIL), accessible à l&#39;adresse <a href="https://www.cnil.fr" class="font-semibold text-text-primary underline underline-offset-4">https://www.cnil.fr</a>.</p>
+          </div>
+        </section>
+
+        <!-- 10. Cookies -->
+        <section id="sec-10" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">10. Cookies</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Le site peut utiliser des cookies et technologies similaires.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les modalités d&#39;utilisation et de gestion de ces technologies sont présentées dans notre <a href="gestion-cookies.html" class="font-semibold text-text-primary underline underline-offset-4" >Politique de cookies</a>.</p>
+        </section>
+
+        <!-- 11. Modification de la politique -->
+        <section id="sec-11" class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">11. Modification de la politique</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">La présente politique peut être actualisée afin de tenir compte des évolutions réglementaires, techniques ou organisationnelles.</p>
+          <p class="font-body text-body-sm font-medium text-text-primary pt-xs">Dernière mise à jour : [Date de publication]</p>
+        </section>
+      </div>
+    </div>
   </main>
-</body>
-</html>
+
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="mentions-legales.html" class="text-text-secondary hover:text-text-primary transition-colors" >Mentions légales</a>
+        <a href="conditions-generales-vente.html" class="text-text-secondary hover:text-text-primary transition-colors" >CGU / CGV</a>
+        <a href="politique-confidentialite.html" class="font-semibold text-text-primary underline underline-offset-4" >Confidentialité</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Conformité CE</a>
+      </nav>
+    </div>
+  </footer>
+
+
+</body></html>
