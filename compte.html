@@ -1,161 +1,189 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mon compte · Strand</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { primary: '#9d3e00', 'on-primary': '#fff', surface: '#faf9f6', 'on-surface': '#1a1c1a', outline: '#8c7166' }, fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon compte — JS EUROPE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-surface text-on-surface min-h-screen font-sans">
-  <header class="border-b border-black/5 bg-white">
-    <div class="max-w-4xl mx-auto h-16 px-5 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2 text-sm text-on-surface/70 hover:text-primary"><span class="material-symbols-outlined text-[20px]">arrow_back</span> Accueil</a>
-      <span class="font-bold tracking-tight">STRAND</span>
-      <button id="logout" class="text-sm text-primary font-semibold">Déconnexion</button>
+<body class="min-h-screen bg-[#faf9f6] text-[#1a1c1a] font-['Inter',system-ui,sans-serif]">
+<div class="min-h-screen flex flex-col lg:flex-row">
+  <aside class="w-full lg:w-72 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-[#e9e8e5] flex flex-col justify-between lg:min-h-screen">
+    <div class="p-6 flex flex-col gap-6">
+      <a href="index.html" class="flex flex-col">
+        <span class="font-black text-xl tracking-tighter leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        <span class="text-[10px] uppercase tracking-wider text-[#5a5f62] mt-1">Marketplace Pro</span>
+      </a>
+      <div class="p-3 rounded-xl border border-[#e9e8e5] bg-[#faf9f6]">
+        <p id="sideName" class="font-semibold truncate">Mon compte</p>
+        <p id="sideEmail" class="text-sm text-[#5a5f62] truncate"></p>
+      </div>
+      <nav class="flex flex-col gap-1">
+        <button type="button" data-tab="profile" class="nav-tab flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#faf9f6] border border-[#e9e8e5]">
+          <span class="material-symbols-outlined text-[#9d3e00] text-[20px]">person</span> Profil
+        </button>
+        <button type="button" data-tab="security" class="nav-tab flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#5a5f62]">
+          <span class="material-symbols-outlined text-[20px]">lock</span> Mot de passe
+        </button>
+        <button type="button" data-tab="history" class="nav-tab flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#5a5f62]">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span> Commandes
+        </button>
+      </nav>
     </div>
-  </header>
+    <div class="p-6 border-t border-[#e9e8e5] flex flex-col gap-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-[#5a5f62] hover:bg-[#faf9f6]">
+        <span class="material-symbols-outlined text-[20px]">storefront</span> Retour à la boutique
+      </a>
+      <button id="logout" type="button" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-[#ba1a1a]">
+        <span class="material-symbols-outlined text-[20px]">logout</span> Se déconnecter
+      </button>
+    </div>
+  </aside>
 
-  <main class="max-w-4xl mx-auto px-5 py-8 grid md:grid-cols-[220px_1fr] gap-6">
-    <aside class="bg-white border border-black/5 rounded-xl p-3 h-fit">
-      <div class="px-3 py-2 text-xs uppercase tracking-wider text-on-surface/40">Compte</div>
-      <button data-tab="profile" class="tab w-full text-left px-3 py-2 rounded-lg font-medium bg-primary/10 text-primary">Profil</button>
-      <button data-tab="security" class="tab w-full text-left px-3 py-2 rounded-lg text-on-surface/70 hover:bg-black/5">Mot de passe</button>
-      <button data-tab="orders" class="tab w-full text-left px-3 py-2 rounded-lg text-on-surface/70 hover:bg-black/5">Commandes</button>
-      <button data-tab="promo" class="tab w-full text-left px-3 py-2 rounded-lg text-on-surface/70 hover:bg-black/5">Code promo</button>
-    </aside>
-
-    <section>
-      <div id="panel-profile" class="panel bg-white border border-black/5 rounded-xl p-6">
-        <h1 class="text-xl font-semibold">Mon profil</h1>
-        <p class="text-sm text-on-surface/60 mt-1 mb-5">Modifiez vos informations. L’email ne peut pas être changé ici.</p>
-        <form id="profileForm" class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="text-sm font-medium">Prénom</label><input id="first_name" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" /></div>
-            <div><label class="text-sm font-medium">Nom</label><input id="last_name" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" /></div>
+  <main class="flex-1 min-w-0">
+    <header class="border-b border-[#e9e8e5] bg-white px-6 py-4">
+      <h1 id="section-title" class="text-2xl font-semibold" style="font-family:Manrope,sans-serif">Profil</h1>
+      <p id="section-subtitle" class="text-sm text-[#5a5f62]">Vos informations de compte.</p>
+    </header>
+    <div class="max-w-3xl mx-auto p-6">
+      <section id="panel-profile" class="tab-panel">
+        <form id="profileForm" class="bg-white border border-[#e9e8e5] rounded-xl p-6 flex flex-col gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1 text-sm">Prénom
+              <input id="first-name" class="border border-[#e9e8e5] rounded-lg px-3 py-2 focus:outline-none focus:border-[#9d3e00]">
+            </label>
+            <label class="flex flex-col gap-1 text-sm">Nom
+              <input id="last-name" class="border border-[#e9e8e5] rounded-lg px-3 py-2 focus:outline-none focus:border-[#9d3e00]">
+            </label>
+            <label class="flex flex-col gap-1 text-sm md:col-span-2">Email
+              <input id="email" type="email" disabled class="border border-[#e9e8e5] rounded-lg px-3 py-2 bg-[#faf9f6] text-[#5a5f62]">
+            </label>
+            <label class="flex flex-col gap-1 text-sm md:col-span-2">Téléphone
+              <input id="phone" type="tel" class="border border-[#e9e8e5] rounded-lg px-3 py-2 focus:outline-none focus:border-[#9d3e00]">
+            </label>
           </div>
-          <div><label class="text-sm font-medium">Email</label><input id="email" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5 bg-surface" disabled /></div>
-          <div><label class="text-sm font-medium">Téléphone</label><input id="phone" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" /></div>
-          <p id="profileMsg" class="text-sm hidden"></p>
-          <button class="bg-primary text-on-primary rounded-lg px-5 py-2.5 font-semibold">Enregistrer</button>
+          <p id="profileMsg" class="text-sm text-[#35664a] hidden"></p>
+          <div class="flex justify-end">
+            <button class="px-5 py-2 rounded-lg bg-[#9d3e00] text-white font-semibold" type="submit">Enregistrer</button>
+          </div>
         </form>
-      </div>
+      </section>
 
-      <div id="panel-security" class="panel hidden bg-white border border-black/5 rounded-xl p-6">
-        <h1 class="text-xl font-semibold">Mot de passe</h1>
-        <p class="text-sm text-on-surface/60 mt-1 mb-5">Choisissez un mot de passe d’au moins 8 caractères.</p>
-        <form id="passwordForm" class="space-y-4 max-w-md">
-          <div><label class="text-sm font-medium">Mot de passe actuel</label><input name="current" type="password" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" required /></div>
-          <div><label class="text-sm font-medium">Nouveau mot de passe</label><input name="next" type="password" minlength="8" class="mt-1 w-full border border-outline/40 rounded-lg px-3 py-2.5" required /></div>
+      <section id="panel-security" class="tab-panel hidden">
+        <form id="passwordForm" class="bg-white border border-[#e9e8e5] rounded-xl p-6 flex flex-col gap-4">
+          <label class="flex flex-col gap-1 text-sm">Mot de passe actuel
+            <input id="current-password" type="password" class="border border-[#e9e8e5] rounded-lg px-3 py-2 focus:outline-none focus:border-[#9d3e00]">
+          </label>
+          <label class="flex flex-col gap-1 text-sm">Nouveau mot de passe
+            <input id="new-password" type="password" class="border border-[#e9e8e5] rounded-lg px-3 py-2 focus:outline-none focus:border-[#9d3e00]">
+          </label>
           <p id="passwordMsg" class="text-sm hidden"></p>
-          <button class="bg-primary text-on-primary rounded-lg px-5 py-2.5 font-semibold">Mettre à jour</button>
+          <div class="flex justify-end">
+            <button class="px-5 py-2 rounded-lg bg-[#9d3e00] text-white font-semibold" type="submit">Mettre à jour</button>
+          </div>
         </form>
-      </div>
+      </section>
 
-      <div id="panel-orders" class="panel hidden bg-white border border-black/5 rounded-xl p-6">
-        <h1 class="text-xl font-semibold">Mes commandes</h1>
-        <p class="text-sm text-on-surface/60 mt-2">Aucune commande pour le moment. Vos achats apparaîtront ici.</p>
-      </div>
-
-      <div id="panel-promo" class="panel hidden bg-white border border-black/5 rounded-xl p-6">
-        <h1 class="text-xl font-semibold">Code promo</h1>
-        <p class="text-sm text-on-surface/60 mt-2">Votre code de bienvenue sera disponible ici après vérification de l’email.</p>
-      </div>
-    </section>
+      <section id="panel-history" class="tab-panel hidden">
+        <div class="bg-white border border-[#e9e8e5] rounded-xl overflow-hidden">
+          <div class="p-4 border-b border-[#e9e8e5]">
+            <h2 class="font-semibold" style="font-family:Manrope,sans-serif">Vos commandes</h2>
+          </div>
+          <div id="orders" class="p-4 text-sm text-[#5a5f62]">Chargement…</div>
+        </div>
+      </section>
+    </div>
   </main>
-
-  <script src="auth.js"></script>
-  <script>
-    const c = getCustomer();
-    if (!c) location.href = 'connexion.html';
-
-    document.getElementById('first_name').value = c.first_name || '';
-    document.getElementById('last_name').value = c.last_name || '';
-    document.getElementById('email').value = c.email || '';
-    document.getElementById('phone').value = c.phone || '';
-    if (c.promo_code) {
-      const box = document.getElementById('promoBox');
-      if (box) box.innerHTML = 'Votre code : <strong>' + c.promo_code + '</strong> · −10 % au paiement';
-    }
-
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab').forEach(b => b.className = 'tab w-full text-left px-3 py-2 rounded-lg text-on-surface/70 hover:bg-black/5');
-        btn.className = 'tab w-full text-left px-3 py-2 rounded-lg font-medium bg-primary/10 text-primary';
-        document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById('panel-' + btn.dataset.tab).classList.remove('hidden');
-      };
+</div>
+<script src="auth.js"></script>
+<script src="scripts/api.js"></script>
+<script>
+const meta = {
+  profile: ['Profil', 'Vos informations de compte.'],
+  security: ['Mot de passe', 'Changez le mot de passe de votre compte.'],
+  history: ['Commandes', 'La liste des commandes que vous avez passées.']
+};
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.nav-tab').forEach(t => {
+      t.className = 'nav-tab flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#5a5f62]';
     });
+    tab.className = 'nav-tab flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold bg-[#faf9f6] border border-[#e9e8e5]';
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('panel-' + target).classList.remove('hidden');
+    document.getElementById('section-title').textContent = meta[target][0];
+    document.getElementById('section-subtitle').textContent = meta[target][1];
+  });
+});
 
-    document.getElementById('profileForm').onsubmit = async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById('profileMsg');
-      try {
-        const data = await authRequest('/storefront/auth/profile', {
-          public_id: c.public_id,
-          first_name: document.getElementById('first_name').value,
-          last_name: document.getElementById('last_name').value,
-          phone: document.getElementById('phone').value,
-        });
-        // authRequest is POST only — call put
-      } catch (ex) {}
-    };
+const c = getCustomer();
+if (!c) location.href = 'connexion.html';
+document.getElementById('sideName').textContent = ((c.first_name || '') + ' ' + (c.last_name || '')).trim() || 'Mon compte';
+document.getElementById('sideEmail').textContent = c.email || '';
+document.getElementById('first-name').value = c.first_name || '';
+document.getElementById('last-name').value = c.last_name || '';
+document.getElementById('email').value = c.email || '';
+document.getElementById('phone').value = c.phone || '';
 
-    async function put(path, body) {
-      const base = window.API_BASE || 'https://marketplace-app-production-6dae1174.up.railway.app/api';
-      const res = await fetch(base + path, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Store-Code': 'agri' },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || 'Erreur');
-      return data;
-    }
+document.getElementById('logout').onclick = () => { clearCustomer(); location.href = 'index.html'; };
 
-    document.getElementById('profileForm').onsubmit = async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById('profileMsg');
-      msg.classList.remove('hidden');
-      try {
-        const data = await put('/storefront/auth/profile', {
-          public_id: c.public_id,
-          first_name: document.getElementById('first_name').value,
-          last_name: document.getElementById('last_name').value,
-          phone: document.getElementById('phone').value,
-        });
-        setCustomer({ ...c, ...data.customer });
-        msg.textContent = 'Profil enregistré.';
-        msg.className = 'text-sm text-green-700';
-      } catch (ex) {
-        msg.textContent = ex.message;
-        msg.className = 'text-sm text-red-700';
-      }
-    };
+document.getElementById('profileForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('profileMsg');
+  try {
+    const data = await StorefrontAPI.api('/storefront/auth/profile', {
+      method: 'PUT',
+      body: { public_id: c.public_id, first_name: document.getElementById('first-name').value, last_name: document.getElementById('last-name').value, phone: document.getElementById('phone').value }
+    });
+    setCustomer({ ...c, ...data.customer });
+    msg.textContent = 'Profil enregistré.';
+    msg.classList.remove('hidden');
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = 'text-sm text-[#ba1a1a]';
+    msg.classList.remove('hidden');
+  }
+};
 
-    document.getElementById('passwordForm').onsubmit = async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById('passwordMsg');
-      msg.classList.remove('hidden');
-      const fd = new FormData(e.target);
-      try {
-        await put('/storefront/auth/password', {
-          public_id: c.public_id,
-          current_password: fd.get('current'),
-          password: fd.get('next'),
-        });
-        e.target.reset();
-        msg.textContent = 'Mot de passe mis à jour.';
-        msg.className = 'text-sm text-green-700';
-      } catch (ex) {
-        msg.textContent = ex.message;
-        msg.className = 'text-sm text-red-700';
-      }
-    };
+document.getElementById('passwordForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('passwordMsg');
+  try {
+    await StorefrontAPI.api('/storefront/auth/password', {
+      method: 'PUT',
+      body: { public_id: c.public_id, current_password: document.getElementById('current-password').value, password: document.getElementById('new-password').value }
+    });
+    msg.textContent = 'Mot de passe mis à jour.';
+    msg.className = 'text-sm text-[#35664a]';
+    msg.classList.remove('hidden');
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = 'text-sm text-[#ba1a1a]';
+    msg.classList.remove('hidden');
+  }
+};
 
-    document.getElementById('logout').onclick = () => { clearCustomer(); location.href = 'connexion.html'; };
-  </script>
+(async () => {
+  const box = document.getElementById('orders');
+  try {
+    const data = await StorefrontAPI.api('/storefront/auth/orders?public_id=' + encodeURIComponent(c.public_id));
+    const list = data.orders || data.data || [];
+    if (!list.length) { box.textContent = 'Aucune commande pour le moment.'; return; }
+    box.innerHTML = list.map(o => `
+      <div class="flex items-center justify-between py-3 border-b border-[#e9e8e5] last:border-0">
+        <div>
+          <p class="font-semibold text-[#1a1c1a]">${o.order_number || o.public_id}</p>
+          <p class="text-[#5a5f62]">${(o.created_at || '').slice(0, 10)} · ${o.status || ''}</p>
+        </div>
+        <span class="font-semibold">${Number(o.grand_total || 0).toLocaleString('fr-FR', {style:'currency', currency:'EUR'})}</span>
+      </div>`).join('');
+  } catch (e) {
+    box.textContent = 'Aucune commande pour le moment.';
+  }
+})();
+</script>
 </body>
 </html>
