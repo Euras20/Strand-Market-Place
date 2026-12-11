@@ -173,6 +173,14 @@
         <a class="px-3 py-1.5 text-white hover:text-white rounded-lg whitespace-nowrap font-label-md text-[12px]" href="#">Plus</a>
       </div>
     </div>
+
+    <div class="promo-carousel relative h-[64px] overflow-hidden">
+      <a class="promo-slide absolute inset-0" href="category.html?promo=1"><img src="banners/banner-5.jpeg" alt="Jusqu'à −20 %" class="w-full h-full object-cover"></a>
+      <a class="promo-slide absolute inset-0 opacity-0" href="category.html"><img src="banners/banner-2.jpeg" alt="Livraison France et Europe" class="w-full h-full object-cover"></a>
+      <a class="promo-slide absolute inset-0 opacity-0" href="category.html?sort=newest"><img src="banners/banner-4.jpeg" alt="Nouveautés" class="w-full h-full object-cover"></a>
+      <a class="promo-slide absolute inset-0 opacity-0" href="politique-paiement.html"><img src="banners/banner-3.jpeg" alt="Paiement par virement" class="w-full h-full object-cover"></a>
+      <a class="promo-slide absolute inset-0 opacity-0" href="inscription.html"><img src="banners/banner-1.jpeg" alt="Noël" class="w-full h-full object-cover"></a>
+    </div>
   </header>
 
   <!-- ===================== DESKTOP HEADER ===================== -->
@@ -194,13 +202,6 @@
       </a>
       <div class="relative flex-1 search-container min-w-0">
         <div class="flex items-center w-full bg-white rounded-xl overflow-hidden">
-          <select id="searchScope" class="h-11 px-3 bg-neutral-100 text-on-surface text-sm border-r border-neutral-200 focus:outline-none">
-            <option>Toutes</option>
-            <option>Agricole</option>
-            <option>Énergie</option>
-            <option>BTP</option>
-            <option>Atelier</option>
-          </select>
           <input class="flex-1 bg-transparent px-4 py-2.5 text-on-surface placeholder:text-secondary focus:outline-none" placeholder="Rechercher un matériel, une marque, une référence..." type="search" id="site-search" />
           <button aria-label="Lancer la recherche" class="m-1 px-4 py-2 bg-primary text-on-primary rounded-lg" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button>
         </div>
@@ -247,12 +248,38 @@
 
       </div>
     </div>
+    <div id="promoCarousel" class=" relative h-[100px] overflow-hidden">
+      <a class="promo-slide absolute inset-0" href="category.html?promo=1"><img src="banners/banner-5.jpeg" alt="Jusqu'à −20 %" class="w-full h-full object-cover"></a>
+      <a class="promo-slide absolute inset-0 opacity-0" href="category.html"><img src="banners/banner-2.jpeg" alt="Livraison France et Europe" class="w-full h-full object-cover"></a>
+      <a class="promo-slide absolute inset-0 opacity-0" href="category.html?sort=newest"><img src="banners/banner-4.jpeg" alt="Nouveautés" class="w-full h-full object-cover"></a>
+      <a class="promo-slide absolute inset-0 opacity-0" href="politique-paiement.html"><img src="banners/banner-3.jpeg" alt="Paiement par virement" class="w-full h-full object-cover"></a>
+      <a class="promo-slide absolute inset-0 opacity-0" href="inscription.html"><img src="banners/banner-1.jpeg" alt="Noël" class="w-full h-full object-cover"></a>
+    </div>
+        <div class="text-right"><p class="text-xs uppercase tracking-wider">Expire dans</p><p class="offer-timer text-3xl font-black font-mono leading-none">24:00:00</p><p class="text-sm font-semibold mt-1">−10 % si vous vous inscrivez</p></div>
+      </a>
+      <a class="promo-slide absolute inset-0 flex items-center justify-between px-10 text-white opacity-0" style="background:#2e7d32" href="category.html">
+        <div><p class="text-sm uppercase tracking-widest">Livraison</p><p class="text-4xl font-black leading-none">France & Europe</p></div>
+        <p class="text-lg font-semibold max-w-xs text-right">Matériel professionnel, prêt à partir</p>
+      </a>
+      <a class="promo-slide absolute inset-0 flex items-center justify-between px-10 text-[#1a1c1a] opacity-0" style="background:#f9a825" href="category.html?sort=newest">
+        <div><p class="text-sm uppercase tracking-widest">Cette semaine</p><p class="text-4xl font-black leading-none">Nouveautés</p></div>
+        <p class="text-lg font-semibold max-w-xs text-right">Le stock vient d'être renouvelé</p>
+      </a>
+      <a class="promo-slide absolute inset-0 flex items-center justify-between px-10 text-white opacity-0" style="background:#1565c0" href="politique-paiement.html">
+        <div><p class="text-sm uppercase tracking-widest">Paiement</p><p class="text-4xl font-black leading-none">Virement</p></div>
+        <p class="text-lg font-semibold max-w-xs text-right">Commandez, réglez par virement bancaire</p>
+      </a>
+      <a class="promo-slide absolute inset-0 flex items-center justify-between px-10 text-white opacity-0" style="background:#b71c1c" href="inscription.html">
+        <div><p class="text-sm uppercase tracking-widest">Noël approche</p><p class="text-4xl font-black leading-none">Soyez prêts</p></div>
+        <p class="text-lg font-semibold max-w-xs text-right">Inscrivez-vous pour les offres de fin d'année</p>
+      </a>
+    </div>
   </header>
 
   
   <main class="w-full bg-background min-h-screen">
     <!-- MOBILE MAIN -->
-    <div class="md:hidden pt-[98px]">
+    <div class="md:hidden pt-[162px]">
       <div class="flex flex-col w-full">
         <!-- HERO (stacked) -->
         <section class="w-full px-3 pt-3 pb-2 space-y-3">
@@ -353,7 +380,7 @@
     </div>
 
     <!-- DESKTOP MAIN -->
-    <div class="hidden md:block pt-[148px]">
+    <div class="hidden md:block pt-[248px]">
       <div class="flex flex-col w-full">
 
       <!-- HERO -->
@@ -1734,20 +1761,35 @@
 })();
 </script>
 <script>
-document.addEventListener('DOMContentLoaded', async () => {
-  const sel = document.getElementById('searchScope');
-  if (!sel || !window.StorefrontAPI) return;
-  try {
-    const json = await StorefrontAPI.api('/storefront/categories');
-    const list = json.data || json.categories || json || [];
-    (Array.isArray(list) ? list : []).forEach(c => {
-      const o = document.createElement('option');
-      o.value = c.slug || c.id;
-      o.textContent = c.name;
-      sel.appendChild(o);
+(function () {
+  document.querySelectorAll('#promoCarousel, .promo-carousel').forEach(box => {
+    const slides = [...box.querySelectorAll('.promo-slide')];
+    if (slides.length < 2) return;
+    const track = document.createElement('div');
+    track.style.cssText = 'display:flex;height:100%;width:' + (slides.length * 100) + '%;transition:transform .6s ease;';
+    slides.forEach(s => {
+      s.classList.remove('absolute', 'inset-0', 'opacity-0');
+      s.style.position = 'relative';
+      s.style.width = (100 / slides.length) + '%';
+      s.style.flex = '0 0 ' + (100 / slides.length) + '%';
+      track.appendChild(s);
     });
-  } catch (e) {}
-});
+    box.appendChild(track);
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % slides.length;
+      track.style.transform = 'translateX(-' + (i * (100 / slides.length)) + '%)';
+    }, 5000);
+  });
+  let left = 24 * 60 * 60;
+  setInterval(() => {
+    left = Math.max(0, left - 1);
+    const h = String(Math.floor(left / 3600)).padStart(2, '0');
+    const m = String(Math.floor((left % 3600) / 60)).padStart(2, '0');
+    const s = String(left % 60).padStart(2, '0');
+    document.querySelectorAll('.offer-timer').forEach(el => el.textContent = h + ':' + m + ':' + s);
+  }, 1000);
+})();
 </script>
 <script src="scripts/index-legacy.js"></script>
   <script src="auth.js"></script>
