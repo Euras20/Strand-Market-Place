@@ -29,7 +29,7 @@ function paintAccount() {
   links.forEach(a => {
     a.href = c ? 'compte.html' : 'connexion.html';
     a.setAttribute('aria-label', c ? 'Mon compte' : 'Connexion');
-    if (c && c.first_name && !a.dataset.named) {
+    if (c && c.first_name && !a.dataset.named && !a.querySelector('#navName')) {
       const label = document.createElement('span');
       label.className = 'hidden lg:inline text-xs font-semibold ml-1';
       label.textContent = c.first_name;
