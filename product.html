@@ -286,13 +286,6 @@
       </a>
       <div class="relative flex-1 search-container min-w-0">
         <div class="flex items-center w-full bg-white rounded-xl overflow-hidden">
-          <select id="searchScope" class="h-11 px-3 bg-neutral-100 text-on-surface text-sm border-r border-neutral-200 focus:outline-none">
-            <option>Toutes</option>
-            <option>Agricole</option>
-            <option>Énergie</option>
-            <option>BTP</option>
-            <option>Atelier</option>
-          </select>
           <input class="flex-1 bg-transparent px-4 py-2.5 text-on-surface placeholder:text-secondary focus:outline-none" placeholder="Rechercher un matériel, une marque, une référence..." type="search" id="site-search" />
           <button aria-label="Lancer la recherche" class="m-1 px-4 py-2 bg-primary text-on-primary rounded-lg" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button>
         </div>
@@ -534,10 +527,10 @@
         <h2 class="font-headline-md text-[18px] text-on-surface tracking-tight font-bold" id="product-title-mobile">Chargement…</h2>
         <div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
           <div class="flex items-baseline justify-between flex-wrap gap-2">
-            <span class="font-headline-xl-mobile text-[24px] text-on-surface font-bold" id="price-ht-mobile">— € HT</span>
+            <span class="font-headline-xl-mobile text-[24px] text-on-surface font-bold" id="price-ht-mobile">— € TTC</span>
             <span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-[10px] font-bold" id="price-discount-mobile"></span>
           </div>
-          <span class="font-body-sm text-[12px] text-secondary" id="price-ttc-mobile">Soit — € TTC</span>
+          <span class="font-body-sm text-[12px] text-secondary" id="price-ttc-mobile">Prix TTC</span>
         </div>
         <div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-1.5" id="stock-status-mobile">
           <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-lg text-[13px] text-tertiary font-semibold">Vérification du stock…</span></div>
@@ -552,7 +545,7 @@
       <div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-2px_12px_rgba(0,0,0,0.08)] px-3 py-2.5 flex items-center justify-between gap-3 pb-safe md:hidden">
         <div class="flex flex-col min-w-0">
           <span class="font-headline-sm text-[16px] text-on-surface font-bold truncate" id="sticky-price-ht-mobile">— €</span>
-          <span class="font-body-sm text-[11px] text-secondary truncate" id="sticky-price-ttc-mobile">TTC : — €</span>
+          <span class="font-body-sm text-[11px] text-secondary truncate" id="sticky-price-ttc-mobile">TTC</span>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
           <button aria-label="Ajouter au panier" class="min-w-[44px] min-h-[44px] rounded-lg bg-surface-container text-on-surface flex items-center justify-center" onclick="document.getElementById('add-to-cart-desktop')?.click()"><span class="material-symbols-outlined text-[20px]">shopping_cart</span></button>
@@ -820,11 +813,11 @@
                                                 class="font-headline-xl text-headline-xl font-bold text-on-surface tracking-tight"
                                                 id="price-ht">— €</span>
                                             <span
-                                                class="font-title-md text-title-md font-semibold text-secondary uppercase">HT</span>
+                                                class="font-title-md text-title-md font-semibold text-secondary uppercase">TTC</span>
                                         </div>
                                         <div class="flex items-center gap-2">
                                             <span class="font-numeric-data text-body-md text-secondary line-through"
-                                                id="crossed-price">3 990,00 € HT</span>
+                                                id="crossed-price"></span>
                                             <span
                                                 class="font-label-caps text-label-caps text-on-primary bg-primary px-2 py-0.5 rounded font-bold uppercase tracking-wider">
                                                 -340 € PRO
@@ -833,8 +826,7 @@
                                     </div>
                                     <div
                                         class="flex items-center justify-between text-body-sm font-body-sm text-secondary">
-                                        <span>Soit <strong class="font-numeric-data text-on-surface" id="price-ttc">4
-                                                380,00 € TTC</strong> (TVA récupérable 20%)</span>
+                                        <span id="price-ttc" class="text-secondary">Prix TTC, TVA incluse</span>
                                         <span
                                             class="font-label-md text-label-md text-tertiary font-semibold flex items-center gap-1">
                                             <span class="material-symbols-outlined text-[16px]">check_circle</span>
@@ -1527,7 +1519,7 @@
                 class="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md p-3 px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
                 <div class="flex flex-col">
                     <span class="font-label-caps text-[10px] text-secondary uppercase leading-none">Prix unitaire
-                        HT</span>
+                        TTC</span>
                     <span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight"
                         id="mobile-sticky-price">— €</span>
                     <span class="font-body-sm text-[11px] text-tertiary font-semibold">En stock (8 dispo)</span>
@@ -1612,7 +1604,7 @@
       </div>
       <div class="p-space-md border-t border-surface-container-highest/60">
         <div class="flex justify-between mb-3 font-title-md">
-          <span>Total HT</span>
+          <span>Total TTC</span>
           <span id="cart-total" class="font-bold text-primary">0,00 €</span>
         </div>
         <a onclick="goToCheckout()" class="block w-full py-3 bg-primary text-on-primary text-center font-label-lg rounded-lg hover:bg-primary-container transition-colors cursor-pointer">Finaliser la commande</a>
