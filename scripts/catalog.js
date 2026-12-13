@@ -192,9 +192,9 @@ function renderProductCard(product) {
           <span class="font-headline-sm text-headline-sm text-on-surface font-bold">${StorefrontAPI.formatPrice(StorefrontAPI.ttc(price))} TTC</span>
           ${compare ? `<span class="text-on-surface-variant line-through text-body-sm">${StorefrontAPI.formatPrice(StorefrontAPI.ttc(compare))} TTC</span>` : ''}
         </div>
-        <div class="flex gap-2">
-          <button class="flex-1 bg-primary text-on-primary rounded-lg py-2.5 font-semibold hover:bg-primary-container transition-colors" onclick="event.stopPropagation(); window.quickBuy && window.quickBuy('${variant.id || ''}', '${slug}')" type="button">Acheter</button>
-          <button class="w-11 h-11 flex items-center justify-center border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors" onclick="event.stopPropagation(); window.quickAddToCart && window.quickAddToCart('${variant.id || ''}')" type="button">
+        <div style="display:flex;gap:8px">
+          <button style="flex:1;background:#9d3e00;color:#fff;border:0;border-radius:8px;padding:10px;font-weight:700;cursor:pointer" onclick="event.stopPropagation(); window.quickBuy && window.quickBuy('${variant.id || ''}', '${slug}')" type="button">Acheter</button>
+          <button style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #e0c0b2;border-radius:8px;background:#fff;cursor:pointer" onclick="event.stopPropagation(); window.quickAddToCart && window.quickAddToCart('${variant.id || ''}')" type="button">
             <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
           </button>
         </div>
