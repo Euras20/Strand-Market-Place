@@ -34,14 +34,15 @@ async function loadCategories(containerId = 'category-grid', options = {}) {
     if (!categories.length) return;
     const limit = options.limit;
     if (limit && limit > 0) categories = categories.slice(0, limit);
-    grid.innerHTML = categories.map(cat => renderCategoryCard(cat, options)).join('');
+    grid.innerHTML = categories.map((cat, i) => renderCategoryCard(cat, options, i)).join('');
   } catch (err) {
     console.warn('Categories load failed:', err);
   }
 }
 
-function renderCategoryCard(cat, options = {}) {
-  const img = StorefrontAPI.mediaUrl(cat.image) || cat.image_url || StorefrontAPI.PLACEHOLDER;
+function renderCategoryCard(cat, options = {}, index = 0) {
+  const local = `category-${index + 1}.jpg`;
+  const img = local;
   const name = cat.name || 'Collection';
   const slug = cat.slug || '';
   const page = options.page || 'category.html';
@@ -52,7 +53,7 @@ function renderCategoryCard(cat, options = {}) {
     <a class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all"
        href="${page}?category=${encodeURIComponent(slug)}">
       <div class="relative aspect-[16/10] overflow-hidden bg-surface-container-low">
-        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${img}" alt="${name}" />
+        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${img}" alt="${name}" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.src.replace('.jpg','.png')}" />
         ${count != null ? `<div class="absolute top-2 right-2 bg-white/90 text-xs font-semibold px-2 py-0.5 rounded">${count} réf.</div>` : ''}
       </div>
       <div class="p-space-md flex flex-col flex-1">
