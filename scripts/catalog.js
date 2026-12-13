@@ -151,57 +151,51 @@ async function loadProducts(options = {}) {
 function renderProductCard(product) {
   const img = StorefrontAPI.mediaUrl(product.media?.[0]) || product.image || StorefrontAPI.PLACEHOLDER;
   const variant = product.variants?.[0] || {};
-  const price = variant.price ?? product.price ?? 0;
+  const price = Number(variant.price ?? product.price ?? 0);
   const compare = variant.compare_at_price ?? product.compare_at_price ?? null;
   const name = product.name || 'Produit';
   const slug = product.slug || product.id;
   const brand = product.brand?.name || product.brand_name || '';
-  const discount = (compare && compare > price) ? Math.round((1 - price / compare) * 100) : null;
+  const discount = (compare && Number(compare) > price) ? Math.round((1 - price / Number(compare)) * 100) : null;
   const inStock = variant.inventory ? (variant.inventory.on_hand - variant.inventory.reserved) > 0 : true;
-  const stockLabel = inStock ? 'En stock' : 'Sur commande';
   const href = `product.html?slug=${encodeURIComponent(slug)}`;
+  const chars = (product.attribute_values || product.attributeValues || [])
+    .map(av => av.value_text ?? av.value_integer ?? av.value_decimal ?? '')
+    .filter(Boolean).slice(0, 3);
+  const chips = chars.map(c => `<span style="padding:2px 8px;background:#f4f3f1;color:#5a5f62;font-size:11px;border-radius:6px">${c}</span>`).join('');
 
   return `
-    <div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col p-space-md justify-between group" onclick="window.location.href='${href}'" style="cursor:pointer">
+    <div onclick="window.location.href='${href}'" style="cursor:pointer;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);padding:16px;display:flex;flex-direction:column;justify-content:space-between;height:100%">
       <div>
-        <div class="relative w-full aspect-[4/3] bg-surface-container-low rounded-lg overflow-hidden">
-          <img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" src="${img}" alt="${name}" />
-          ${discount ? `<div class="absolute top-2 left-2"><span class="px-2 py-0.5 bg-primary text-on-primary font-label-caps text-label-caps rounded font-bold">-${discount}%</span></div>` : ''}
-          <button aria-label="Favoris" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-lowest/90 hover:bg-surface-container-lowest text-secondary flex items-center justify-center shadow-sm" onclick="event.stopPropagation();" type="button">
-            <span class="material-symbols-outlined text-[18px]">favorite</span>
-          </button>
+        <div style="position:relative;width:100%;aspect-ratio:4/3;background:#f6f5f3;border-radius:10px;overflow:hidden">
+          <img src="${img}" alt="${name}" style="width:100%;height:100%;object-fit:contain" />
+          
+          <button aria-label="Favoris" type="button" onclick="event.stopPropagation()" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#fff;cursor:pointer">♡</button>
         </div>
-        <div class="mt-space-sm">
-          <div class="flex items-center justify-between text-secondary font-label-caps text-label-caps uppercase">
+        <div style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#8a817c">
             <span>${brand}</span>
-            <span class="text-tertiary flex items-center gap-0.5"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> ${stockLabel}</span>
+            <span style="color:#2e7d32">${inStock ? '● En stock' : 'Sur commande'}</span>
           </div>
-          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 leading-snug">${name}</h3>
-          ${(() => {
-            const chars = (product.attribute_values || product.attributeValues || [])
-              .map(av => av.value_text ?? av.value_integer ?? av.value_decimal ?? '')
-              .filter(Boolean)
-              .slice(0, 3);
-            if (!chars.length) return '';
-            return `<div class="flex flex-wrap gap-1.5 mt-2">${chars.map(c => `<span class="px-2 py-0.5 bg-surface-container text-on-surface-variant text-[11px] rounded">${c}</span>`).join('')}</div>`;
-          })()}
+          <h3 style="margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.35;color:#1a1c1a">${name}</h3>
+          ${chips ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${chips}</div>` : ''}
         </div>
       </div>
-      <div class="mt-space-md">
-        <div class="flex items-baseline gap-2 mb-space-sm">
-          <span class="font-headline-sm text-headline-sm text-on-surface font-bold">${StorefrontAPI.formatPrice(StorefrontAPI.ttc(price))} TTC</span>
-          ${compare ? `<span class="text-on-surface-variant line-through text-body-sm">${StorefrontAPI.formatPrice(StorefrontAPI.ttc(compare))} TTC</span>` : ''}
+      <div style="margin-top:14px">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px">
+          <span style="font-size:18px;font-weight:800;color:#1a1c1a">${StorefrontAPI.formatPrice(price)} TTC</span>
+          ${compare ? `<span style="font-size:13px;color:#8a817c;text-decoration:line-through">${StorefrontAPI.formatPrice(compare)} TTC</span>` : ''}
         </div>
         <div style="display:flex;gap:8px">
-          <button style="flex:1;background:#9d3e00;color:#fff;border:0;border-radius:8px;padding:10px;font-weight:700;cursor:pointer" onclick="event.stopPropagation(); window.quickBuy && window.quickBuy('${variant.id || ''}', '${slug}')" type="button">Acheter</button>
-          <button style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #e0c0b2;border-radius:8px;background:#fff;cursor:pointer" onclick="event.stopPropagation(); window.quickAddToCart && window.quickAddToCart('${variant.id || ''}')" type="button">
-            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          <button type="button" style="flex:1;background:#9d3e00;color:#fff;border:0;border-radius:8px;padding:10px;font-weight:700;cursor:pointer" onclick="event.stopPropagation(); window.quickBuy && window.quickBuy('${variant.id || ''}', '${slug}')">Acheter</button>
+          <button type="button" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #e7e5e4;border-radius:8px;background:#fff;cursor:pointer" onclick="event.stopPropagation(); window.quickAddToCart && window.quickAddToCart('${variant.id || ''}')">
+            <span class="material-symbols-outlined" style="font-size:20px">shopping_bag</span>
           </button>
         </div>
       </div>
-    </div>
-  `;
+    </div>`;
 }
+
 
 document.addEventListener('DOMContentLoaded', () => {
   loadLayout();
