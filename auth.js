@@ -60,12 +60,22 @@ function showSignupPopup() {
   wrap.id = 'accountPopup';
   wrap.style.cssText = 'position:fixed;inset:0;background:rgba(26,28,26,.45);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;';
   wrap.innerHTML = `
-    <div id="popupCard" style="background:#fff;max-width:440px;width:100%;border-radius:20px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.2);transform:translateY(-40px);opacity:0;transition:transform .45s ease,opacity .45s ease;">
-      <div style="display:inline-block;background:#fff3ec;color:#9d3e00;font-weight:800;font-size:28px;border-radius:12px;padding:6px 14px;">−10 %</div>
-      <h2 style="font-size:26px;font-weight:800;margin:14px 0 6px;color:#1a1c1a;">Votre code vous attend</h2>
-      <p style="font-size:15px;color:#594238;line-height:1.5;margin:0 0 18px;">Créez votre compte JS Europe. Le code −10 % arrive par email, à utiliser au paiement.</p>
-      <a href="inscription.html" style="display:block;text-align:center;background:#9d3e00;color:#fff;border-radius:12px;padding:14px;font-weight:700;text-decoration:none;font-size:16px;">Créer mon compte</a>
-      <button id="closePopup" type="button" style="margin-top:10px;width:100%;background:transparent;border:0;color:#5a5f62;font-size:14px;cursor:pointer;">Plus tard</button>
+    <div id="popupCard" style="background:#fff;max-width:440px;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.2);transform:translateY(-40px);opacity:0;transition:transform .45s ease,opacity .45s ease;">
+      <div style="background:#3d2b22;color:#fff;text-align:center;padding:32px 24px 28px;position:relative;">
+        <button id="closePopup" type="button" style="position:absolute;top:12px;right:12px;background:transparent;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1;">×</button>
+        <div style="font-size:28px;margin-bottom:8px;">🎁</div>
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffb694;font-weight:600;">Votre avantage bienvenue</div>
+        <div style="font-size:36px;font-weight:800;margin:8px 0 4px;letter-spacing:-0.02em;">–10 % OFFERTS</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.85);">Équipez-vous mieux, dépensez moins.</div>
+      </div>
+      <div style="padding:28px 24px;text-align:center;">
+        <h2 style="font-size:20px;font-weight:700;margin:0 0 12px;color:#1a1c1a;">Vos projets méritent le meilleur.</h2>
+        <p style="font-size:14px;color:#5a5f62;line-height:1.5;margin:0 0 8px;">Que vous soyez particulier, artisan, agriculteur ou entreprise, bénéficiez de notre offre de bienvenue en créant votre compte JS Europe.</p>
+        <p style="font-size:14px;color:#5a5f62;margin:0 0 20px;">Votre code de réduction vous sera envoyé directement par e-mail.</p>
+        <a href="inscription.html" style="display:block;text-align:center;background:#9d3e00;color:#fff;border-radius:10px;padding:14px;font-weight:700;text-decoration:none;font-size:15px;">Obtenir mon code de réduction</a>
+        <button type="button" onclick="document.getElementById('closePopup').click()" style="margin-top:12px;width:100%;background:transparent;border:0;color:#8a817c;font-size:13px;cursor:pointer;">Non merci, je poursuis ma visite</button>
+        <div style="margin-top:8px;font-size:12px;color:#b0a9a4;">Gratuit · Sans engagement</div>
+      </div>
     </div>`;
   document.body.appendChild(wrap);
   requestAnimationFrame(() => { const c = document.getElementById('popupCard'); if (c) { c.style.transform = 'translateY(0)'; c.style.opacity = '1'; } });
