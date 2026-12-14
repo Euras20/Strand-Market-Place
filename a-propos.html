@@ -1,52 +1,562 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>À propos · JS EUROPE</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos de JS Europe — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .reveal-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .reveal-card.is-active {
+      transform: translateY(-2px);
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#9d3e00',
+            'primary-hover': '#c55000',
+            'on-primary': '#ffffff',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
+
+<style>
+  /* Notre mission dark section - white text */
+  section.bg-\[\#3d2b22\] h2,
+  section.bg-\[\#3d2b22\] > div > p,
+  section.bg-\[\#3d2b22\] .lg\:col-span-8 p {
+    color: #ffffff !important;
+  }
+  /* White cards inside stay dark text */
+  section.bg-\[\#3d2b22\] .bg-surface,
+  section.bg-\[\#3d2b22\] .bg-surface p,
+  section.bg-\[\#3d2b22\] .bg-surface span {
+    color: #0f172a !important;
+  }
+</style>
+
 </head>
-<body class="bg-stone-50 text-stone-900">
-  <header class="bg-white border-b">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="font-black text-xl tracking-tighter">JS EUROPE</a>
-      <a href="index.html" class="text-sm text-stone-600 hover:text-stone-900">← Retour à l'accueil</a>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="#" class="inline-flex items-center gap-3">
+          
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center gap-lg">
+          <a href="#" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="#contact-section" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-body text-body-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[18px]">support_agent</span>
+          <span>Nous contacter</span>
+        </a>
+      </div>
     </div>
   </header>
-  <main class="max-w-3xl mx-auto px-4 py-12">
-    <h1 class="text-3xl font-bold mb-2">À propos de JS EUROPE</h1>
-    <p class="text-stone-600 mb-8">Négoce de matériel professionnel depuis 2014</p>
 
-    <div class="space-y-6 text-stone-800 leading-relaxed">
-      <p>JS EUROPE est une société à responsabilité limitée à associé unique (SARLU) spécialisée dans le négoce de matériel industriel, de bâtiment et d’équipements professionnels destinés aux entreprises, artisans, collectivités et exploitants.</p>
+  <!-- Hero Section with Image -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+      <div class="lg:col-span-6 flex flex-col gap-md">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">jseurope.shop · Présentation</p>
+        <h1 class="font-headline text-display-lg text-text-primary text-balance">À propos de JS Europe</h1>
+        <p class="font-body text-title-lg font-normal text-text-secondary text-pretty">
+          Des équipements pour vos projets, que vous soyez particulier ou professionnel.
+        </p>
+        <div class="flex flex-wrap items-center gap-md pt-xs">
+          <a href="#offre" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white font-body text-body-sm font-semibold transition-colors">
+            <span>Explorer nos équipements</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+          <a href="#projets-pro" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface border border-border hover:bg-surface-dim text-text-primary font-body text-body-sm font-medium transition-colors">
+            <span>Accompagnement pro</span>
+          </a>
+        </div>
+        <!-- Animated KPI Strip -->
+        <div class="grid grid-cols-3 gap-md pt-md border-t border-border mt-sm">
+          <div>
+            <p class="font-headline text-headline-sm text-text-primary tabular-nums"><span class="stat-counter" data-target="6">6</span> univers</p>
+            <p class="font-label text-label-sm text-text-secondary">Agricole, BTP, Atelier…</p>
+          </div>
+          <div>
+            <p class="font-headline text-headline-sm text-text-primary tabular-nums"><span class="stat-counter" data-target="100">100</span>%</p>
+            <p class="font-label text-label-sm text-text-secondary">Transparence tarifaire</p>
+          </div>
+          <div>
+            <p class="font-headline text-headline-sm text-text-primary tabular-nums"><span class="stat-counter" data-target="30">30</span> jours</p>
+            <p class="font-label text-label-sm text-text-secondary">Retour consommateur</p>
+          </div>
+        </div>
+      </div>
 
-      <p>Immatriculée au Registre National des Entreprises sous le numéro SIREN <strong>803 558 410</strong>, la société a été créée en 2014. Son siège social est situé au <strong>47 rue du Trou Grillon, 91280 Saint-Pierre-du-Perray</strong> (Essonne).</p>
-
-      <p>Dirigée par son gérant <strong>Strady Joe</strong>, JS EUROPE propose un catalogue sélectionné de matériels : agriculture et espaces verts, BTP et manutention, chauffage et énergie, atelier et outillage. Nous travaillons avec des marques reconnues et assurons un suivi technique après-vente.</p>
-
-      <h2 class="text-2xl font-semibold mt-10">Notre activité</h2>
-      <ul class="list-disc pl-5 space-y-2">
-        <li>Négoce national et international de matériel industriel et de bâtiment</li>
-        <li>Apport d’affaires et prestations de services</li>
-        <li>Vente de produits non réglementés liés à l’objet social</li>
-        <li>Code APE : 4690Z – Commerce de gros non spécialisé</li>
-        <li>Capital social : 300 000 €</li>
-      </ul>
-
-      <h2 class="text-2xl font-semibold mt-10">Nos engagements</h2>
-      <ul class="list-disc pl-5 space-y-2">
-        <li>Sélection de matériel professionnel adapté aux usages intensifs</li>
-        <li>Devis clairs et délais de réponse sous 24 heures ouvrées</li>
-        <li>Support technique dédié</li>
-        <li>Livraison sur chantier ou atelier en France et en Europe</li>
-        <li>Solutions de financement (leasing, Chorus Pro) pour les professionnels et collectivités</li>
-      </ul>
-
-      <h2 class="text-2xl font-semibold mt-10">Nous contacter</h2>
-      <p>Email : <a href="mailto:contact@jseurope.fr" class="text-amber-700 underline">contact@jseurope.fr</a></p>
-      <p>Adresse : 47 rue du Trou Grillon, 91280 Saint-Pierre-du-Perray, France</p>
+      <div class="lg:col-span-6">
+        <div class="relative rounded-xl overflow-hidden border border-border bg-surface shadow-sm group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLokudtbw622kCSa1NsrhJR3121JRRrEB0WBy1GlBMTkYoScIdQ9YHN_UweWqqa2xgJqNu_IMAjo5aB5P6UeMJ2UhmGuP8VokOOe3uzI1aSBi9wSuhQJcW4aQNbFFF-StFwJ4bty3_qZ1ATXaihfAnAZpGz3W66SEjar_dLDGn-XIPQvRDfkSpZxiHAu-P8mCV68LiWE-rSYrBszir-WYCKVYIl91YJbzZTUc4T-DZzkVnLsWvSisf36TjHaD3lw" alt="Parc d&#39;équipements agricoles et matériels de construction JS Europe" class="w-full h-[380px] object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="p-md bg-surface border-t border-border flex items-center justify-between gap-md">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-accent">verified</span>
+              <span class="font-body text-body-sm font-medium text-text-primary">Accès libre au catalogue, sans obligation de compte</span>
+            </div>
+            <span class="font-label text-label-sm text-text-secondary">jseurope.shop</span>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl flex flex-col gap-xl">
+    <!-- Section 1: Qui sommes-nous ? + Image -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+      <div class="lg:col-span-5">
+        <div class="rounded-xl overflow-hidden border border-border bg-neutral group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2ucLBSWrklnh9kv39XMzobEstjxjsr6B0R4dXdPZXw91g6ylZaSlq6r62FvQYETTKfTmE_PZg_8tnWe_UBWsyIl4R-JeFULlgS6oHvW4dJBGj82TX9il8RQ9TnUE9-xq3gYm2Qf4XeFCPV8DNbUwa8XWLaL_A7sXUFfF281_IO3HcdcTdXpUW_NT6HJ3DJ8OY9HhOIKa08Tp52iQ4JTPG7_xnHNzZOrQAC_5Ur6vJFItDzppRph-BcseVwkt0a9R2i9_Mfg" alt="Matériel agricole JS Europe en exploitation" class="w-full h-[320px] object-cover transition-transform duration-700 group-hover:scale-105">
+        </div>
+      </div>
+      <div class="lg:col-span-7 bg-surface border border-border rounded-xl p-lg flex flex-col gap-md reveal-card">
+        <h2 class="font-headline text-headline-sm text-text-primary">Qui sommes-nous ?</h2>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          JS Europe est une boutique en ligne dédiée à la commercialisation de matériels agricoles, d&#39;équipements de construction, de matériels industriels et d&#39;outillage.
+        </p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          À travers notre site <span class="font-medium text-text-primary">jseurope.shop</span>, nous proposons une gamme d&#39;équipements destinés aux particuliers, agriculteurs, artisans, entreprises, collectivités et professionnels de différents secteurs d&#39;activité.
+        </p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Notre objectif est de faciliter l&#39;accès aux équipements adaptés à vos besoins, en privilégiant la clarté des informations, la transparence commerciale et l&#39;accompagnement de nos clients.
+        </p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Que vous souhaitiez entretenir votre propriété, développer votre exploitation agricole, équiper votre atelier ou réaliser un chantier, JS Europe vous accompagne dans votre recherche de matériel.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Notre mission -->
+    <section class="bg-[#3d2b22] text-white border border-white/10 rounded-xl p-lg lg:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-center reveal-card">
+      <div class="lg:col-span-8 flex flex-col gap-sm">
+        <h2 class="font-headline text-headline-sm text-text-primary">Notre mission</h2>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Notre mission est de simplifier l&#39;achat de matériel en ligne en proposant une expérience accessible, claire et adaptée aux besoins de chaque client.
+        </p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Nous souhaitons permettre à chacun de comparer les équipements, de consulter leurs caractéristiques techniques et de prendre une décision d&#39;achat en connaissance de cause.
+        </p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Nous accordons une importance particulière à la présentation des produits, à la communication des prix et aux informations relatives aux conditions d&#39;achat et de livraison.
+        </p>
+      </div>
+      <div class="lg:col-span-4 flex flex-col gap-sm">
+        <div class="bg-surface border border-border rounded-xl p-md flex items-center gap-3 animate-float-slow">
+          <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-text-primary">
+            <span class="material-symbols-outlined text-[20px]">compare</span>
+          </div>
+          <div>
+            <p class="font-body text-body-sm font-semibold text-text-primary">Comparaison facilitée</p>
+            <p class="font-label text-label-sm text-text-secondary">Fiches techniques détaillées</p>
+          </div>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-md flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-text-primary">
+            <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+          </div>
+          <div>
+            <p class="font-body text-body-sm font-semibold text-text-primary">Conditions claires</p>
+            <p class="font-label text-label-sm text-text-secondary">Prix, taxes et livraison visibles</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Une offre adaptée (Interactive Filter + Cards + Image) -->
+    <section id="offre" class="flex flex-col gap-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+        <div class="max-w-2xl flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-sm text-text-primary">Une offre adaptée aux particuliers et aux professionnels</h2>
+          <p class="font-body text-body-md text-text-secondary">JS Europe s&#39;adresse à une clientèle diversifiée, avec des équipements destinés à différents usages :</p>
+        </div>
+        <!-- Interactive JS Filter Tabs -->
+        <div role="tablist" aria-label="Filtrer les domaines d&#39;équipement" class="inline-flex p-1 rounded-lg bg-surface-container border border-border self-start">
+          <button type="button" data-filter="all" class="offer-tab px-3 py-1.5 rounded-md bg-surface text-text-primary font-label text-label-sm font-semibold shadow-sm transition-all">Tous</button>
+          <button type="button" data-filter="pro" class="offer-tab px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary font-label text-label-sm font-medium transition-all">Professionnels</button>
+          <button type="button" data-filter="particulier" class="offer-tab px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary font-label text-label-sm font-medium transition-all">Particuliers</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md" id="offer-grid">
+        <div data-audience="pro" class="offer-card bg-surface border border-border rounded-xl p-lg flex items-start gap-md reveal-card">
+          <div class="w-10 h-10 rounded-lg bg-neutral border border-border flex items-center justify-center shrink-0 text-text-primary">
+            <span class="material-symbols-outlined text-[20px]">agriculture</span>
+          </div>
+          <p class="font-body text-body-md text-text-primary font-medium">Matériels agricoles et équipements pour exploitations.</p>
+        </div>
+
+        <div data-audience="pro" class="offer-card bg-surface border border-border rounded-xl p-lg flex items-start gap-md reveal-card">
+          <div class="w-10 h-10 rounded-lg bg-neutral border border-border flex items-center justify-center shrink-0 text-text-primary">
+            <span class="material-symbols-outlined text-[20px]">construction</span>
+          </div>
+          <p class="font-body text-body-md text-text-primary font-medium">Engins de chantier et matériels de travaux publics.</p>
+        </div>
+
+        <div data-audience="pro" class="offer-card bg-surface border border-border rounded-xl p-lg flex items-start gap-md reveal-card">
+          <div class="w-10 h-10 rounded-lg bg-neutral border border-border flex items-center justify-center shrink-0 text-text-primary">
+            <span class="material-symbols-outlined text-[20px]">forklift</span>
+          </div>
+          <p class="font-body text-body-md text-text-primary font-medium">Équipements de manutention et matériels industriels.</p>
+        </div>
+
+        <div data-audience="particulier" class="offer-card bg-surface border border-border rounded-xl p-lg flex items-start gap-md reveal-card">
+          <div class="w-10 h-10 rounded-lg bg-neutral border border-border flex items-center justify-center shrink-0 text-text-primary">
+            <span class="material-symbols-outlined text-[20px]">handyman</span>
+          </div>
+          <p class="font-body text-body-md text-text-primary font-medium">Outillage et équipements d&#39;atelier.</p>
+        </div>
+
+        <div data-audience="particulier" class="offer-card bg-surface border border-border rounded-xl p-lg flex items-start gap-md reveal-card">
+          <div class="w-10 h-10 rounded-lg bg-neutral border border-border flex items-center justify-center shrink-0 text-text-primary">
+            <span class="material-symbols-outlined text-[20px]">park</span>
+          </div>
+          <p class="font-body text-body-md text-text-primary font-medium">Matériels de jardinage et d&#39;entretien des espaces verts.</p>
+        </div>
+
+        <div data-audience="pro" class="offer-card bg-surface border border-border rounded-xl p-lg flex items-start gap-md reveal-card">
+          <div class="w-10 h-10 rounded-lg bg-neutral border border-border flex items-center justify-center shrink-0 text-text-primary">
+            <span class="material-symbols-outlined text-[20px]">domain</span>
+          </div>
+          <p class="font-body text-body-md text-text-primary font-medium">Équipements destinés aux artisans, entreprises et collectivités.</p>
+        </div>
+      </div>
+
+      <p class="font-body text-body-sm text-text-secondary">
+        Les caractéristiques, l&#39;état, les prix et les informations de disponibilité des équipements sont présentés sur les fiches produits correspondantes.
+      </p>
+    </section>
+
+    <!-- Section 4: Notre approche commerciale + Image -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+      <div class="lg:col-span-7 bg-surface border border-border rounded-xl p-lg flex flex-col gap-md reveal-card">
+        <h2 class="font-headline text-headline-sm text-text-primary">Notre approche commerciale</h2>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Nous privilégions une relation commerciale fondée sur la transparence et la communication.</p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Notre démarche consiste à fournir aux clients les informations nécessaires avant leur achat, notamment les caractéristiques des produits, les prix applicables, les modalités de paiement et les conditions de livraison.</p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Les offres promotionnelles sont soumises aux conditions précisées lors de leur présentation sur notre site.</p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">La consultation de notre catalogue est accessible aux particuliers comme aux professionnels, sans obligation de créer un compte.</p>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="rounded-xl overflow-hidden border border-border bg-neutral group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxMjh46__AqmIlWCjvefjziL5ehjRcLDPWoG9ZrFZbbn6SBzXKj65IOV47ddXQ8BkZKWWQ3lf_adJCt4HkXz8-LElBOaYjPatbviHVShrb9E_CK37L5IIekS2I45BlfUMLQMF71v_hFF037dukqIi-OA7zwG-ouTmMhU4R-gYOWgiVg8j3spvdjoMUd7_ksOEP_H1BTjJvQiwBYTEl0SNWBJOHvds0XvjjVsP9x5TNe4yW_nQZLFsZvR33IrE-jg" alt="Outillage professionnel et équipements d&#39;atelier JS Europe" class="w-full h-[320px] object-cover transition-transform duration-700 group-hover:scale-105">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Nos engagements -->
+    <section class="flex flex-col gap-md">
+      <h2 class="font-headline text-headline-sm text-text-primary">Nos engagements</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+        <div class="bg-neutral border border-border rounded-xl p-lg flex flex-col gap-xs reveal-card">
+          <h3 class="font-headline text-title-lg text-text-primary">Transparence des informations</h3>
+          <p class="font-body text-body-sm text-text-secondary">Nous veillons à présenter les informations utiles à la compréhension des produits et des conditions de vente.</p>
+        </div>
+        <div class="bg-neutral border border-border rounded-xl p-lg flex flex-col gap-xs reveal-card">
+          <h3 class="font-headline text-title-lg text-text-primary">Clarté des prix</h3>
+          <p class="font-body text-body-sm text-text-secondary">Les prix, taxes et éventuels frais supplémentaires applicables sont communiqués avant la validation définitive de la commande.</p>
+        </div>
+        <div class="bg-neutral border border-border rounded-xl p-lg flex flex-col gap-xs reveal-card">
+          <h3 class="font-headline text-title-lg text-text-primary">Accompagnement des clients</h3>
+          <p class="font-body text-body-sm text-text-secondary">Notre service client est à votre disposition pour répondre à vos questions concernant les équipements, les commandes et les modalités d&#39;achat.</p>
+        </div>
+        <div class="bg-neutral border border-border rounded-xl p-lg flex flex-col gap-xs reveal-card">
+          <h3 class="font-headline text-title-lg text-text-primary">Protection des données personnelles</h3>
+          <p class="font-body text-body-sm text-text-secondary">Le traitement des informations personnelles est encadré par notre politique de confidentialité, accessible depuis notre site.</p>
+        </div>
+        <div class="bg-neutral border border-border rounded-xl p-lg flex flex-col gap-xs md:col-span-2 lg:col-span-2 reveal-card">
+          <h3 class="font-headline text-title-lg text-text-primary">Respect des conditions de vente</h3>
+          <p class="font-body text-body-sm text-text-secondary">Les modalités de commande, de livraison, de retour, de remboursement et de garantie sont détaillées dans les pages prévues à cet effet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Marques, Livraison + Warehouse Image -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+      <div class="lg:col-span-5">
+        <div class="rounded-xl overflow-hidden border border-border bg-neutral group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrADB4W1ms4rN8jlVER5BiAd3B9aE0TM8Qprp61CM8iOyrdW30-qMPJMumEn5hP17tbqMm9DpPUBHQWXnBOFaeni42Ds_SOv2SVNt9GW4AeaIXByDrnLo2-MBbo9xHbz-mKjDhaStESy0w-a7T4UG3AxfrTSJwrkMQxmYb3lTRR2tzC2-CETrmTCddZI-5vqKEEdmYyWO-LTaPLdgmvXZG21dwb7tGFBKdQT3wwoR7SZtmqCdT71qrvYIv6477nqNHRNweuY4hF5" alt="Entrepôt logistique et engins de chantier JS Europe" class="w-full h-[360px] object-cover transition-transform duration-700 group-hover:scale-105">
+        </div>
+      </div>
+      <div class="lg:col-span-7 flex flex-col gap-lg">
+        <div class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm reveal-card">
+          <h2 class="font-headline text-headline-sm text-text-primary">Les marques et équipements de notre catalogue</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Notre catalogue présente des équipements de différentes marques du secteur agricole, industriel, de la construction et de l&#39;outillage.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les marques et références sont mentionnées afin de permettre l&#39;identification des produits et de faciliter leur recherche.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">La présence d&#39;une marque dans notre catalogue ne signifie pas nécessairement que JS Europe est un distributeur officiel ou un représentant agréé de celle-ci.</p>
+        </div>
+
+        <div class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-sm reveal-card">
+          <h2 class="font-headline text-headline-sm text-text-primary">Livraison et suivi des commandes</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les modalités de livraison dépendent notamment du type d&#39;équipement, de ses dimensions, de sa disponibilité et de la destination.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Les zones desservies, les délais de traitement, les délais de transport et les frais applicables sont précisés dans notre politique de livraison et lors du processus de commande.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Pour les équipements volumineux ou nécessitant des conditions de transport particulières, nous invitons nos clients à consulter les modalités applicables avant leur achat.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Projets professionnels & Retours/Garanties -->
+    <section id="projets-pro" class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+      <div class="bg-neutral border border-border rounded-xl p-lg flex flex-col gap-md reveal-card">
+        <h2 class="font-headline text-headline-sm text-text-primary">Un accompagnement pour vos projets professionnels</h2>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Vous êtes agriculteur, artisan, responsable d&#39;entreprise, gestionnaire de flotte ou représentant d&#39;une collectivité ?</p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Vous pouvez contacter notre service commercial pour présenter votre projet, demander des renseignements sur un équipement ou solliciter un devis adapté à vos besoins.</p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Les particuliers peuvent également contacter notre service client pour obtenir des informations avant ou après leur achat.</p>
+      </div>
+
+      <div class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md reveal-card">
+        <h2 class="font-headline text-headline-sm text-text-primary">Retours, remboursements et garanties</h2>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Les conditions de retour et de remboursement sont disponibles sur notre site.</p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Elles précisent les délais applicables, les modalités de retour, les éventuels frais associés et les conditions de remboursement.</p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">Les droits des consommateurs et les garanties légales applicables sont précisés dans nos conditions générales de vente, conformément à la réglementation applicable.</p>
+      </div>
+    </section>
+
+    <!-- Section 8: Informations sur notre entreprise -->
+    <section class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+      <div>
+        <h2 class="font-headline text-headline-sm text-text-primary">Informations sur notre entreprise</h2>
+        <p class="font-body text-body-md text-text-secondary mt-1">JS Europe est le nom commercial utilisé pour l&#39;exploitation du site jseurope.shop.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md p-md rounded-lg bg-neutral border border-border font-body text-body-sm">
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Raison sociale :</span> [Raison sociale officielle]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Forme juridique :</span> [Forme juridique]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Siège social :</span> [Adresse complète et pays]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Numéro d&#39;immatriculation :</span> [Numéro officiel]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Numéro de TVA intracommunautaire :</span> [Si applicable]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Lieu d&#39;expédition des marchandises :</span> [Pays et régions concernés]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Adresse e-mail :</span> [Adresse e-mail professionnelle]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Téléphone :</span> [Numéro de téléphone]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Horaires du service client :</span> [Jours et horaires]</p>
+        <p class="text-text-secondary"><span class="font-semibold text-text-primary">Site internet :</span> <a href="https://jseurope.shop" class="font-medium text-text-primary hover:underline">https://jseurope.shop</a></p>
+      </div>
+    </section>
+
+    <!-- Section 9: Nous contacter & Informations utiles -->
+    <section id="contact-section" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+      <div class="lg:col-span-5 bg-neutral border border-border rounded-xl p-lg flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <h2 class="font-headline text-headline-sm text-text-primary">Nous contacter</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Une question concernant un produit, une commande, une livraison ou un projet d&#39;équipement ?</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Notre service client est à votre disposition pour vous renseigner.</p>
+          <p class="font-body text-body-md text-text-secondary text-pretty">Vous pouvez nous contacter par téléphone, par e-mail ou depuis notre formulaire de contact.</p>
+        </div>
+        <div class="pt-sm">
+          <a href="#" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white font-body text-body-sm font-semibold transition-colors">
+            <span>Accéder au formulaire de contact</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+        <h2 class="font-headline text-headline-sm text-text-primary">Informations utiles</h2>
+        <p class="font-body text-body-md text-text-secondary">Pour en savoir davantage sur le fonctionnement de notre boutique, nous vous invitons à consulter les pages suivantes :</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm font-body text-body-sm">
+          <a href="#" class="px-4 py-2.5 rounded-lg bg-neutral hover:bg-surface-container border border-border font-medium text-text-primary flex items-center justify-between transition-colors">
+            <span>Conditions générales de vente</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+          </a>
+          <a href="#" class="px-4 py-2.5 rounded-lg bg-neutral hover:bg-surface-container border border-border font-medium text-text-primary flex items-center justify-between transition-colors">
+            <span>Mentions légales</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+          </a>
+          <a href="#" class="px-4 py-2.5 rounded-lg bg-neutral hover:bg-surface-container border border-border font-medium text-text-primary flex items-center justify-between transition-colors">
+            <span>Politique de livraison</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+          </a>
+          <a href="#" class="px-4 py-2.5 rounded-lg bg-neutral hover:bg-surface-container border border-border font-medium text-text-primary flex items-center justify-between transition-colors">
+            <span>Politique de retour et de remboursement</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+          </a>
+          <a href="#" class="px-4 py-2.5 rounded-lg bg-neutral hover:bg-surface-container border border-border font-medium text-text-primary flex items-center justify-between transition-colors">
+            <span>Politique de confidentialité</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+          </a>
+          <a href="#" class="px-4 py-2.5 rounded-lg bg-neutral hover:bg-surface-container border border-border font-medium text-text-primary flex items-center justify-between transition-colors">
+            <span>Moyens de paiement</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+          </a>
+          <a href="#" class="px-4 py-2.5 rounded-lg bg-neutral hover:bg-surface-container border border-border font-medium text-text-primary flex items-center justify-between sm:col-span-2 transition-colors">
+            <span>Contact</span>
+            <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Tagline -->
+    <section class="bg-neutral border border-border rounded-xl px-lg py-lg text-center">
+      <p class="font-headline text-title-lg text-text-primary">JS Europe — Des équipements pour vos besoins, des solutions pour vos projets.</p>
+    </section>
   </main>
-</body>
-</html>
+
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="#" class="font-semibold text-text-primary underline underline-offset-4">À propos</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Mentions légales</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">CGU / CGV</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Confidentialité</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Livraison</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Retours</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Paiement</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Interactive offer filter tabs
+      const tabs = document.querySelectorAll('.offer-tab');
+      const cards = document.querySelectorAll('.offer-card');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const filter = tab.getAttribute('data-filter');
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-surface', 'text-text-primary', 'font-semibold', 'shadow-sm');
+            t.classList.add('text-text-secondary', 'font-medium');
+          });
+          tab.classList.add('bg-surface', 'text-text-primary', 'font-semibold', 'shadow-sm');
+          tab.classList.remove('text-text-secondary', 'font-medium');
+
+          cards.forEach(function (card) {
+            const audience = card.getAttribute('data-audience');
+            if (filter === 'all' || audience === filter) {
+              card.style.display = 'flex';
+              card.classList.add('is-active');
+            } else {
+              card.style.display = 'none';
+              card.classList.remove('is-active');
+            }
+          });
+        });
+      });
+
+      // Smooth counter animation on load
+      const counters = document.querySelectorAll('.stat-counter');
+      counters.forEach(function (el) {
+        const target = parseInt(el.getAttribute('data-target') || '0', 10);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 20));
+        const timer = setInterval(function () {
+          current += step;
+          if (current >= target) {
+            el.textContent = String(target);
+            clearInterval(timer);
+          } else {
+            el.textContent = String(current);
+          }
+        }, 25);
+      });
+
+      // Scroll-triggered subtle elevation via IntersectionObserver
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-active');
+            }
+          });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal-card').forEach(function (card) {
+          observer.observe(card);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
