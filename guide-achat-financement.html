@@ -1,31 +1,666 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>Guide d’achat · JS EUROPE</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide d&#39;achat et conseils professionnels — JS EUROPE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#9d3e00',
+            'primary-hover': '#c55000',
+            'on-primary': '#ffffff',
+            secondary: '#5a5f62',
+            neutral: '#faf9f6',
+            accent: '#35664a',
+            surface: '#ffffff',
+            'on-surface': '#0f172a',
+            'on-surface-variant': '#475569',
+            'surface-dim': '#f8fafc',
+            'surface-container': '#f1f5f9',
+            background: '#ffffff',
+            'text-primary': '#0f172a',
+            'text-secondary': '#475569',
+            'text-muted': '#94a3b8',
+            border: '#e2e8f0',
+            outline: '#e2e8f0',
+            'border-subtle': '#f1f5f9',
+            error: '#ef4444',
+            success: '#10b981',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Manrope"', 'sans-serif'],
+            headline: ['"Manrope"', 'sans-serif'],
+            title: ['"Manrope"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif'],
+            label: ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.25', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '1.25', fontWeight: '600' }],
+            'headline-sm': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body-md': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label-sm': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          borderRadius: {
+            sm: '2px',
+            DEFAULT: '4px',
+            md: '6px',
+            lg: '8px',
+            xl: '12px',
+            full: '9999px',
+          },
+          spacing: {
+            xs: '4px',
+            sm: '8px',
+            md: '16px',
+            lg: '24px',
+            xl: '32px',
+          },
+        },
+      },
+    };
+  </script>
+
+<style>
+  /* Dark section text white */
+  #expertise-cta h2,
+  #expertise-cta .lg\:col-span-7 p,
+  #expertise-cta .lg\:col-span-7 span {
+    color: #ffffff !important;
+  }
+  /* White card inside has dark text */
+  #expertise-cta .bg-surface,
+  #expertise-cta .bg-surface p,
+  #expertise-cta .bg-surface a,
+  #expertise-cta .bg-surface span {
+    color: #0f172a !important;
+  }
+  #expertise-cta .bg-primary,
+  #expertise-cta .bg-primary span {
+    color: #ffffff !important;
+  }
+</style>
+
 </head>
-<body class="bg-stone-50">
-  <header class="bg-white border-b">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between">
-      <a href="index.html" class="font-black text-xl tracking-tighter">JS EUROPE</a>
-      <a href="index.html" class="text-sm text-stone-600">← Retour</a>
+<body class="min-h-[1024px] flex flex-col bg-background text-text-primary font-body text-body-md antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Header -->
+  <header class="w-full bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-lg">
+        <a href="#" class="inline-flex items-center gap-3">
+          
+          <span class="font-black text-xl tracking-tighter text-text-primary leading-none" style="font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.03em">JS EUROPE</span>
+        </a>
+        <nav aria-label="Navigation principale" class="hidden sm:flex items-center gap-lg">
+          <a href="#" class="inline-flex items-center gap-1.5 font-body text-body-sm font-medium text-text-secondary hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Retour à la boutique</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex items-center gap-md">
+        <a href="tel:+33644686108" class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-border font-body text-body-sm text-text-primary tabular-nums">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">call</span>
+          <span>+33 6 44 68 61 08</span>
+        </a>
+        <a href="#expertise-cta" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-body text-body-sm font-semibold transition-colors">
+          <span>Parler à un conseiller</span>
+        </a>
+      </div>
     </div>
   </header>
-  <main class="max-w-3xl mx-auto px-4 py-12 space-y-6 leading-relaxed">
-    <h1 class="text-3xl font-bold">Guide d’achat et financement</h1>
-    <h2 class="text-xl font-semibold">1. Identifier vos besoins</h2>
-    <p>Définissez l’usage (agricole, BTP, atelier, énergie…), la puissance ou la capacité requise, et les contraintes de votre site (accès, alimentation électrique ou thermique).</p>
-    <h2 class="text-xl font-semibold">2. Consulter le catalogue</h2>
-    <p>Utilisez les filtres par catégorie, marque ou fourchette de prix. Chaque fiche produit détaille les caractéristiques techniques, la disponibilité et le prix HT.</p>
-    <h2 class="text-xl font-semibold">3. Demander un devis</h2>
-    <p>Pour les achats importants ou les flottes, demandez un devis personnalisé. Notre équipe vous répond sous 24 heures ouvrées avec une proposition adaptée.</p>
-    <h2 class="text-xl font-semibold">4. Financement</h2>
-    <p>De nombreux équipements sont éligibles au leasing. Les collectivités peuvent bénéficier de la facturation Chorus Pro. Nous vous accompagnons dans le montage du dossier.</p>
-    <h2 class="text-xl font-semibold">5. Livraison et mise en service</h2>
-    <p>Nous organisons la livraison sur chantier ou en atelier. Les modalités (créneau, accès, déchargement) sont confirmées avant expédition.</p>
+
+  <!-- Hero Section -->
+  <section class="w-full bg-neutral border-b border-border">
+    <div class="max-w-7xl mx-auto px-lg py-xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+      <div class="lg:col-span-6 flex flex-col gap-md">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">CENTRE DE CONSEILS &amp; EXPERTISE TECHNIQUE</p>
+        <h1 class="font-headline text-display-lg text-text-primary text-balance">Guide d&#39;achat et conseils professionnels</h1>
+        <p class="font-headline text-title-lg text-text-primary">Les bons équipements pour les bons projets.</p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Choisir un équipement professionnel ne s&#39;improvise pas. Chez JS EUROPE, nous vous accompagnons dans la sélection, l&#39;achat, l&#39;utilisation et l&#39;entretien de votre matériel afin d&#39;optimiser votre productivité et de maîtriser vos investissements.
+        </p>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Que vous soyez agriculteur, artisan, paysagiste, entrepreneur, industriel, particulier ou représentant d&#39;une collectivité, retrouvez nos conseils pratiques pour faire les bons choix.
+        </p>
+        <div class="flex flex-wrap items-center gap-md pt-xs">
+          <a href="#guides-univers" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white font-body text-body-sm font-semibold transition-colors">
+            <span>Explorer le catalogue</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+          <a href="#expertise-cta" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface border border-border hover:bg-surface-dim text-text-primary font-body text-body-sm font-medium transition-colors">
+            <span>Parler à un conseiller</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-xl overflow-hidden border border-border bg-surface shadow-sm group">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvBzcPDXv36nSr6i-EkZU23gJ6pcI2n3XvQsDefOETNpirHvSR1lAagd2me5hlVseO1_wcy1YvzcVCiW0MnpmDybmPNbBb8Sz5xRQLWTZ7rtAQdU_11yJqYrQVAbY4N97PKNiqdhlqFJg3o465qGihcVmmWrfr6KB4FwlonYW9WNQBhNsOXQlHVdFD3oYiuTSZq0_5-L3OpoHIcsH_9ugEYqXzFBr-N5GlkJUEfrH5h_hsneVXFxZ6NKwLq9iqOku7Iw" alt="Conseiller technique JS EUROPE étudiant les spécifications d&#39;un équipement" class="w-full h-[380px] object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="p-md bg-surface border-t border-border flex items-center justify-between gap-md">
+            <span class="font-body text-body-sm font-medium text-text-primary">6 univers métiers · Conseils techniques &amp; devis sur mesure</span>
+            <span class="font-label text-label-sm text-text-secondary">jseurope.shop</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-xl flex flex-col gap-xl">
+    <!-- 01. Nos guides d'achat par univers -->
+    <section id="guides-univers" class="flex flex-col gap-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+        <div class="max-w-2xl flex flex-col gap-xs">
+          <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">01. Nos guides d&#39;achat par univers</p>
+          <h2 class="font-headline text-headline-lg text-text-primary">Découvrez les critères essentiels pour sélectionner les équipements adaptés à votre activité.</h2>
+        </div>
+        <div role="tablist" aria-label="Filtrer les univers" class="inline-flex flex-wrap p-1 rounded-lg bg-surface-container border border-border self-start">
+          <button type="button" data-cat="all" class="guide-tab px-3 py-1.5 rounded-md bg-surface text-text-primary font-label text-label-sm font-semibold shadow-sm transition-all">Tous (6)</button>
+          <button type="button" data-cat="agri" class="guide-tab px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary font-label text-label-sm font-medium transition-all">Agricole &amp; Jardin</button>
+          <button type="button" data-cat="btp" class="guide-tab px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary font-label text-label-sm font-medium transition-all">BTP &amp; Atelier</button>
+          <button type="button" data-cat="energie" class="guide-tab px-3 py-1.5 rounded-md text-text-secondary hover:text-text-primary font-label text-label-sm font-medium transition-all">Énergie &amp; Transport</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+        <!-- Card 1: Matériel agricole & élevage -->
+        <article data-cat="agri" class="guide-card bg-surface border border-border rounded-xl overflow-hidden flex flex-col group">
+          <div class="h-48 overflow-hidden bg-neutral border-b border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2ucLBSWrklnh9kv39XMzobEstjxjsr6B0R4dXdPZXw91g6ylZaSlq6r62FvQYETTKfTmE_PZg_8tnWe_UBWsyIl4R-JeFULlgS6oHvW4dJBGj82TX9il8RQ9TnUE9-xq3gYm2Qf4XeFCPV8DNbUwa8XWLaL_A7sXUFfF281_IO3HcdcTdXpUW_NT6HJ3DJ8OY9HhOIKa08Tp52iQ4JTPG7_xnHNzZOrQAC_5Ur6vJFItDzppRph-BcseVwkt0a9R2i9_Mfg" alt="Matériel agricole et élevage" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          </div>
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-text-primary">Matériel agricole &amp; élevage</h3>
+              <p class="font-body text-body-sm text-text-secondary">Optimisez les performances de votre exploitation grâce à des équipements adaptés à vos besoins, à vos surfaces et à vos conditions de travail.</p>
+              <ul class="list-disc pl-md flex flex-col gap-xs font-body text-body-sm text-text-secondary pt-xs">
+                <li>Comment choisir son tracteur ou micro-tracteur ?</li>
+                <li>Comprendre la puissance et les capacités de traction.</li>
+                <li>Choisir ses équipements de travail du sol.</li>
+                <li>Vérifier la compatibilité des accessoires agricoles.</li>
+                <li>Entretenir ses machines agricoles.</li>
+              </ul>
+            </div>
+            <a href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border font-body text-body-sm font-semibold text-text-primary transition-colors">
+              <span>Découvrir le matériel agricole</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Jardin & espaces verts -->
+        <article data-cat="agri" class="guide-card bg-surface border border-border rounded-xl overflow-hidden flex flex-col group">
+          <div class="h-48 overflow-hidden bg-neutral border-b border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO9NkYZWuoerJhDa3YizgI10-tf_Zg7r1NTcQc0gXJocebOHThRV_hhjk7UKQt_a90El_4VeZUUCpBhbXZNUPCrVXJQ5QzpsKCwtWU8If92lUuZL5P5b8tsA9bG9nIjVzaNw2niwA7YLX7c2wpdrJ7mOEPE4UKJJ_g8fvI7AJmpTB7lC03zGHuSadNwknym4t1VAI9quBVLFdVkHb4TCaGHSMz6ejOiLMQJIyTmG31yMKQubvxJfBwe7KMq30WJTLMkrE" alt="Jardin et espaces verts" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          </div>
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-text-primary">Jardin &amp; espaces verts</h3>
+              <p class="font-body text-body-sm text-text-secondary">Entretenez efficacement vos terrains, jardins, espaces forestiers et surfaces professionnelles.</p>
+              <ul class="list-disc pl-md flex flex-col gap-xs font-body text-body-sm text-text-secondary pt-xs">
+                <li>Bien choisir sa tondeuse autoportée.</li>
+                <li>Sélectionner un broyeur de branches.</li>
+                <li>Choisir une débroussailleuse adaptée à son terrain.</li>
+                <li>Comprendre la puissance des fendeuses de bois.</li>
+                <li>Préparer ses équipements avant chaque saison.</li>
+              </ul>
+            </div>
+            <a href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border font-body text-body-sm font-semibold text-text-primary transition-colors">
+              <span>Découvrir les équipements espaces verts</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: BTP & manutention -->
+        <article data-cat="btp" class="guide-card bg-surface border border-border rounded-xl overflow-hidden flex flex-col group">
+          <div class="h-48 overflow-hidden bg-neutral border-b border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADB4W1ms4rN8jlVER5BiAd3B9aE0TM8Qprp61CM8iOyrdW30-qMPJMumEn5hP17tbqMm9DpPUBHQWXnBOFaeni42Ds_SOv2SVNt9GW4AeaIXByDrnLo2-MBbo9xHbz-mKjDhaStESy0w-a7T4UG3AxfrTSJwrkMQxmYb3lTRR2tzC2-CETrmTCddZI-5vqKEEdmYyWO-LTaPLdgmvXZG21dwb7tGFBKdQT3wwoR7SZtmqCdT71qrvYIv6477nqNHRNweuY4hF5" alt="BTP et manutention" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          </div>
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-text-primary">BTP &amp; manutention</h3>
+              <p class="font-body text-body-sm text-text-secondary">Améliorez votre efficacité sur les chantiers grâce à des machines adaptées à vos contraintes opérationnelles.</p>
+              <ul class="list-disc pl-md flex flex-col gap-xs font-body text-body-sm text-text-secondary pt-xs">
+                <li>Comment choisir une mini-pelle ?</li>
+                <li>Sélectionner un dumper de chantier.</li>
+                <li>Comprendre les capacités de charge des équipements.</li>
+                <li>Choisir un transpalette ou un équipement de levage.</li>
+                <li>Préparer la réception d&#39;une machine lourde.</li>
+              </ul>
+            </div>
+            <a href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border font-body text-body-sm font-semibold text-text-primary transition-colors">
+              <span>Découvrir le matériel BTP</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 4: Chauffage & énergie -->
+        <article data-cat="energie" class="guide-card bg-surface border border-border rounded-xl overflow-hidden flex flex-col group">
+          <div class="h-48 overflow-hidden bg-neutral border-b border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtlUQ4xynFoGrunZ3cioP2hGW2By27OCuPHP7MtAIMC8UEYlvJphK26MySevvjdq-Zl3jRpX6RUAcYgXs52mLATG5g5WBgNgC5utvglvYuRUYRZ3JKKR_aqjWYIVXQn-JkxOCUyPBn62B9NLGFWE37M6tBcnRLjKn62ocFa7svtMY60nkTtJnRe8HU7lpaef9i-AKk6FaxC732KSEjRyte75pWaWRnoHWAIZztyntZwTu68OgwbBkdDMnc-MBD" alt="Chauffage et énergie" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          </div>
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-text-primary">Chauffage &amp; énergie</h3>
+              <p class="font-body text-body-sm text-text-secondary">Identifiez les solutions énergétiques adaptées à vos bâtiments, ateliers, exploitations et chantiers.</p>
+              <ul class="list-disc pl-md flex flex-col gap-xs font-body text-body-sm text-text-secondary pt-xs">
+                <li>Calculer ses besoins en puissance de chauffage.</li>
+                <li>Choisir un générateur d&#39;air chaud.</li>
+                <li>Comparer les différentes sources d&#39;énergie.</li>
+                <li>Sélectionner un groupe électrogène.</li>
+                <li>Réduire sa consommation énergétique.</li>
+              </ul>
+            </div>
+            <a href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border font-body text-body-sm font-semibold text-text-primary transition-colors">
+              <span>Découvrir les solutions énergétiques</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 5: Garage & atelier -->
+        <article data-cat="btp" class="guide-card bg-surface border border-border rounded-xl overflow-hidden flex flex-col group">
+          <div class="h-48 overflow-hidden bg-neutral border-b border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxMjh46__AqmIlWCjvefjziL5ehjRcLDPWoG9ZrFZbbn6SBzXKj65IOV47ddXQ8BkZKWWQ3lf_adJCt4HkXz8-LElBOaYjPatbviHVShrb9E_CK37L5IIekS2I45BlfUMLQMF71v_hFF037dukqIi-OA7zwG-ouTmMhU4R-gYOWgiVg8j3spvdjoMUd7_ksOEP_H1BTjJvQiwBYTEl0SNWBJOHvds0XvjjVsP9x5TNe4yW_nQZLFsZvR33IrE-jg" alt="Garage et atelier" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          </div>
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-text-primary">Garage &amp; atelier</h3>
+              <p class="font-body text-body-sm text-text-secondary">Équipez votre espace de travail avec des outils performants, adaptés à vos interventions quotidiennes.</p>
+              <ul class="list-disc pl-md flex flex-col gap-xs font-body text-body-sm text-text-secondary pt-xs">
+                <li>Comment choisir un compresseur professionnel ?</li>
+                <li>Sélectionner un pont élévateur.</li>
+                <li>Comprendre les différentes technologies de soudage.</li>
+                <li>Choisir une presse hydraulique.</li>
+                <li>Organiser et sécuriser son atelier.</li>
+              </ul>
+            </div>
+            <a href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border font-body text-body-sm font-semibold text-text-primary transition-colors">
+              <span>Découvrir les équipements d&#39;atelier</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 6: Remorques & transport professionnel -->
+        <article data-cat="energie" class="guide-card bg-surface border border-border rounded-xl overflow-hidden flex flex-col group">
+          <div class="h-48 overflow-hidden bg-neutral border-b border-border">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvndh1UdQHIgIgtG2Q42bFevh5aGutjlMx-6NUZaQQ3sU1f4DgMQasLrFP1qj5-1sV-rtUISlfHzK15fz5r79GC3nNxG5WSPJzj5w_SWx0SYR8YFzdrbQz9xsJju1E3pxpEMgrEEVvalTlhdWKyilt1o_9vjxliqqvStI5RrpwW4z2zRwVbOwnr5HMkcQMxCShu8Gf5dRjs73nXfG4LYnGpx-dRMW6uvWzMKZS457p5239yyfGH8oBZoqcYA6EswU9Vg" alt="Remorques et transport professionnel" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          </div>
+          <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-text-primary">Remorques &amp; transport professionnel</h3>
+              <p class="font-body text-body-sm text-text-secondary">Transportez votre matériel avec des équipements adaptés à vos charges et à vos déplacements.</p>
+              <ul class="list-disc pl-md flex flex-col gap-xs font-body text-body-sm text-text-secondary pt-xs">
+                <li>Choisir le type de remorque adapté.</li>
+                <li>Comprendre le PTAC et la charge utile.</li>
+                <li>Vérifier la compatibilité avec son véhicule.</li>
+                <li>Sécuriser le chargement.</li>
+                <li>Connaître les obligations réglementaires.</li>
+              </ul>
+            </div>
+            <a href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border font-body text-body-sm font-semibold text-text-primary transition-colors">
+              <span>Découvrir les remorques professionnelles</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02. Comment bien choisir votre équipement ? -->
+    <section class="bg-neutral border border-border rounded-xl p-lg lg:p-xl flex flex-col gap-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+        <div>
+          <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">02. Méthode de sélection</p>
+          <h2 class="font-headline text-headline-sm text-text-primary">Comment bien choisir votre équipement ?</h2>
+        </div>
+        <a href="#expertise-cta" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-body text-body-sm font-semibold transition-colors self-start">
+          <span>Obtenir un conseil personnalisé</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-md">
+        <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm font-bold text-text-secondary uppercase">Étape 1</span>
+          <h3 class="font-headline text-body-md font-bold text-text-primary">Définir vos besoins</h3>
+          <p class="font-body text-body-sm text-text-secondary">Identifiez les tâches à réaliser, la fréquence d&#39;utilisation, votre environnement de travail et les contraintes spécifiques à votre activité.</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm font-bold text-text-secondary uppercase">Étape 2</span>
+          <h3 class="font-headline text-body-md font-bold text-text-primary">Comparer les caractéristiques techniques</h3>
+          <p class="font-body text-body-sm text-text-secondary">Analysez la puissance, les dimensions, les capacités de charge, la motorisation, la consommation et les accessoires compatibles.</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm font-bold text-text-secondary uppercase">Étape 3</span>
+          <h3 class="font-headline text-body-md font-bold text-text-primary">Évaluer votre budget</h3>
+          <p class="font-body text-body-sm text-text-secondary">Prenez en compte le prix d&#39;achat, les frais de livraison, les coûts d&#39;entretien, les consommables et les dépenses liées à l&#39;utilisation du matériel.</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm font-bold text-text-secondary uppercase">Étape 4</span>
+          <h3 class="font-headline text-body-md font-bold text-text-primary">Vérifier la conformité</h3>
+          <p class="font-body text-body-sm text-text-secondary">Assurez-vous que l&#39;équipement répond aux normes applicables, aux exigences de sécurité et aux éventuelles obligations d&#39;homologation liées à son utilisation.</p>
+        </div>
+        <div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-xs">
+          <span class="font-label text-label-sm font-bold text-text-secondary uppercase">Étape 5</span>
+          <h3 class="font-headline text-body-md font-bold text-text-primary">Demander un conseil technique</h3>
+          <p class="font-body text-body-sm text-text-secondary">En cas de doute, contactez notre équipe pour obtenir un accompagnement personnalisé et identifier les solutions correspondant à votre projet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Commander & 04. Livraison + Image -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <!-- 03. Commander sur JS EUROPE -->
+      <div class="lg:col-span-6 bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+        <div>
+          <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">03. Commander sur JS EUROPE</p>
+          <h2 class="font-headline text-headline-sm text-text-primary">Un parcours d&#39;achat simple et transparent</h2>
+        </div>
+        <ol class="list-decimal pl-lg flex flex-col gap-xs font-body text-body-md text-text-secondary">
+          <li>Recherchez votre équipement dans notre catalogue.</li>
+          <li>Consultez sa fiche technique et ses caractéristiques.</li>
+          <li>Ajoutez le matériel à votre panier ou demandez un devis.</li>
+          <li>Renseignez vos coordonnées et votre adresse de livraison.</li>
+          <li>Sélectionnez un moyen de paiement disponible.</li>
+          <li>Validez votre commande.</li>
+          <li>Suivez les informations relatives à son expédition.</li>
+        </ol>
+        <p class="font-body text-body-sm text-text-secondary">Pour les commandes importantes, les achats groupés ou les besoins spécifiques, vous pouvez solliciter une offre commerciale personnalisée.</p>
+        <div class="flex flex-wrap gap-sm pt-xs">
+          <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-body text-body-sm font-semibold transition-colors">Accéder au catalogue</a>
+          <a href="#expertise-cta" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border text-text-primary font-body text-body-sm font-medium transition-colors">Demander un devis</a>
+        </div>
+      </div>
+
+      <!-- 04. Livraison et réception de votre matériel -->
+      <div class="lg:col-span-6 bg-surface border border-border rounded-xl overflow-hidden flex flex-col">
+        <div class="h-44 overflow-hidden bg-neutral border-b border-border">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLokudtbw622kCSa1NsrhJR3121JRRrEB0WBy1GlBMTkYoScIdQ9YHN_UweWqqa2xgJqNu_IMAjo5aB5P6UeMJ2UhmGuP8VokOOe3uzI1aSBi9wSuhQJcW4aQNbFFF-StFwJ4bty3_qZ1ATXaihfAnAZpGz3W66SEjar_dLDGn-XIPQvRDfkSpZxiHAu-P8mCV68LiWE-rSYrBszir-WYCKVYIl91YJbzZTUc4T-DZzkVnLsWvSisf36TjHaD3lw" alt="Flotte et expédition logistique JS EUROPE" class="w-full h-full object-cover">
+        </div>
+        <div class="p-lg flex flex-col gap-md">
+          <div>
+            <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">04. Livraison et réception de votre matériel</p>
+            <h2 class="font-headline text-headline-sm text-text-primary">Des solutions logistiques adaptées à vos équipements</h2>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary">JS EUROPE propose des solutions de transport pour vos équipements professionnels en France et en Europe, selon la destination et les caractéristiques du matériel.</p>
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-headline text-body-md font-bold text-text-primary">Avant la livraison</h3>
+            <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-sm text-text-secondary">
+              <li>Vérifiez l&#39;accessibilité du lieu de réception.</li>
+              <li>Prévoyez un espace suffisant pour le véhicule de livraison.</li>
+              <li>Vérifiez les modalités de déchargement.</li>
+              <li>Préparez les moyens de manutention nécessaires, le cas échéant.</li>
+              <li>Assurez-vous qu&#39;une personne est disponible pour réceptionner le matériel.</li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-headline text-body-md font-bold text-text-primary">Lors de la réception</h3>
+            <p class="font-body text-body-sm text-text-secondary">Contrôlez l&#39;état apparent de l&#39;emballage et du matériel, vérifiez les références et les quantités livrées, puis signalez toute anomalie conformément aux conditions de livraison applicables. Pour les équipements volumineux ou lourds, une livraison avec hayon peut être proposée selon les caractéristiques de la commande.</p>
+          </div>
+          <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border font-body text-body-sm font-semibold text-text-primary self-start transition-colors">
+            <span>Consulter les conditions de livraison</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Paiement & financement + 06. Entretien & maintenance -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+      <div class="bg-neutral border border-border rounded-xl p-lg flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">05. Paiement et financement professionnel</p>
+          <h2 class="font-headline text-headline-sm text-text-primary">Investissez dans votre activité avec des solutions adaptées</h2>
+          <p class="font-body text-body-sm text-text-secondary">Selon votre commande et votre statut, plusieurs modalités de règlement peuvent être proposées :</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-sm text-text-secondary">
+            <li>Paiement sécurisé par carte bancaire.</li>
+            <li>Virement bancaire SEPA.</li>
+            <li>Mandat administratif via Chorus Pro pour les organismes éligibles.</li>
+            <li>Solutions de financement professionnel.</li>
+            <li>Leasing professionnel, sous réserve d&#39;éligibilité et d&#39;acceptation.</li>
+          </ul>
+          <p class="font-body text-body-sm text-text-secondary pt-xs">Vous souhaitez renouveler votre parc de machines ou répartir le coût de votre investissement ? Contactez notre équipe pour étudier les possibilités disponibles.</p>
+        </div>
+        <a href="#expertise-cta" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface hover:bg-surface-dim border border-border font-body text-body-sm font-semibold text-text-primary self-start transition-colors">Demander une étude de financement</a>
+      </div>
+
+      <div class="bg-surface border border-border rounded-xl p-lg flex flex-col justify-between gap-md">
+        <div class="flex flex-col gap-sm">
+          <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">06. Entretien et maintenance de vos équipements</p>
+          <h2 class="font-headline text-headline-sm text-text-primary">Préservez les performances de votre matériel</h2>
+          <p class="font-body text-body-sm text-text-secondary">Un entretien régulier contribue à prolonger la durée de vie de vos machines, à limiter les immobilisations et à améliorer la sécurité des utilisateurs.</p>
+          <p class="font-body text-body-sm font-semibold text-text-primary">Nos recommandations :</p>
+          <ul class="list-disc pl-lg flex flex-col gap-xs font-body text-body-sm text-text-secondary">
+            <li>Respectez les instructions du fabricant.</li>
+            <li>Contrôlez régulièrement les niveaux et les consommables.</li>
+            <li>Vérifiez l&#39;état des composants soumis à l&#39;usure.</li>
+            <li>Nettoyez vos équipements après utilisation.</li>
+            <li>Respectez les intervalles de maintenance préconisés.</li>
+            <li>Utilisez des pièces détachées compatibles.</li>
+            <li>Confiez les interventions complexes à un professionnel qualifié.</li>
+          </ul>
+          <p class="font-body text-body-sm text-text-secondary pt-xs">Avant toute intervention, appliquez les procédures de mise en sécurité prévues par le fabricant.</p>
+        </div>
+        <a href="#expertise-cta" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border font-body text-body-sm font-semibold text-text-primary self-start transition-colors">Contacter l&#39;assistance technique</a>
+      </div>
+    </section>
+
+    <!-- 07. Questions fréquemment posées (Interactive Accordion) -->
+    <section class="bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+      <div>
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">07. Questions fréquemment posées</p>
+        <h2 class="font-headline text-headline-sm text-text-primary">Réponses aux questions courantes</h2>
+      </div>
+
+      <div class="divide-y divide-border-subtle border border-border rounded-xl overflow-hidden" id="faq-list">
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="true">
+            <span>Comment savoir quel équipement correspond à mes besoins ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_less</span>
+          </button>
+          <div class="faq-panel px-md pb-md font-body text-body-sm text-text-secondary">
+            Consultez les caractéristiques techniques disponibles sur les fiches produits. Notre équipe peut également vous orienter selon votre activité, votre budget et vos contraintes.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Puis-je demander un devis avant de commander ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            Oui. Vous pouvez effectuer une demande de devis pour un équipement, plusieurs machines ou un projet professionnel spécifique.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Livrez-vous partout en Europe ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            JS EUROPE propose des solutions de livraison en France et en Europe. Les possibilités, tarifs et délais dépendent de la destination et du matériel commandé.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Les prix sont-ils affichés HT ou TTC ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            Les prix du catalogue professionnel sont principalement présentés hors taxes. Vérifiez le montant total applicable à votre commande avant sa validation.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Puis-je commander en tant que particulier ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            Contactez notre service commercial pour connaître les modalités d&#39;achat applicables à votre situation.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Quels sont les délais de livraison ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            Les délais varient selon la disponibilité du matériel, sa nature et sa destination. Consultez les informations communiquées lors de votre commande.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Les équipements bénéficient-ils d&#39;une garantie ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            Les garanties applicables dépendent du produit, du fabricant, de votre statut d&#39;acheteur et des conditions légales et commerciales en vigueur.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Proposez-vous des pièces détachées ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            Notre équipe peut vous accompagner dans la recherche de pièces détachées et d&#39;accessoires compatibles avec votre équipement.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Est-il possible de financer mon achat ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            Des solutions de financement professionnel peuvent être étudiées selon votre projet et votre éligibilité.
+          </div>
+        </div>
+
+        <div class="faq-item bg-surface">
+          <button type="button" class="faq-trigger w-full px-md py-md text-left flex items-center justify-between gap-md font-body text-body-md font-semibold text-text-primary hover:bg-neutral transition-colors" aria-expanded="false">
+            <span>Comment contacter le service après-vente ?</span>
+            <span class="material-symbols-outlined text-[20px] text-text-secondary faq-icon">expand_more</span>
+          </button>
+          <div class="faq-panel hidden px-md pb-md font-body text-body-sm text-text-secondary">
+            Vous pouvez contacter notre équipe en indiquant votre numéro de commande, la référence de votre équipement et la nature de votre demande.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOMPAGNEMENT & EXPERTISE CTA -->
+    <section id="expertise-cta" class="bg-[#3d2b22] text-white border border-white/10 rounded-xl p-lg lg:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
+      <div class="lg:col-span-7 flex flex-col gap-sm">
+        <p class="font-label text-label-sm text-text-secondary uppercase tracking-wider">ACCOMPAGNEMENT &amp; EXPERTISE</p>
+        <h2 class="font-headline text-headline-lg text-text-primary">Un doute ? Un projet ? Parlons-en.</h2>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Chaque activité présente des exigences différentes. Notre équipe vous accompagne pour identifier les équipements adaptés à vos objectifs et à votre budget.
+        </p>
+        <p class="font-body text-body-sm font-semibold text-text-primary">JS EUROPE — Votre partenaire en équipement professionnel.</p>
+      </div>
+      <div class="lg:col-span-5 bg-surface border border-border rounded-xl p-lg flex flex-col gap-md">
+        <div class="flex flex-col gap-xs font-body text-body-sm text-text-secondary">
+          <p class="tabular-nums">Téléphone : <a href="tel:+33644686108" class="font-semibold text-text-primary hover:underline">+33 6 44 68 61 08</a></p>
+          <p>Email : <a href="mailto:info@jseurope.shop" class="font-semibold text-text-primary hover:underline">info@jseurope.shop</a></p>
+          <p>Du lundi au vendredi, de 8h à 18h.</p>
+        </div>
+        <div class="flex flex-wrap gap-sm">
+          <a href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-body text-body-sm font-semibold transition-colors">Demander un devis personnalisé</a>
+          <a href="#" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-neutral hover:bg-surface-container border border-border text-text-primary font-body text-body-sm font-medium transition-colors">Contacter un conseiller</a>
+        </div>
+      </div>
+    </section>
   </main>
-</body>
-</html>
+
+  <!-- Legal Footer -->
+  <footer class="w-full bg-neutral border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-lg py-lg flex flex-col md:flex-row justify-between items-center gap-md">
+      <p class="font-body text-body-sm text-text-secondary">© 2026 JS EUROPE. Tous droits réservés.</p>
+      <nav aria-label="Liens légaux" class="flex flex-wrap justify-center items-center gap-lg font-body text-body-sm">
+        <a href="#" class="font-semibold text-text-primary underline underline-offset-4">Guides d&#39;achat</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">À propos</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Mentions légales</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">CGU / CGV</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Livraison</a>
+        <a href="#" class="text-text-secondary hover:text-text-primary transition-colors">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Universe filter tabs
+      const tabs = document.querySelectorAll('.guide-tab');
+      const cards = document.querySelectorAll('.guide-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const cat = tab.getAttribute('data-cat');
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-surface', 'text-text-primary', 'font-semibold', 'shadow-sm');
+            t.classList.add('text-text-secondary', 'font-medium');
+          });
+          tab.classList.add('bg-surface', 'text-text-primary', 'font-semibold', 'shadow-sm');
+          tab.classList.remove('text-text-secondary', 'font-medium');
+          cards.forEach(function (card) {
+            const c = card.getAttribute('data-cat');
+            card.style.display = (cat === 'all' || c === cat) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      // FAQ accordion
+      const triggers = document.querySelectorAll('.faq-trigger');
+      triggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const panel = trigger.nextElementSibling;
+          const icon = trigger.querySelector('.faq-icon');
+          trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          if (expanded) {
+            panel.classList.add('hidden');
+            if (icon) icon.textContent = 'expand_more';
+          } else {
+            panel.classList.remove('hidden');
+            if (icon) icon.textContent = 'expand_less';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
