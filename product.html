@@ -286,6 +286,13 @@
       </a>
       <div class="relative flex-1 search-container min-w-0">
         <div class="flex items-center w-full bg-white rounded-xl overflow-hidden">
+          <select id="searchScope" class="h-11 px-3 bg-neutral-100 text-on-surface text-sm border-r border-neutral-200 focus:outline-none">
+            <option>Toutes</option>
+            <option>Agricole</option>
+            <option>Énergie</option>
+            <option>BTP</option>
+            <option>Atelier</option>
+          </select>
           <input class="flex-1 bg-transparent px-4 py-2.5 text-on-surface placeholder:text-secondary focus:outline-none" placeholder="Rechercher un matériel, une marque, une référence..." type="search" id="site-search" />
           <button aria-label="Lancer la recherche" class="m-1 px-4 py-2 bg-primary text-on-primary rounded-lg" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button>
         </div>
@@ -919,7 +926,7 @@
                                 <!-- Delivery & Transport Information -->
                                 <!-- B2B Institutional Trust Strip -->
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                                    <div class="p-2.5 rounded-lg bg-surface-container-low flex items-center gap-2">
+                                    <div class="p-2.5 rounded-lg bg-surface-container-low flex items-center gap-2 cursor-pointer hover:bg-surface-container" onclick="openTrustModal('paiement')">
                                         <span
                                             class="material-symbols-outlined text-primary text-[20px] shrink-0">payments</span>
                                         <div class="flex flex-col leading-tight">
@@ -930,7 +937,7 @@
                                                 &amp; Chorus 30j</span>
                                         </div>
                                     </div>
-                                    <div class="p-2.5 rounded-lg bg-surface-container-low flex items-center gap-2">
+                                    <div class="p-2.5 rounded-lg bg-surface-container-low flex items-center gap-2 cursor-pointer hover:bg-surface-container" onclick="openTrustModal('retractation')">
                                         <span
                                             class="material-symbols-outlined text-tertiary text-[20px] shrink-0">published_with_changes</span>
                                         <div class="flex flex-col leading-tight">
@@ -941,7 +948,7 @@
                                                 jours d'essai</span>
                                         </div>
                                     </div>
-                                    <div class="p-2.5 rounded-lg bg-surface-container-low flex items-center gap-2">
+                                    <div class="p-2.5 rounded-lg bg-surface-container-low flex items-center gap-2 cursor-pointer hover:bg-surface-container" onclick="openTrustModal('sav')">
                                         <span
                                             class="material-symbols-outlined text-secondary text-[20px] shrink-0">build_circle</span>
                                         <div class="flex flex-col leading-tight">
@@ -1614,6 +1621,49 @@
 
   <script src="scripts/cart.js"></script>
 <script src="cookies.js"></script>
+
+<!-- Trust Modals -->
+<div id="trust-modal" class="fixed inset-0 bg-black/50 z-[80] hidden items-center justify-center p-4" onclick="if(event.target===this)closeTrustModal()">
+  <div class="bg-white max-w-lg w-full rounded-xl shadow-2xl overflow-hidden">
+    <div class="bg-[#3d2b22] text-white p-5 flex items-center justify-between">
+      <h3 id="trust-modal-title" class="font-bold text-lg"></h3>
+      <button onclick="closeTrustModal()" class="text-white text-2xl leading-none">&times;</button>
+    </div>
+    <div id="trust-modal-body" class="p-6 text-sm text-on-surface leading-relaxed"></div>
+  </div>
+</div>
+<script>
+function openTrustModal(type) {
+  const titles = {
+    paiement: 'Paiement sécurisé jusqu’à réception',
+    retractation: 'Remboursement en cas de problème',
+    sav: 'SAV & Pièces — 10 ans de garanties'
+  };
+  const bodies = {
+    paiement: `<p>Vous pouvez payer en ligne de chez vous en carte bancaire.</p>
+               <p class="mt-3">On conserve votre argent et il n’est encaissé que si vous confirmez que tout est conforme, en remise en main propre ou en livraison.</p>`,
+    retractation: `<p><strong>Pour une commande livrée</strong></p>
+                   <p class="mt-2">Si votre commande est abîmée, perdue ou non conforme à l’annonce, notre Service Clients vous accompagne et peut vous rembourser le montant de l’article.</p>
+                   <p class="mt-4"><strong>Lors de la remise en main propre</strong></p>
+                   <p class="mt-2">Si votre commande n’est pas conforme à l’annonce, vous pouvez demander un geste. Vous pouvez aussi annuler votre commande pour être remboursé.</p>
+                   <p class="mt-3 text-secondary">À noter, le remboursement est possible tant que vous n’avez pas validé la conformité de l’article. Dans ce cas, les obligations commerciales légales s’appliquent. Vous disposez de 14 jours révolus après l’achat pour vous rétracter si vous n’êtes pas satisfait.</p>`,
+    sav: `<p>Nos équipements sont couverts par une garantie étendue allant jusqu’à 10 ans selon le produit et le fabricant.</p>
+          <p class="mt-3">Notre service SAV vous accompagne pour les pièces détachées, les réparations et le suivi technique.</p>
+          <p class="mt-3">Contactez-nous avec votre numéro de commande et la référence de la machine pour une prise en charge rapide.</p>`
+  };
+  document.getElementById('trust-modal-title').textContent = titles[type] || '';
+  document.getElementById('trust-modal-body').innerHTML = bodies[type] || '';
+  const m = document.getElementById('trust-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeTrustModal() {
+  const m = document.getElementById('trust-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+</script>
+
 </body>
 
 
