@@ -154,11 +154,11 @@
                     <div
                         class="bg-surface-container-lowest p-space-md rounded-lg space-y-2 text-on-surface shadow-sm font-body-sm text-body-sm">
                         <div class="flex justify-between">
-                            <span class="text-secondary">Sous-total HT</span>
+                            <span class="text-secondary">Sous-total TTC</span>
                             <span class="font-numeric-data">— €</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-secondary">TVA standard (20%)</span>
+                            <span class="text-secondary" style="display:none;">TVA</span>
                             <span class="font-numeric-data">730,00 €</span>
                         </div>
                         <div class="flex justify-between items-center text-tertiary">
@@ -607,8 +607,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const items = data.cart?.items || [];
     const totals = data.totals || {};
     const subtotal = totals.subtotal || totals.total || 0;
-    const tax = subtotal * 0.2;
-    const ttc = subtotal + tax;
+    const tax = 0; // prices are already TTC
+    const ttc = subtotal;
     window.checkoutSubtotal = subtotal;
 
     function itemHtml(it, size = 'w-16 h-16') {
@@ -635,8 +635,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (mobileDrawer && items.length) {
       mobileDrawer.innerHTML = items.map(it => itemHtml(it)).join('') + `
         <div class="bg-surface-container-lowest p-3 rounded-lg space-y-2 text-on-surface shadow-sm font-body-sm">
-          <div class="flex justify-between"><span class="text-secondary">Sous-total HT</span><span>${StorefrontAPI.formatPrice(subtotal)}</span></div>
-          <div class="flex justify-between"><span class="text-secondary">TVA 20%</span><span>${StorefrontAPI.formatPrice(tax)}</span></div>
+          <div class="flex justify-between"><span class="text-secondary">Sous-total TTC</span><span>${StorefrontAPI.formatPrice(subtotal)}</span></div>
           <div class="pt-2 flex justify-between font-bold"><span>Total TTC</span><span class="text-primary" id="summaryTotalMobile">${StorefrontAPI.formatPrice(ttc)}</span></div>
           <div class="pt-3">
             <label class="block text-sm font-semibold mb-1">Code promo</label>
@@ -655,8 +654,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const itemsHtml = items.map(it => itemHtml(it, 'w-20 h-20')).join('');
       const totalsHtml = `
         <div class="space-y-2 text-on-surface font-body-sm">
-          <div class="flex justify-between"><span class="text-secondary">Sous-total HT</span><span>${StorefrontAPI.formatPrice(subtotal)}</span></div>
-          <div class="flex justify-between"><span class="text-secondary">TVA 20%</span><span>${StorefrontAPI.formatPrice(tax)}</span></div>
+          <div class="flex justify-between"><span class="text-secondary">Sous-total TTC</span><span>${StorefrontAPI.formatPrice(subtotal)}</span></div>
           <div class="pt-2 flex justify-between font-bold text-lg"><span>Total TTC</span><span class="text-primary" id="summaryTotal">${StorefrontAPI.formatPrice(ttc)}</span></div>
           <div class="pt-3">
             <label class="block text-sm font-semibold mb-1" for="promoInput">Code promo</label>
@@ -718,7 +716,7 @@ async function applyPromoNow(input, note) {
       return;
     }
     const discount = Number(data.discount || 0);
-    const ttc = (subtotal - discount) * 1.2;
+    const ttc = subtotal - discount; // prices already TTC
     note.textContent = 'Code accepté · −' + discount.toFixed(2) + ' €';
     note.style.color = '#35664a';
     if (totalEl) totalEl.textContent = ttc.toFixed(2).replace('.', ',') + ' €';
