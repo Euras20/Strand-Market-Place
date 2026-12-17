@@ -1,9 +1,10 @@
 // Floating WhatsApp + dynamic category drawer
 (function () {
-  const WA_NUMBER = '+33644686108'; // change to the real number
+  const WA_NUMBER = '33189402210'; // change to the real number
   const WA_TEXT = encodeURIComponent('Bonjour, je souhaite des informations.');
 
-  function addWhatsApp() {
+  function addWhatsApp() { return; // disabled
+    if (false) {
     if (document.getElementById('wa-float')) return;
     const a = document.createElement('a');
     a.id = 'wa-float';
@@ -71,7 +72,6 @@
               <span class="material-symbols-outlined text-[20px] text-secondary accordion-icon">expand_more</span>
             </button>
             <div class="hidden pl-10 pb-2 space-y-1 accordion-content">
-              <a class="block py-2 px-3 rounded hover:bg-surface-container-low text-on-surface font-semibold font-body-sm" href="category.html?category=${encodeURIComponent(parent.slug)}"></a>
               ${kidsHtml}
             </div>
           </div>`;
@@ -132,7 +132,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     attachLiveSearch();
-    addWhatsApp();
     loadCategoryDrawer();
   });
 })();
