@@ -4,8 +4,45 @@
 
 let currentStep = 1;
 
+                function validateStep1() {
+                    const required = [
+                        { id: 'contactEmail', label: 'Email' },
+                        { id: 'contactPhone', label: 'Téléphone' },
+                        { id: 'companyName', label: 'Nom de l\'entreprise' },
+                        { id: 'contactFullName', label: 'Nom et prénom' },
+                        { id: 'streetAddress', label: 'Adresse' },
+                        { id: 'postalCode', label: 'Code postal' },
+                        { id: 'cityName', label: 'Ville' },
+                    ];
+                    const missing = [];
+                    required.forEach(f => {
+                        const el = document.getElementById(f.id);
+                        if (!el || !el.value.trim()) {
+                            missing.push(f.label);
+                            if (el) el.classList.add('border-red-500');
+                        } else if (el) {
+                            el.classList.remove('border-red-500');
+                        }
+                    });
+                    // basic email check
+                    const emailEl = document.getElementById('contactEmail');
+                    if (emailEl && emailEl.value && !emailEl.value.includes('@')) {
+                        missing.push('Email valide');
+                        emailEl.classList.add('border-red-500');
+                    }
+                    if (missing.length) {
+                        alert('Veuillez remplir les champs obligatoires :\n• ' + missing.join('\n• '));
+                        return false;
+                    }
+                    return true;
+                }
+
                 function goToStep(step) {
                     if (step < 1 || step > 3) return;
+                    // Block leaving step 1 if required fields are empty
+                    if (step > 1 && currentStep === 1 && !validateStep1()) {
+                        return;
+                    }
                     currentStep = step;
 
                     // Update forms visibility
