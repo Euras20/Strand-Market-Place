@@ -242,6 +242,14 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+<style>
+  /* Keep Tawk.to above content but not over the mobile sticky bar */
+  @media (max-width: 767px) {
+    #tawk-bubble-container, .tawk-min-container, iframe[title*="chat"], div[id^="tawk"] {
+      bottom: 80px !important;
+    }
+  }
+</style>
 <body class="bg-background font-body-md text-body-md text-on-surface antialiased">
   <!-- ===================== MOBILE HEADER (same as index) ===================== -->
   <header class="md:hidden fixed top-0 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
@@ -562,8 +570,20 @@ s0.parentNode.insertBefore(s1,s0);
         </div>
       </section>
 
+      <!-- Description & caractéristiques (mobile) -->
+      <section class="px-3 py-4 flex flex-col gap-4 bg-surface">
+        <div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm">
+          <span class="font-label-lg text-[12px] text-on-surface font-bold uppercase tracking-wider block mb-2">Description</span>
+          <div id="description-content-mobile" class="font-body-sm text-[13px] text-on-surface leading-relaxed">Chargement…</div>
+        </div>
+        <div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm">
+          <span class="font-label-lg text-[12px] text-on-surface font-bold uppercase tracking-wider block mb-2">Caractéristiques</span>
+          <ul id="characteristics-list-mobile" class="flex flex-col gap-2 text-[13px]"></ul>
+        </div>
+      </section>
+
       <!-- Sticky bottom bar -->
-      <div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-2px_12px_rgba(0,0,0,0.08)] px-3 py-2.5 flex items-center justify-between gap-3 pb-safe md:hidden">
+      <div class="fixed bottom-0 left-0 right-0 z-[70] bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-2px_12px_rgba(0,0,0,0.08)] px-3 py-2.5 flex items-center justify-between gap-3 pb-safe md:hidden">
         <div class="flex flex-col min-w-0">
           <span class="font-headline-sm text-[16px] text-on-surface font-bold truncate" id="sticky-price-ht-mobile">— €</span>
           <span class="font-body-sm text-[11px] text-secondary truncate" id="sticky-price-ttc-mobile">TTC</span>
