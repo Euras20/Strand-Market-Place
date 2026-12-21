@@ -252,8 +252,11 @@ s0.parentNode.insertBefore(s1,s0);
   }
 </style>
 <body class="bg-background font-body-md text-body-md text-on-surface antialiased">
+  <div class="bg-primary text-on-primary text-center text-sm font-semibold py-2 px-4 fixed top-0 left-0 right-0 z-[60]">
+    Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat !
+  </div>
   <!-- ===================== MOBILE HEADER (same as index) ===================== -->
-  <header class="md:hidden fixed top-0 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
+  <header class="md:hidden fixed top-9 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
     <div class="w-full mx-auto px-3 py-2.5 flex flex-col gap-2.5 bg-transparent">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -290,7 +293,7 @@ s0.parentNode.insertBefore(s1,s0);
   </header>
 
   <!-- ===================== DESKTOP HEADER ===================== -->
-  <header class="hidden md:block fixed top-0 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
+  <header class="hidden md:block fixed top-9 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
     </div>
     <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
       <a class="flex items-center gap-2 shrink-0" href="index.html">
@@ -560,6 +563,7 @@ s0.parentNode.insertBefore(s1,s0);
             <span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-[10px] font-bold" id="price-discount-mobile"></span>
           </div>
           <span class="font-body-sm text-[12px] text-secondary" id="price-ttc-mobile">Prix TTC</span>
+          <p class="text-[12px] text-primary font-semibold mt-1">Livraison standard gratuite – Offre promotionnelle en cours.</p>
         </div>
         <div class="p-3 rounded-lg bg-surface-container-low flex flex-col gap-1.5" id="stock-status-mobile">
           <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-lg text-[13px] text-tertiary font-semibold">Vérification du stock…</span></div>
@@ -597,7 +601,7 @@ s0.parentNode.insertBefore(s1,s0);
   </div>
 
   <!-- DESKTOP PRODUCT LAYOUT -->
-  <div class="pt-[120px] md:pt-[148px]">
+  <div class="pt-[156px] md:pt-[184px]">
         <div class="flex flex-col w-full">
             <!-- Toast Notification Container -->
             <div class="fixed top-24 right-6 z-50 transform translate-x-full transition-transform duration-300 ease-out flex items-center gap-3 px-5 py-3.5 rounded-lg shadow-xl bg-surface-container-lowest text-on-surface"
@@ -868,6 +872,10 @@ s0.parentNode.insertBefore(s1,s0);
                                     <div
                                         class="flex items-center justify-between text-body-sm font-body-sm text-secondary">
                                         <span id="price-ttc" class="text-secondary">Prix TTC, TVA incluse</span>
+                                        <span class="font-label-md text-label-md text-primary font-semibold flex items-center gap-1">
+                                            <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+                                            Livraison standard gratuite – Offre promotionnelle en cours.
+                                        </span>
                                         <span
                                             class="font-label-md text-label-md text-tertiary font-semibold flex items-center gap-1">
                                             <span class="material-symbols-outlined text-[16px]">check_circle</span>
@@ -1585,10 +1593,15 @@ France</li>
         <div class="text-center text-secondary py-8">Votre panier est vide</div>
       </div>
       <div class="p-space-md border-t border-surface-container-highest/60">
+        <div class="flex justify-between mb-1 text-sm text-secondary">
+          <span>Livraison standard</span>
+          <span class="text-primary font-semibold">0,00 € – Offerte</span>
+        </div>
         <div class="flex justify-between mb-3 font-title-md">
           <span>Total TTC</span>
           <span id="cart-total" class="font-bold text-primary">0,00 €</span>
         </div>
+        <p class="text-xs text-secondary mb-3">Frais de livraison standard : 0,00 € – Offerts par JS EUROPE.</p>
         <a onclick="goToCheckout()" class="block w-full py-3 bg-primary text-on-primary text-center font-label-lg rounded-lg hover:bg-primary-container transition-colors cursor-pointer">Finaliser la commande</a>
       </div>
     </div>

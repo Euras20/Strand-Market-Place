@@ -99,7 +99,10 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 <!--End of Tawk.to Script-->
 <body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col justify-between">
-    <header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="bg-primary text-on-primary text-center text-sm font-semibold py-2 px-4 fixed top-0 left-0 right-0 z-[60]">
+      Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat !
+    </div>
+    <header class="fixed top-9 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
         <div class="h-14 md:h-16 max-w-7xl mx-auto px-3 md:px-6 flex items-center justify-between">
             <a class="flex items-center gap-2" href="index.html">
                 
@@ -126,7 +129,7 @@ s0.parentNode.insertBefore(s1,s0);
             </div>
         </div>
     </header>
-    <main class="w-full pt-14 md:pt-16 bg-surface flex-1">
+    <main class="w-full pt-[5.5rem] md:pt-[6.5rem] bg-surface flex-1">
         <div class="flex flex-col w-full">
             <!-- MOBILE SUMMARY ACCORDION TRIGGER -->
             <aside aria-label="Aperçu mobile de la commande"
@@ -648,6 +651,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       mobileDrawer.innerHTML = items.map(it => itemHtml(it)).join('') + `
         <div class="bg-surface-container-lowest p-3 rounded-lg space-y-2 text-on-surface shadow-sm font-body-sm">
           <div class="flex justify-between"><span class="text-secondary">Sous-total TTC</span><span>${StorefrontAPI.formatPrice(subtotal)}</span></div>
+          <div class="flex justify-between text-primary"><span>Livraison standard</span><span>0,00 € – Offerte</span></div>
+          <div class="text-xs text-secondary">Frais de livraison standard : 0,00 € – Offerts par JS EUROPE.</div>
           <div class="pt-2 flex justify-between font-bold"><span>Total TTC</span><span class="text-primary" id="summaryTotalMobile">${StorefrontAPI.formatPrice(ttc)}</span></div>
           <div class="pt-3">
             <label class="block text-sm font-semibold mb-1">Code promo</label>
@@ -667,6 +672,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const totalsHtml = `
         <div class="space-y-2 text-on-surface font-body-sm">
           <div class="flex justify-between"><span class="text-secondary">Sous-total TTC</span><span>${StorefrontAPI.formatPrice(subtotal)}</span></div>
+          <div class="flex justify-between text-primary"><span>Livraison standard</span><span>0,00 € – Offerte</span></div>
+          <div class="text-xs text-secondary">Frais de livraison standard : 0,00 € – Offerts par JS EUROPE.</div>
           <div class="pt-2 flex justify-between font-bold text-lg"><span>Total TTC</span><span class="text-primary" id="summaryTotal">${StorefrontAPI.formatPrice(ttc)}</span></div>
           <div class="pt-3">
             <label class="block text-sm font-semibold mb-1" for="promoInput">Code promo</label>
