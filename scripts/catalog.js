@@ -31,9 +31,17 @@ async function loadCategories(containerId = 'category-grid', options = {}) {
   try {
     const json = await StorefrontAPI.api('/storefront/categories');
     let categories = json.data || json || [];
-    if (!categories.length) return;
-    const limit = options.limit;
-    if (limit && limit > 0) categories = categories.slice(0, limit);
+    const pinned = [
+      'groupes électrogènes',
+      'débroussailleuses',
+      'motopompes et pompes',
+      'gyrobroyeurs et broyeurs à fléaux',
+      'énergie',
+      'conteneurs frigorifiques'
+    ];
+    const byName = {};
+    categories.forEach(c => { byName[(c.name || '').toLowerCase().trim()] = c; });
+    categories = pinned.map((name, i) => byName[name] || { name: name.replace(/\b\w/g, s => s.toUpperCase()), slug: '' });
     grid.innerHTML = categories.map((cat, i) => renderCategoryCard(cat, options, i)).join('');
   } catch (err) {
     console.warn('Categories load failed:', err);
@@ -181,8 +189,8 @@ function renderProductCard(product) {
         </button>
       </div>
       <div style="margin-top:10px;flex:1;display:flex;flex-direction:column">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#8a817c">
-          <span>${brand}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#5a5f62;font-weight:600">
+          <span>${brand || '—'}</span>
           <span style="color:#2e7d32;font-weight:600">${inStock ? '● EN STOCK' : 'SUR COMMANDE'}</span>
         </div>
         <h3 style="margin:6px 0 0;font-size:14px;font-weight:600;line-height:1.35;color:#1a1c1a">${name}</h3>
