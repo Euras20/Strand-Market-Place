@@ -149,13 +149,30 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 <!--End of Tawk.to Script-->
 <body class="bg-background font-body-md text-body-md text-on-surface antialiased">
+<div id="promo-banner" class="bg-[#4a3428] text-white/90 text-sm py-2 overflow-hidden relative z-[55]">
+  <marquee behavior="scroll" direction="left" scrollamount="5">Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat ! &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp; Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat !</marquee>
+</div>
+<script>
+(function(){
+  const banner = document.getElementById('promo-banner');
+  const headers = document.querySelectorAll('header');
+  function adjust(){
+    if(!banner) return;
+    const h = banner.offsetHeight;
+    const y = window.scrollY || window.pageYOffset;
+    const top = Math.max(0, h - y);
+    headers.forEach(hd => { hd.style.top = top + 'px'; });
+  }
+  window.addEventListener('scroll', adjust, {passive:true});
+  window.addEventListener('resize', adjust);
+  document.addEventListener('DOMContentLoaded', adjust);
+  adjust();
+})();
+</script>
+
 
   <!-- Bandeau offre du moment -->
-<div class="bg-[#3d2b22]/90 text-white/80 text-sm py-2 overflow-hidden">
-  <marquee behavior="scroll" direction="left" scrollamount="4">Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat !</marquee>
-</div>
-
-  <!-- ===================== MOBILE HEADER ===================== -->
+<!-- ===================== MOBILE HEADER ===================== -->
   <header class="md:hidden fixed top-0 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
     <div class="w-full mx-auto px-3 py-2.5 flex flex-col gap-2.5">
       <div class="flex items-center justify-between gap-2">
@@ -261,7 +278,7 @@ s0.parentNode.insertBefore(s1,s0);
   
   <main class="w-full bg-background min-h-screen">
     <!-- MOBILE MAIN -->
-    <div class="md:hidden pt-[148px]">
+    <div class="md:hidden pt-[184px]">
     <div class="promo-carousel relative overflow-hidden h-[80px]">
       <a class="promo-slide absolute inset-0" href="category.html?promo=1"><img src="banners/banner-5.jpeg" alt="Jusqu'à −20 %" class="w-full h-full object-cover"></a>
       <a class="promo-slide absolute inset-0 opacity-0" href="category.html"><img src="banners/banner-2.jpeg" alt="Livraison France et Europe" class="w-full h-full object-cover"></a>
@@ -391,7 +408,7 @@ s0.parentNode.insertBefore(s1,s0);
     </div>
 
     <!-- DESKTOP MAIN -->
-    <div class="hidden md:block pt-[112px]">
+    <div class="hidden md:block pt-[148px]">
     <div id="promoCarousel" class=" relative overflow-hidden aspect-[8/1]">
       <a class="promo-slide absolute inset-0" href="category.html?promo=1"><img src="banners/banner-5.jpeg" alt="Jusqu'à −20 %" class="w-full h-full object-cover"></a>
       <a class="promo-slide absolute inset-0 opacity-0" href="category.html"><img src="banners/banner-2.jpeg" alt="Livraison France et Europe" class="w-full h-full object-cover"></a>

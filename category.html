@@ -97,9 +97,27 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 <!--End of Tawk.to Script-->
 <body class="bg-background font-body-md text-body-md text-on-surface antialiased">
-<div class="bg-[#3d2b22]/90 text-white/80 text-sm py-2 overflow-hidden">
-  <marquee behavior="scroll" direction="left" scrollamount="4">Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat !</marquee>
+<div id="promo-banner" class="bg-[#4a3428] text-white/90 text-sm py-2 overflow-hidden relative z-[55]">
+  <marquee behavior="scroll" direction="left" scrollamount="5">Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat ! &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp; Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat !</marquee>
 </div>
+<script>
+(function(){
+  const banner = document.getElementById('promo-banner');
+  const headers = document.querySelectorAll('header');
+  function adjust(){
+    if(!banner) return;
+    const h = banner.offsetHeight;
+    const y = window.scrollY || window.pageYOffset;
+    const top = Math.max(0, h - y);
+    headers.forEach(hd => { hd.style.top = top + 'px'; });
+  }
+  window.addEventListener('scroll', adjust, {passive:true});
+  window.addEventListener('resize', adjust);
+  document.addEventListener('DOMContentLoaded', adjust);
+  adjust();
+})();
+</script>
+
 <header class="hidden md:block fixed top-0 left-0 right-0 z-50 bg-[#3d2b22] text-white shadow-md">
   <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-4">
     <a class="flex items-center gap-2 shrink-0" href="index.html">
@@ -160,7 +178,7 @@ s0.parentNode.insertBefore(s1,s0);
   </div>
 </header>
 
-  <main class="w-full pt-[98px] md:pt-[148px] bg-background min-h-screen">
+  <main class="w-full pt-[134px] md:pt-[184px] bg-background min-h-screen">
     <div class="max-w-[1600px] mx-auto px-3 md:px-6 py-4 md:py-6">
       <div class="flex items-center justify-between mb-4 md:hidden">
         <h1 class="font-headline-md text-[18px] font-bold" id="category-title-mobile">Catégorie</h1>
