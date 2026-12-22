@@ -99,19 +99,18 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 <!--End of Tawk.to Script-->
 <body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col justify-between">
-<div id="promo-banner" class="bg-[#4a3428] text-white/90 text-sm py-2 overflow-hidden relative z-[55]">
-  <marquee behavior="scroll" direction="left" scrollamount="5">Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat ! &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp; Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat !</marquee>
+<div id="promo-banner" style="background:#5c4033;color:#fff;text-align:center;padding:10px 16px;font-size:14px;font-weight:600;">
+  Offre du moment : livraison gratuite en France métropolitaine, sans minimum d'achat !
 </div>
 <script>
 (function(){
-  const banner = document.getElementById('promo-banner');
-  const headers = document.querySelectorAll('header');
   function adjust(){
+    var banner = document.getElementById('promo-banner');
     if(!banner) return;
-    const h = banner.offsetHeight;
-    const y = window.scrollY || window.pageYOffset;
-    const top = Math.max(0, h - y);
-    headers.forEach(hd => { hd.style.top = top + 'px'; });
+    var h = banner.offsetHeight || 36;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var top = Math.max(0, h - y);
+    document.querySelectorAll('header').forEach(function(hd){ hd.style.top = top + 'px'; });
   }
   window.addEventListener('scroll', adjust, {passive:true});
   window.addEventListener('resize', adjust);
@@ -120,7 +119,7 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 
-<header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
         <div class="h-14 md:h-16 max-w-7xl mx-auto px-3 md:px-6 flex items-center justify-between">
             <a class="flex items-center gap-2" href="index.html">
                 
@@ -147,7 +146,7 @@ s0.parentNode.insertBefore(s1,s0);
             </div>
         </div>
     </header>
-    <main class="w-full pt-[5.5rem] md:pt-[6.5rem] bg-surface flex-1">
+    <main class="w-full pt-14 md:pt-16 bg-surface flex-1">
         <div class="flex flex-col w-full">
             <!-- MOBILE SUMMARY ACCORDION TRIGGER -->
             <aside aria-label="Aperçu mobile de la commande"
